@@ -173,6 +173,7 @@ There is **no online ordering**: the site has no cart and no checkout. Every ord
 
 ## Contact
 - Phone: +66 98 871 5179
+- Email: eedh23113@gmail.com
 - LINE quotation channel: https://line.me/R/ti/p/%40eedhalal
 - Facebook page: https://www.facebook.com/profile.php?id=61573552705869
 - Contact page: https://eedhalal.com/contact.html

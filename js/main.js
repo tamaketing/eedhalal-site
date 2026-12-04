@@ -4,6 +4,7 @@
   var QUOTE_LINE_URL = (typeof EED !== 'undefined' && EED.lineUrl) ? EED.lineUrl : 'https://line.me/R/ti/p/%40eedhalal';
   var LINE_OA_ID = (typeof EED !== 'undefined' && EED.lineId) ? EED.lineId : '@eedhalal';
   var PHONE_DISPLAY = (typeof EED !== 'undefined' && EED.phoneDisplay) ? EED.phoneDisplay : '098-871-5179';
+  var CONTACT_EMAIL = (typeof EED !== 'undefined' && /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/.test(EED.contactEmail || '')) ? EED.contactEmail : '';
   var STARTING_PRICE = (typeof EED !== 'undefined') ? EED.startingPrice : null;
   var MIN_ORDER = (typeof EED !== 'undefined' && EED.minOrder) ? EED.minOrder : '10';
   var PHONE_HREF = (typeof EED !== 'undefined' && EED.phoneHref) ? EED.phoneHref : 'tel:+66988715179';
@@ -774,6 +775,7 @@
         <div class="footer-heading" style="margin-bottom:0.25rem">Contact</div>\
         <a href="' + PHONE_HREF + '" class="footer-phone" data-track-event="lead_phone_click" data-track-section="footer" data-track-source="site_footer">' + PHONE_DISPLAY + '</a>\
         <div class="footer-contact-links">\
+          ' + (CONTACT_EMAIL ? '<a href="mailto:' + CONTACT_EMAIL + '">' + CONTACT_EMAIL + '</a>' : '') + '\
           <a href="' + QUOTE_LINE_URL + '" target="_blank" rel="noopener noreferrer" data-track-event="lead_line_click" data-track-section="footer" data-track-source="site_footer">Message LINE</a>\
         </div>\
       </div>\
@@ -853,6 +855,7 @@
         <div class="footer-heading" style="margin-bottom:0.25rem">\u0e15\u0e34\u0e14\u0e15\u0e48\u0e2d\u0e14\u0e48\u0e27\u0e19</div>\
         <a href="' + PHONE_HREF + '" class="footer-phone" data-track-event="lead_phone_click" data-track-section="footer" data-track-source="site_footer">' + PHONE_DISPLAY + '</a>\
         <div class="footer-contact-links">\
+          ' + (CONTACT_EMAIL ? '<a href="mailto:' + CONTACT_EMAIL + '">' + CONTACT_EMAIL + '</a>' : '') + '\
           <a href="' + QUOTE_LINE_URL + '" target="_blank" rel="noopener noreferrer" data-track-event="lead_line_click" data-track-section="footer" data-track-source="site_footer">\u0e17\u0e31\u0e01 LINE</a>\
         </div>\
       </div>\

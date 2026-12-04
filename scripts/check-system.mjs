@@ -160,6 +160,7 @@ function syncBusinessSource(source, rules, catalog) {
   const meal = rules.services.mealBox;
   const values = {
     phoneDisplay: rules.business.phone,
+    contactEmail: rules.business.halalRegistration?.email || '',
     halalCertificate: rules.business.halalCertificate,
     operatingHoursTh: rules.business.operatingDays,
     minOrder: String(meal.minimumOrder),
@@ -281,6 +282,7 @@ export function validateData(rules, catalog, legacy) {
   }
 
   const eed = legacy.business;
+  assert.equal(eed.contactEmail, rules.business.halalRegistration?.email || '', 'contact email drift');
   // Starting prices are no longer published in business-rules.json: the runtime
   // reads them from the catalogue. js/business-data.js must therefore not bake
   // a figure either - it loads them at runtime instead.

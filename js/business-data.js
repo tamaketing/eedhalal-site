@@ -13,6 +13,7 @@ var EED = {
   businessName: 'EED HALAL',
   phoneDisplay: '098-871-5179',
   phoneHref: 'tel:+66988715179',
+  contactEmail: 'eedh23113@gmail.com',
   lineId: '@eedhalal',
   lineUrl: 'https://line.me/R/ti/p/%40eedhalal',
   halalCertificate: '926/2568',
