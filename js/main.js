@@ -706,11 +706,11 @@
         <img src="' + LOGO_PATH + '" alt="EED HALAL" class="footer-logo-img">\
         <div>\
           <div class="logo-title" style="font-size:1.3rem">EED HALAL</div>\
-          <span style="font-size:0.6rem;font-weight:700;color:var(--accent);letter-spacing:0.15em;text-transform:uppercase">HALAL CERTIFIED</span>\
+          <span style="font-size:0.6rem;font-weight:700;color:var(--accent);letter-spacing:0.15em;text-transform:uppercase">HALAL FOOD</span>\
         </div>\
       </a>\
       <a href="' + PHONE_HREF + '" class="footer-phone" style="margin-top:0.75rem" data-track-event="lead_phone_click" data-track-section="footer" data-track-source="site_footer">' + PHONE_DISPLAY + '</a>\
-      <p class="footer-cert-text">Halal Certified | Regular Receipt Issued</p>\
+      <p class="footer-cert-text">Halal Food | Regular Receipt Issued</p>\
     </div>\
     <div>\
       <div class="footer-heading">Pages</div>\
@@ -766,9 +766,9 @@
     </div>\
   </div>\
   <div class="footer-bottom">\
-    <p class="footer-copy">&copy; 2024 EED HALAL. Halal Certified</p>\
+    <p class="footer-copy">&copy; 2024 EED HALAL. Halal Food</p>\
     <div class="footer-tags">\
-      <span>926/2568</span>\
+      <span>Halal certificate record: 926/2568</span>\
       <span>Best Seller</span>\
       <span>Grilled</span>\
     </div>\
@@ -783,7 +783,7 @@
         <img src="' + LOGO_PATH + '" alt="EED HALAL" class="footer-logo-img">\
         <div>\
           <div class="logo-title" style="font-size:1.3rem">EED HALAL</div>\
-          <span style="font-size:0.6rem;font-weight:700;color:var(--accent);letter-spacing:0.15em;text-transform:uppercase">HALAL CERTIFIED</span>\
+          <span style="font-size:0.6rem;font-weight:700;color:var(--accent);letter-spacing:0.15em;text-transform:uppercase">HALAL FOOD</span>\
         </div>\
       </a>\
       <a href="' + PHONE_HREF + '" class="footer-phone" style="margin-top:0.75rem" data-track-event="lead_phone_click" data-track-section="footer" data-track-source="site_footer">' + PHONE_DISPLAY + '</a>\
@@ -847,7 +847,7 @@
   <div class="footer-bottom">\
     <p class="footer-copy">&copy; 2024 EED HALAL. \u0e2e\u0e32\u0e25\u0e32\u0e25\u0e40\u0e0b\u0e2d\u0e23\u0e4c\u0e15</p>\
     <div class="footer-tags">\
-      <span>926/2568</span>\
+      <span>Halal certificate record: 926/2568</span>\
       <span>\u0e22\u0e2d\u0e14\u0e19\u0e34\u0e22\u0e21</span>\
       <span>Grilled</span>\
     </div>\
@@ -1124,7 +1124,7 @@
               "name": "EED HALAL \u0e23\u0e31\u0e1a\u0e23\u0e2d\u0e07\u0e2e\u0e32\u0e25\u0e32\u0e25\u0e2b\u0e23\u0e37\u0e2d\u0e44\u0e21\u0e48?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "EED HALAL \u0e44\u0e14\u0e49\u0e23\u0e31\u0e1a\u0e01\u0e32\u0e23\u0e23\u0e31\u0e1a\u0e23\u0e2d\u0e07\u0e2e\u0e32\u0e25\u0e32\u0e25\u0e2d\u0e22\u0e48\u0e32\u0e07\u0e40\u0e1b\u0e47\u0e19\u0e17\u0e32\u0e07\u0e01\u0e32\u0e23\u0e08\u0e32\u0e01\u0e2a\u0e33\u0e19\u0e31\u0e01\u0e07\u0e32\u0e19\u0e04\u0e13\u0e30\u0e01\u0e23\u0e23\u0e21\u0e01\u0e32\u0e23\u0e2d\u0e34\u0e2a\u0e25\u0e32\u0e21\u0e1b\u0e23\u0e30\u0e08\u0e33\u0e01\u0e23\u0e38\u0e07\u0e40\u0e17\u0e1e\u0e21\u0e2b\u0e32\u0e19\u0e04\u0e23 \u0e40\u0e25\u0e02\u0e17\u0e35\u0e48 926/2568 \u0e23\u0e31\u0e1a\u0e23\u0e2d\u0e07\u0e2d\u0e32\u0e2b\u0e32\u0e23\u0e1b\u0e23\u0e38\u0e07\u0e1b\u0e23\u0e30\u0e01\u0e2d\u0e1a\u0e1e\u0e23\u0e49\u0e2d\u0e21\u0e23\u0e31\u0e1a\u0e1b\u0e23\u0e30\u0e17\u0e32\u0e19"
+                "text": "EED HALAL มีข้อมูลใบรับรองฮาลาลฉบับเดิม เลขที่ 926/2568 ออกโดยสำนักงานคณะกรรมการอิสลามประจำกรุงเทพมหานคร ติดต่อทีมงานเพื่อตรวจสอบเอกสารฉบับปัจจุบันก่อนจองครับ"
               }
             },
             {

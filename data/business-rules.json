@@ -15,7 +15,8 @@
     "phone": "098-871-5179",
     "operatingDays": "จันทร์-เสาร์",
     "operatingHours": "08:00-18:00",
-    "halalCertificate": "926/2568"
+    "halalCertificate": "926/2568",
+    "halalCertificateRecordStatus": "previous_document_current_status_unverified"
   },
   "services": {
     "mealBox": {
