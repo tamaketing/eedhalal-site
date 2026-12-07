@@ -1,0 +1,37 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import vm from 'node:vm';
+const root=new URL('../',import.meta.url);
+const read=p=>readFileSync(new URL(p,root),'utf8');
+for(const prefix of ['', 'en/']) {
+  test(prefix+'home retains both customer journeys and four provided services',()=>{
+    const html=read(prefix+'index.html');
+    assert.equal((html.match(/class="hm-audience-card"/g)||[]).length,2);
+    assert.deepEqual([...html.matchAll(/class="catering-fact-card" data-service="([^"]+)"/g)].map(m=>m[1]),['buffet','mealBox','foodOnly','snackBox']);
+    for(const dest of ['popular-menu.html','corporate.html','food-only.html','catering-brief.html'])assert.ok(html.includes('href="/'+prefix+dest+'"'),dest);
+    assert.doesNotMatch(html,/href="[^"]*(?:table-service|set-menu)\.html"/);
+  });
+  test(prefix+'quote channels are available and form offers four active services',()=>{
+    const html=read(prefix+'catering-brief.html');
+    assert.deepEqual([...html.matchAll(/<option value="([^"]+)"/g)].map(m=>m[1]),['buffet','mealBox','foodOnly','snackBox']);
+    assert.match(html,/type="submit" value="line"/);assert.match(html,/type="submit" value="email"/);
+  });
+}
+for(const channel of ['line','email']){
+  test('quote '+channel+' prepares a draft without putting customer details into analytics',()=>{
+    const handlers={};
+    const service={options:[{value:''},{value:'mealBox'}],value:'',selectedOptions:[{textContent:'Halal Meal Boxes'}]};
+    const form={dataset:{locale:'en'},elements:{service,date:{}},addEventListener:(event,cb)=>handlers[event]=cb,checkValidity:()=>true};
+    const values={quantity:'25',date:'2027-01-10',location:'Test Hotel',name:'Private Customer',note:'Test note'};
+    const window={location:{search:'?service=mealBox',href:''},dataLayer:[]};
+    const scope={document:{getElementById:()=>form},window,URLSearchParams,FormData:class {get(k){return values[k]}},setTimeout:fn=>fn(),encodeURIComponent};
+    vm.runInNewContext(read('js/catering-brief.js'),scope);
+    assert.equal(service.value,'mealBox');
+    handlers.submit({preventDefault(){},submitter:{value:channel}});
+    assert.ok(window.location.href.startsWith(channel==='email'?'mailto:eedh23113@gmail.com?':'https://line.me/R/oaMessage/'));
+    assert.ok(decodeURIComponent(window.location.href).includes('Private Customer'));
+    const event=JSON.parse(JSON.stringify(window.dataLayer[0]));
+    assert.deepEqual(event,{event:'quote_form_submit_intent',service_group:'mealBox',language:'en',form_id:'catering_brief',contact_channel:channel});
+  });
+}

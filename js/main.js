@@ -36,7 +36,8 @@
   var isEN = EN_PREFIX === '/en';
 
   var HOME_PATH = fileAware(EN_PREFIX + '/index.html');
-  var LANGUAGE_PATH = fileAware(isEN ? '/index.html' : '/en/index.html');
+  var LANG_ALT = document.querySelector('link[rel="alternate"][hreflang="' + (isEN ? 'th' : 'en') + '"]');
+  var LANGUAGE_PATH = fileAware(LANG_ALT ? new URL(LANG_ALT.href).pathname : (isEN ? '/index.html' : '/en/index.html'));
   var ABOUT_PATH = fileAware(EN_PREFIX + '/about.html');
   var STORY_PATH = fileAware(EN_PREFIX + '/story.html');
   var CORPORATE_PATH = fileAware(EN_PREFIX + '/corporate.html');
@@ -45,13 +46,12 @@
   var CONTACT_PATH = fileAware(EN_PREFIX + '/contact.html');
   var CATERING_PATH = fileAware(EN_PREFIX + '/catering.html');
   var BUFFET_PATH = fileAware(EN_PREFIX + '/buffet.html');
-  var TABLE_SERVICE_PATH = fileAware(EN_PREFIX + '/table-service.html');
-  var SET_MENU_PATH = fileAware(EN_PREFIX + '/set-menu.html');
+  var FOOD_ONLY_PATH = fileAware(EN_PREFIX + '/food-only.html');
   var LIVE_COOKING_PATH = fileAware(EN_PREFIX + '/live-cooking-station.html');
   var KHAO_MOK_PATH = fileAware(EN_PREFIX + '/khao-mok.html');
   var GLOSSARY_PATH = fileAware(EN_PREFIX + '/glossary.html');
-  var BLOG_INDEX_PATH = fileAware('/blog/index.html');
-  var CATERING_BRIEF_PATH = fileAware('/catering-brief.html');
+  var BLOG_INDEX_PATH = fileAware(EN_PREFIX + '/blog/index.html');
+  var CATERING_BRIEF_PATH = fileAware(EN_PREFIX + '/catering-brief.html');
   var ORDER_STEPS_PATH = fileAware(EN_PREFIX + '/order-steps.html');
   var DELIVERY_AREA_PATH = fileAware(EN_PREFIX + '/delivery-area.html');
   var HALAL_CERT_PATH = fileAware(EN_PREFIX + '/halal-cert.html');
@@ -213,13 +213,13 @@
   }
 
   function getPageCategory() {
-    var path = window.location.pathname;
+    var path = window.location.pathname.replace(/^\/en\//, '/');
 
     if (path === '/' || path === '/index.html') return 'home';
     if (path === '/contact.html') return 'contact';
     if (path === '/corporate.html') return 'corporate';
     if (path === '/catering.html') return 'catering';
-    if (['/buffet.html', '/table-service.html', '/set-menu.html', '/live-cooking-station.html'].indexOf(path) !== -1) return 'catering';
+    if (['/buffet.html', '/live-cooking-station.html', '/food-only.html'].indexOf(path) !== -1) return 'catering';
     if (path === '/popular-menu.html') return 'menu';
     if (path === '/snack-box.html') return 'menu';
     if (path === '/order-steps.html') return 'order_steps';
@@ -234,7 +234,7 @@
   }
 
   function getLandingPageConfig() {
-    var path = window.location.pathname;
+    var path = window.location.pathname.replace(/^\/en\//, '/');
 
     return LANDING_PAGE_MAP[path] || {
       lp_slug: 'generic',
@@ -548,7 +548,7 @@
       <img src="' + LOGO_PATH + '" alt="EED HALAL" class="logo-img">\
       <div class="logo-text">\
         <div class="logo-title">EED HALAL</div>\
-        <span class="cicot-badge">HALAL \u2713</span>\
+        <span class="cicot-badge">HALAL FOOD</span>\
       </div>\
     </a>\
     <nav class="nav-desktop" aria-label="Primary">\
@@ -556,15 +556,10 @@
       <div class="nav-dropdown">\
         <button class="nav-link nav-dropdown-toggle" aria-expanded="false" aria-haspopup="true">Services <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></button>\
         <div class="nav-dropdown-menu">\
-          <a href="' + CATERING_PATH + '" class="nav-dropdown-item">Catering</a>\
           <a href="' + BUFFET_PATH + '" class="nav-dropdown-item">Buffet</a>\
-          <a href="' + TABLE_SERVICE_PATH + '" class="nav-dropdown-item">Chinese / Thai Table</a>\
-          <a href="' + SET_MENU_PATH + '" class="nav-dropdown-item">Set Menu / Sit-down Dinner</a>\
-          <a href="' + LIVE_COOKING_PATH + '" class="nav-dropdown-item">Live Cooking Station</a>\
-          <a href="' + CORPORATE_PATH + '" class="nav-dropdown-item">Corporate Orders</a>\
+          <a href="' + CORPORATE_PATH + '" class="nav-dropdown-item">Halal Meal Boxes</a>\
+          <a href="' + FOOD_ONLY_PATH + '" class="nav-dropdown-item">Food Only</a>\
           <a href="' + SNACK_BOX_PATH + '" class="nav-dropdown-item">Snack Box</a>\
-          <a href="' + MENU_PATH + '" class="nav-dropdown-item">Menu</a>\
-          <a href="' + KHAO_MOK_PATH + '" class="nav-dropdown-item">Khao Mok</a>\
         </div>\
       </div>\
       <div class="nav-dropdown">\
@@ -574,11 +569,13 @@
           <a href="' + STORY_PATH + '" class="nav-dropdown-item">Our 40-Year Story</a>\
         </div>\
       </div>\
-      <a href="' + CONTACT_PATH + '" class="nav-link">Contact</a>\
+            <a href="' + MENU_PATH + '" class="nav-link">Meal Box Menu</a>\
+<a href="' + CONTACT_PATH + '" class="nav-link">Contact</a>\
     </nav>\
     <div class="nav-actions">\
-      <a href="' + QUOTE_LINE_URL + '" target="_blank" rel="noopener noreferrer" class="btn btn-gold" data-track-event="lead_line_click" data-track-section="header" data-track-source="desktop_nav">\
-        Message LINE\
+      <a class="v2-language-switch" href="' + LANGUAGE_PATH + '" lang="' + (isEN ? 'th' : 'en') + '">' + (isEN ? 'ไทย' : 'EN') + '</a>\
+      <a href="' + CATERING_BRIEF_PATH + '" class="btn btn-gold v2-quote-button">\
+        ' + (isEN ? 'Get a quote' : 'ขอใบเสนอราคา') + '\
       </a>\
     </div>\
     <button class="mobile-toggle" id="mobileMenuBtn" aria-label="Open menu" aria-controls="mobileMenu" aria-expanded="false">\
@@ -597,15 +594,10 @@
       <div class="mobile-dropdown">\
         <button class="mobile-link mobile-dropdown-toggle" type="button" aria-expanded="false" aria-controls="mobileServicesMenu">Services <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></button>\
         <div class="mobile-dropdown-menu" id="mobileServicesMenu">\
-          <a href="' + CATERING_PATH + '" class="mobile-dropdown-item">Catering</a>\
           <a href="' + BUFFET_PATH + '" class="mobile-dropdown-item">Buffet</a>\
-          <a href="' + TABLE_SERVICE_PATH + '" class="mobile-dropdown-item">Chinese / Thai Table</a>\
-          <a href="' + SET_MENU_PATH + '" class="mobile-dropdown-item">Set Menu / Sit-down Dinner</a>\
-          <a href="' + LIVE_COOKING_PATH + '" class="mobile-dropdown-item">Live Cooking Station</a>\
-          <a href="' + CORPORATE_PATH + '" class="mobile-dropdown-item">Corporate Orders</a>\
+          <a href="' + CORPORATE_PATH + '" class="mobile-dropdown-item">Halal Meal Boxes</a>\
+          <a href="' + FOOD_ONLY_PATH + '" class="mobile-dropdown-item">Food Only</a>\
           <a href="' + SNACK_BOX_PATH + '" class="mobile-dropdown-item">Snack Box</a>\
-          <a href="' + MENU_PATH + '" class="mobile-dropdown-item">Menu</a>\
-          <a href="' + KHAO_MOK_PATH + '" class="mobile-dropdown-item">Khao Mok</a>\
         </div>\
       </div>\
       <div class="mobile-dropdown">\
@@ -633,7 +625,7 @@
       <img src="' + LOGO_PATH + '" alt="EED HALAL" class="logo-img">\
       <div class="logo-text">\
         <div class="logo-title">EED HALAL</div>\
-        <span class="cicot-badge">HALAL \u2713</span>\
+        <span class="cicot-badge">HALAL FOOD</span>\
       </div>\
     </a>\
     <nav class="nav-desktop" aria-label="หลัก">\
@@ -641,15 +633,10 @@
       <div class="nav-dropdown">\
         <button class="nav-link nav-dropdown-toggle" aria-expanded="false" aria-haspopup="true">\u0e1a\u0e23\u0e34\u0e01\u0e32\u0e23 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></button>\
         <div class="nav-dropdown-menu">\
-          <a href="' + CATERING_PATH + '" class="nav-dropdown-item">\u0e08\u0e31\u0e14\u0e40\u0e25\u0e35\u0e49\u0e22\u0e07</a>\
           <a href="' + BUFFET_PATH + '" class="nav-dropdown-item">\u0e1a\u0e38\u0e1f\u0e40\u0e1f\u0e48\u0e15\u0e4c</a>\
-          <a href="' + TABLE_SERVICE_PATH + '" class="nav-dropdown-item">โต๊ะจีน / โต๊ะไทยฮาลาล</a>\
-          <a href="' + SET_MENU_PATH + '" class="nav-dropdown-item">อาหารชุดฮาลาล</a>\
-          <a href="' + LIVE_COOKING_PATH + '" class="nav-dropdown-item">Live Cooking Station</a>\
-          <a href="' + CORPORATE_PATH + '" class="nav-dropdown-item">\u0e2d\u0e2d\u0e40\u0e14\u0e2d\u0e23\u0e4c\u0e2d\u0e07\u0e04\u0e4c\u0e01\u0e23</a>\
+          <a href="' + CORPORATE_PATH + '" class="nav-dropdown-item">ข้าวกล่องฮาลาล</a>\
+          <a href="' + FOOD_ONLY_PATH + '" class="nav-dropdown-item">Food Only</a>\
           <a href="' + SNACK_BOX_PATH + '" class="nav-dropdown-item">Snack Box</a>\
-          <a href="' + MENU_PATH + '" class="nav-dropdown-item">\u0e40\u0e21\u0e19\u0e39</a>\
-          <a href="' + KHAO_MOK_PATH + '" class="nav-dropdown-item">\u0e02\u0e49\u0e32\u0e27\u0e2b\u0e21\u0e01</a>\
         </div>\
       </div>\
       <div class="nav-dropdown">\
@@ -659,11 +646,13 @@
           <a href="' + STORY_PATH + '" class="nav-dropdown-item">\u0e40\u0e23\u0e37\u0e48\u0e2d\u0e07\u0e23\u0e32\u0e27 40 \u0e1b\u0e35</a>\
         </div>\
       </div>\
-      <a href="' + CONTACT_PATH + '" class="nav-link">\u0e15\u0e34\u0e14\u0e15\u0e48\u0e2d</a>\
+            <a href="' + MENU_PATH + '" class="nav-link">เมนูข้าวกล่อง</a>\
+<a href="' + CONTACT_PATH + '" class="nav-link">\u0e15\u0e34\u0e14\u0e15\u0e48\u0e2d</a>\
     </nav>\
     <div class="nav-actions">\
-      <a href="' + QUOTE_LINE_URL + '" target="_blank" rel="noopener noreferrer" class="btn btn-gold" data-track-event="lead_line_click" data-track-section="header" data-track-source="desktop_nav">\
-        \u0e17\u0e31\u0e01 LINE\
+      <a class="v2-language-switch" href="' + LANGUAGE_PATH + '" lang="' + (isEN ? 'th' : 'en') + '">' + (isEN ? 'ไทย' : 'EN') + '</a>\
+      <a href="' + CATERING_BRIEF_PATH + '" class="btn btn-gold v2-quote-button">\
+        ' + (isEN ? 'Get a quote' : 'ขอใบเสนอราคา') + '\
       </a>\
     </div>\
     <button class="mobile-toggle" id="mobileMenuBtn" aria-label="เปิดเมนู" aria-controls="mobileMenu" aria-expanded="false">\
@@ -682,15 +671,10 @@
       <div class="mobile-dropdown">\
         <button class="mobile-link mobile-dropdown-toggle" type="button" aria-expanded="false" aria-controls="mobileServicesMenu">\u0e1a\u0e23\u0e34\u0e01\u0e32\u0e23 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></button>\
         <div class="mobile-dropdown-menu" id="mobileServicesMenu">\
-          <a href="' + CATERING_PATH + '" class="mobile-dropdown-item">\u0e08\u0e31\u0e14\u0e40\u0e25\u0e35\u0e49\u0e22\u0e07</a>\
           <a href="' + BUFFET_PATH + '" class="mobile-dropdown-item">\u0e1a\u0e38\u0e1f\u0e40\u0e1f\u0e48\u0e15\u0e4c</a>\
-          <a href="' + TABLE_SERVICE_PATH + '" class="mobile-dropdown-item">โต๊ะจีน / โต๊ะไทยฮาลาล</a>\
-          <a href="' + SET_MENU_PATH + '" class="mobile-dropdown-item">อาหารชุดฮาลาล</a>\
-          <a href="' + LIVE_COOKING_PATH + '" class="mobile-dropdown-item">Live Cooking Station</a>\
-          <a href="' + CORPORATE_PATH + '" class="mobile-dropdown-item">\u0e2d\u0e2d\u0e40\u0e14\u0e2d\u0e23\u0e4c\u0e2d\u0e07\u0e04\u0e4c\u0e01\u0e23</a>\
+          <a href="' + CORPORATE_PATH + '" class="mobile-dropdown-item">ข้าวกล่องฮาลาล</a>\
+          <a href="' + FOOD_ONLY_PATH + '" class="mobile-dropdown-item">Food Only</a>\
           <a href="' + SNACK_BOX_PATH + '" class="mobile-dropdown-item">Snack Box</a>\
-          <a href="' + MENU_PATH + '" class="mobile-dropdown-item">\u0e40\u0e21\u0e19\u0e39</a>\
-          <a href="' + KHAO_MOK_PATH + '" class="mobile-dropdown-item">\u0e02\u0e49\u0e32\u0e27\u0e2b\u0e21\u0e01</a>\
         </div>\
       </div>\
       <div class="mobile-dropdown">\
@@ -739,8 +723,7 @@
         <a href="' + SNACK_BOX_PATH + '">Snack Box</a>\
         <a href="' + CATERING_PATH + '">Catering</a>\
         <a href="' + BUFFET_PATH + '">Buffet</a>\
-        <a href="' + TABLE_SERVICE_PATH + '">Chinese / Thai Table</a>\
-        <a href="' + SET_MENU_PATH + '">Set Menu / Sit-down Dinner</a>\
+      <a href="' + FOOD_ONLY_PATH + '">Food Only</a>\
         <a href="' + LIVE_COOKING_PATH + '">Live Cooking Station</a>\
         <a href="' + CORPORATE_PATH + '">Corporate</a>\
         <a href="' + CONTACT_PATH + '">Contact</a>\
@@ -818,8 +801,7 @@
         <a href="' + SNACK_BOX_PATH + '">\u0e02\u0e2d\u0e07\u0e27\u0e48\u0e32\u0e07 Snack Box</a>\
         <a href="' + CATERING_PATH + '">\u0e1a\u0e23\u0e34\u0e01\u0e32\u0e23\u0e08\u0e31\u0e14\u0e40\u0e25\u0e35\u0e49\u0e22\u0e07</a>\
         <a href="' + BUFFET_PATH + '">\u0e1a\u0e38\u0e1f\u0e40\u0e1f\u0e15\u0e4c\u0e2e\u0e32\u0e25\u0e32\u0e25</a>\
-        <a href="' + TABLE_SERVICE_PATH + '">โต๊ะจีน / โต๊ะไทยฮาลาล</a>\
-        <a href="' + SET_MENU_PATH + '">อาหารชุดฮาลาล</a>\
+      <a href="' + FOOD_ONLY_PATH + '">Food Only</a>\
         <a href="' + LIVE_COOKING_PATH + '">Live Cooking Station</a>\
         <a href="' + CORPORATE_PATH + '">\u0e2d\u0e2d\u0e40\u0e14\u0e2d\u0e23\u0e4c\u0e2d\u0e07\u0e04\u0e4c\u0e01\u0e23</a>\
         <a href="' + CONTACT_PATH + '">\u0e15\u0e34\u0e14\u0e15\u0e48\u0e2d</a>\
@@ -1066,44 +1048,13 @@
   }
 
   function getSeasonalUrgencyConfig() {
-    var now = new Date();
-    var month = now.getMonth() + 1;
-
-    if (month >= 7 && month <= 9) {
-      return {
-        cssClass: 'banner-q3',
-        icon: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>',
-        text: 'กำลังเตรียมงานประชุมหรือสัมมนา? แจ้งวัน จำนวน และสถานที่ให้ทีมช่วยจัดเมนูและเสนอราคาได้ครับ',
-        textEn: 'Planning a meeting or seminar? Share your date, guest count and venue so our team can suggest menus and prepare a quotation.',
-        linkText: 'ให้ทีมช่วยจัดเมนู',
-        linkTextEn: 'Message LINE for a quote',
-        linkHref: QUOTE_LINE_URL
-      };
-    }
-
-    if (month >= 10 && month <= 12) {
-      return {
-        cssClass: 'banner-year-end',
-        icon: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>',
-        text: '\u0e2a\u0e34\u0e49\u0e19\u0e1b\u0e35\u0e07\u0e1a\u0e1b\u0e23\u0e30\u0e21\u0e32\u0e13 \u2014 \u0e43\u0e0a\u0e49\u0e2a\u0e34\u0e17\u0e18\u0e34\u0e4c\u0e07\u0e1a\u0e04\u0e07\u0e40\u0e2b\u0e25\u0e37\u0e2d \u0e2a\u0e31\u0e48\u0e07\u0e02\u0e49\u0e32\u0e27\u0e01\u0e25\u0e48\u0e2d\u0e07\u0e2e\u0e32\u0e25\u0e32\u0e25\u0e2d\u0e07\u0e04\u0e4c\u0e01\u0e23\u0e14\u0e48\u0e27\u0e19 ออกใบเสนอราคา+ใบเสร็จรับเงินได้ทันที',
-        textEn: 'Year-end parties and company trips are coming — order meal boxes early. Quotations and receipts available.',
-        linkText: '\u0e17\u0e31\u0e01 LINE \u0e40\u0e25\u0e22',
-        linkTextEn: 'Message LINE now',
-        linkHref: QUOTE_LINE_URL
-      };
-    }
-
     return {
       cssClass: 'banner-default',
       icon: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>',
-      text: STARTING_PRICE
-        ? '\u0e2a\u0e31\u0e48\u0e07\u0e02\u0e49\u0e32\u0e27\u0e01\u0e25\u0e48\u0e2d\u0e07\u0e0e\u0e32\u0e25\u0e32\u0e25\u0e2d\u0e07\u0e04\u0e4c\u0e01\u0e23 \u0e23\u0e32\u0e04\u0e32\u0e40\u0e23\u0e34\u0e48\u0e21 ' + STARTING_PRICE + ' \u0e1a\u0e32\u0e17 ออกใบเสนอราคา+ใบเสร็จรับเงินได้'
-        : '\u0e2a\u0e31\u0e48\u0e07\u0e02\u0e49\u0e32\u0e27\u0e01\u0e25\u0e48\u0e2d\u0e07\u0e0e\u0e32\u0e25\u0e32\u0e25\u0e2d\u0e07\u0e04\u0e4c\u0e01\u0e23 ขอใบเสนอราคา+ใบเสร็จรับเงินได้ทันที',
-      textEn: STARTING_PRICE
-        ? 'Order halal meal boxes for your company. Starting from ' + STARTING_PRICE + ' THB — quotations and receipts available.'
-        : 'Order halal meal boxes for your company — quotations and receipts available right away.',
-      linkText: '\u0e17\u0e31\u0e01 LINE \u0e02\u0e2d\u0e43\u0e1a\u0e40\u0e2a\u0e19\u0e2d\u0e23\u0e32\u0e04\u0e32',
-      linkTextEn: 'Message LINE for a quotation',
+      text: 'วางแผนอาหารงานประชุม งานเลี้ยง หรือกรุ๊ปเดินทาง แจ้งวัน จำนวน และสถานที่ให้เราช่วยเลือกเมนู',
+      textEn: 'Planning a meeting, group trip or event? Share your date, group size and venue.',
+      linkText: 'สอบถามทาง LINE',
+      linkTextEn: 'Ask on LINE',
       linkHref: QUOTE_LINE_URL
     };
   }
@@ -1299,7 +1250,7 @@
     ready.then(function () {
       STARTING_PRICE = (typeof EED !== 'undefined') ? EED.startingPrice : null;
       injectJsonLdSchema();
-      injectUrgencyBanner();
+      if (!document.getElementById('brief')) injectUrgencyBanner();
     });
     initTracking();
     initFAQ();

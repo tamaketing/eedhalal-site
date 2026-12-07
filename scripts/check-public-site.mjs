@@ -326,6 +326,10 @@ export async function checkPublicSite(root = ROOT) {
     ['buffet-menu.html', 'https://eedhalal.com/buffet.html'],
     ['delivery-terms.html', 'https://eedhalal.com/delivery-area.html'],
     ['delivery.html', 'https://eedhalal.com/delivery-area.html'],
+    ['table-service.html', 'https://eedhalal.com/catering.html'],
+    ['set-menu.html', 'https://eedhalal.com/catering.html'],
+    ['en/table-service.html', 'https://eedhalal.com/en/catering.html'],
+    ['en/set-menu.html', 'https://eedhalal.com/en/catering.html'],
   ]);
   const banned = [/100[–-]150/, /POPULARMENU_START89/, /within one day/i, /กรุงเทพฯ(?:ฯ)?\s*และปริมณฑล/, /Bangkok\s*(?:&amp;|and)\s*(?:the\s*)?metropolitan area/i];
 
@@ -338,7 +342,7 @@ export async function checkPublicSite(root = ROOT) {
     else if (!redirectCanonicals.has(file)) canonicalUrls.add(canonical);
 
     const counterpart = file.startsWith('en/') ? file.slice(3) : `en/${file}`;
-    if (contents.has(counterpart)) {
+    if (!redirectCanonicals.has(file) && contents.has(counterpart)) {
       const hreflangs = getHreflangs(html);
       const th = file.startsWith('en/') ? pageUrl(counterpart) : pageUrl(file);
       const en = file.startsWith('en/') ? pageUrl(file) : pageUrl(counterpart);

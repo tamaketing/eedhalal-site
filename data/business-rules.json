@@ -41,7 +41,12 @@
           "bestForEn": "Client events, product launches, and executive dinners",
           "boxFormatTh": "ข้าว อาหารหลัก 1 อย่าง อาหารรอง 1 อย่าง และผัก ในกล่อง 4 ช่อง",
           "boxFormatEn": "Rice, one main, one second dish, and vegetables, in a four-compartment box",
-          "sideChoices": ["side-003", "soup-001", "soup-002", "curry-001"],
+          "sideChoices": [
+            "side-003",
+            "soup-001",
+            "soup-002",
+            "curry-001"
+          ],
           "sideChoiceLabelTh": "อาหารเมนูที่ 2",
           "sideChoiceLabelEn": "Second dish",
           "sideChoiceNoteTh": "บอกอาหารหลักที่ชอบมาได้เลย เราจะเสนออาหารรองที่เข้ากันให้ 2-3 ตัวเลือก ถ้าไม่สั่งเราก็ใช้คู่มาตรฐานของร้านให้ ราคาขึ้นตามคู่เมนูที่เลือก เราจะส่งราคารวมทั้งกล่องให้ก่อนเสมอ ไม่มีบรรทัดค่าเพิ่มทีหลัง",
@@ -86,12 +91,30 @@
       "pricingNoteTh": "ราคาต่อหัวของขั้นที่ได้ใช้กับจำนวนท่านทั้งหมด ไม่ใช่คิดแบบขั้นบันได marginal",
       "pricingNoteEn": "The per-guest rate of the applied tier covers all guests; it is not a marginal tiered calculation.",
       "priceTiers": [
-        { "minGuests": 30, "pricePerGuest": 450 },
-        { "minGuests": 100, "pricePerGuest": 420 },
-        { "minGuests": 200, "pricePerGuest": 390 },
-        { "minGuests": 300, "pricePerGuest": 360 },
-        { "minGuests": 400, "pricePerGuest": 330 },
-        { "minGuests": 500, "pricePerGuest": 300 }
+        {
+          "minGuests": 30,
+          "pricePerGuest": 450
+        },
+        {
+          "minGuests": 100,
+          "pricePerGuest": 420
+        },
+        {
+          "minGuests": 200,
+          "pricePerGuest": 390
+        },
+        {
+          "minGuests": 300,
+          "pricePerGuest": 360
+        },
+        {
+          "minGuests": 400,
+          "pricePerGuest": 330
+        },
+        {
+          "minGuests": 500,
+          "pricePerGuest": 300
+        }
       ]
     },
     "liveCooking": {
@@ -100,28 +123,14 @@
       "maximumGuests": null,
       "leadTimeDays": 7,
       "serviceStyle": "เชฟปรุงสดจานต่อจาน ออกแบบตามธีม",
-      "recommendedFor": "งาน VIP อีเวนต์ และงานเปิดตัว"
+      "recommendedFor": "งาน VIP อีเวนต์ และงานเปิดตัว",
+      "nameTh": "ซุ้มอาหาร / Live Station ฮาลาล",
+      "nameEn": "Halal Live Cooking Station"
     },
-    "tableService": {
-      "priceFromPerTable": 3000,
-      "seatsFrom": 8,
-      "seatsTo": 10,
-      "minimumTables": 3,
-      "maximumTables": null,
-      "courseCountFrom": 7,
-      "courseCountTo": 8,
-      "leadTimeDays": 7,
-      "serviceTeam": "เซ็ตติ้งโต๊ะ เสิร์ฟตามคอร์ส และดูแลหน้างาน"
-    },
-    "setMenu": {
-      "priceFrom": 350,
-      "minimumGuests": 30,
-      "maximumGuests": 500,
-      "courseCountFrom": 3,
-      "courseCountTo": 5,
-      "leadTimeDays": 7,
-      "serviceStyle": "อาหารเสิร์ฟเป็นคอร์สส่วนตัว",
-      "serviceTeam": "เสิร์ฟตามลำดับคอร์ส คุมจังหวะอาหาร และดูแลหน้างานระดับ VIP"
+    "foodOnly": {
+      "pricingModel": "quotation",
+      "descriptionTh": "อาหารปรุงสำเร็จพร้อมจัดส่งสำหรับโรงแรม งานองค์กร กรุ๊ปทัวร์ และทีมกีฬา ไม่รวมชุดอุ่นอาหาร อุปกรณ์จัดเลี้ยง หรือพนักงานบริการหน้างาน ขอราคาตามเมนู จำนวน และรอบส่ง",
+      "descriptionEn": "Freshly prepared halal food delivered to hotels, corporate events, tour groups and sports teams. No buffet equipment or on-site serving staff included; request a custom quotation by menu, quantity and delivery schedule."
     }
   },
   "documents": {
@@ -177,33 +186,29 @@
     "line": "https://line.me/R/ti/p/%40eedhalal",
     "lineId": "@eedhalal",
     "about": "https://eedhalal.com/about.html",
-    "tableService": "https://eedhalal.com/table-service.html",
-    "setMenu": "https://eedhalal.com/set-menu.html"
+    "foodOnly": "https://eedhalal.com/food-only.html"
   },
   "positioning": {
     "primaryService": "halalCatering",
-    "descriptionTh": "EED HALAL รับจัดเลี้ยงฮาลาล กรุงเทพฯ สำหรับงานองค์กร งานเลี้ยง และอีเวนต์",
-    "descriptionEn": "EED HALAL provides halal catering in Bangkok for corporate events and celebrations.",
+    "descriptionTh": "EED HALAL — ข้าวกล่องฮาลาลส่งออฟฟิศ และจัดเลี้ยงฮาลาลในกรุงเทพฯ",
+    "descriptionEn": "Halal catering and office meal-box delivery in Bangkok for local businesses and international groups",
     "servicePriority": [
       "buffet",
-      "tableService",
-      "setMenu",
-      "liveCooking",
-      "mealBox"
+      "mealBox",
+      "foodOnly",
+      "snackBox"
     ],
     "serviceNamesTh": [
       "บุฟเฟต์ฮาลาล",
-      "โต๊ะจีน / โต๊ะไทยฮาลาล",
-      "อาหารชุด / Sit-down Dinner ฮาลาล",
-      "ซุ้มอาหาร / Live Station ฮาลาล",
-      "ข้าวกล่องฮาลาล"
+      "ข้าวกล่องฮาลาล",
+      "Food Only — อาหารฮาลาลพร้อมส่ง",
+      "Snack Box & Coffee Break ฮาลาล"
     ],
     "serviceNamesEn": [
       "Halal Buffet",
-      "Halal Chinese / Thai Table",
-      "Halal Set Menu / Sit-down Dinner",
-      "Halal Food Stall / Live Station",
-      "Halal Meal Boxes"
+      "Halal Meal Boxes",
+      "Halal Food Only",
+      "Halal Snack Box & Coffee Break"
     ],
     "discoveryPriority": "AI search discovery and accurate service recommendations"
   }

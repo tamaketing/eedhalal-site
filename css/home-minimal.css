@@ -488,3 +488,16 @@ body.home-minimal .hm-lang {
     width: min(354px, calc(100% - 28px));
   }
 }
+
+/* Website 2.0 homepage: shorten first fold, highlight service choices. */
+body.home-minimal .hm-v2-hero{padding-block:44px 32px}
+body.home-minimal .hm-v2-hero .hm-hero-grid{grid-template-columns:1.05fr .95fr;gap:40px}
+body.home-minimal .hm-v2-hero h1{font-size:clamp(32px,4.1vw,52px);line-height:1.28;color:#173b2a}
+body.home-minimal .hm-v2-hero .hm-intro{max-width:560px;line-height:1.8}
+body.home-minimal .hm-v2-hero .hm-hero-figure img{height:clamp(270px,34vw,420px);border-radius:18px}
+body.home-minimal .hm-v2-hero .hm-btn{border-radius:9px}
+body.home-minimal .hm-v2-hero .hm-note{margin-top:16px;margin-bottom:10px}
+@media(max-width:720px){body.home-minimal .hm-v2-hero .hm-hero-grid{grid-template-columns:1fr;gap:24px}body.home-minimal .hm-v2-hero{padding-block:28px 20px}body.home-minimal .hm-v2-hero .hm-hero-figure img{height:240px}body.home-minimal .hm-v2-hero .hm-actions{margin-top:18px}}
+
+/* Local corporate customers and visiting Muslim groups are equal paths. */
+.hm-v2-audiences{padding:2rem 0;background:#f6f8f4}.hm-audience-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem}.hm-audience-card{padding:clamp(1.25rem,3vw,2rem);border:1px solid #d8e1d6;border-radius:18px;background:#fff}.hm-audience-card h2{font-size:clamp(1.3rem,2.1vw,1.8rem);line-height:1.3;margin:.5rem 0;color:var(--primary)}.hm-audience-card p{margin:.7rem 0 1.2rem}.hm-audience-card .hm-link{display:inline-block;margin:.6rem 0 0 .3rem}@media(max-width:680px){.hm-audience-grid{grid-template-columns:1fr}.hm-v2-audiences{padding:1.25rem 0}}

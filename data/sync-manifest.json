@@ -591,16 +591,12 @@
         "faq.html",
         "index.html",
         "live-cooking-station.html",
-        "set-menu.html",
-        "table-service.html",
         "en/about.html",
         "en/buffet.html",
         "en/catering.html",
         "en/faq.html",
         "en/index.html",
-        "en/live-cooking-station.html",
-        "en/set-menu.html",
-        "en/table-service.html"
+        "en/live-cooking-station.html"
       ]
     },
     {
@@ -619,18 +615,14 @@
         "faq.html",
         "index.html",
         "live-cooking-station.html",
-        "set-menu.html",
         "snack-box.html",
-        "table-service.html",
         "en/about.html",
         "en/buffet.html",
         "en/catering.html",
         "en/faq.html",
         "en/index.html",
         "en/live-cooking-station.html",
-        "en/set-menu.html",
         "en/snack-box.html",
-        "en/table-service.html",
         "llms.txt",
         "llms-full.md",
         "data/rich-menu.json"
@@ -749,12 +741,10 @@
         "en/reviews.html",
         "en/sathorn-silom.html",
         "en/sathorn.html",
-        "en/set-menu.html",
         "en/silom.html",
         "en/snack-box.html",
         "en/story.html",
         "en/sukhumvit.html",
-        "en/table-service.html",
         "faq.html",
         "glossary.html",
         "halal-cert.html",
@@ -779,12 +769,10 @@
         "sathorn.html",
         "scripts/mealbox-tiers.mjs",
         "scripts/popular-menu-page.mjs",
-        "set-menu.html",
         "silom.html",
         "snack-box.html",
         "story.html",
-        "sukhumvit.html",
-        "table-service.html"
+        "sukhumvit.html"
       ]
     },
     {

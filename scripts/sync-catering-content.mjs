@@ -67,9 +67,8 @@ function tierNames(rules, id, en) {
 
 export function serviceFacts(rules, id, en, floors = null) {
   const s = rules.services[id];
-  if (id === 'tableService') return en
-    ? `From ${s.priceFromPerTable.toLocaleString('en-US')} THB/table; ${s.seatsFrom}–${s.seatsTo} guests/table; minimum ${s.minimumTables} tables. Book at least ${s.leadTimeDays} days ahead.`
-    : `เริ่ม ${s.priceFromPerTable.toLocaleString('en-US')} บาท/โต๊ะ โต๊ะละ ${s.seatsFrom}–${s.seatsTo} ท่าน ขั้นต่ำ ${s.minimumTables} โต๊ะ อาหาร ${s.courseCountFrom}–${s.courseCountTo} รายการ จองล่วงหน้าอย่างน้อย ${s.leadTimeDays} วัน`;
+  if (id === 'foodOnly') return s[en ? 'descriptionEn' : 'descriptionTh'];
+  if (id === 'snackBox') return en ? `From ${s.priceFrom} THB/box, minimum ${s.minimumOrder} boxes.` : `เริ่ม ${s.priceFrom} บาท/กล่อง ขั้นต่ำ ${s.minimumOrder} กล่อง`;
   if (id === 'mealBox') {
     const price = floors ? tierPriceLine(rules, floors, en) : (en ? 'See the meal-box tier table for each starting price.' : 'ดูราคาเริ่มต้นของแต่ละระดับได้ที่ตารางระดับข้าวกล่อง');
     return en
@@ -81,19 +80,24 @@ export function serviceFacts(rules, id, en, floors = null) {
     : `เริ่ม ${s.priceFrom} บาท/ท่าน ขั้นต่ำ ${s.minimumGuests} คน${s.maximumGuests ? ` สูงสุด ${s.maximumGuests} คน` : ' จำนวนที่รองรับให้ทีมยืนยันตามงาน'} จองล่วงหน้าอย่างน้อย ${s.leadTimeDays} วัน`;
 }
 
-export function renderCatalog(rules, en, detailId, floors = null) {
+export function renderCatalog(rules, en, detailId, floors = null, visual = false) {
   const ids = detailId ? [detailId] : rules.positioning.servicePriority;
   const names = en ? rules.positioning.serviceNamesEn : rules.positioning.serviceNamesTh;
   const url = (id) => new URL(rules.urls[id === 'mealBox' ? 'corporate' : id]).pathname.replace(/^\//, en ? '/en/' : '/');
   const cards = ids.map((id) => {
-    const name = names[rules.positioning.servicePriority.indexOf(id)];
-    return `<article class="catering-fact-card" data-service="${id}"><h3><a href="${url(id)}">${escape(name)}</a></h3><p>${escape(serviceFacts(rules, id, en, floors))}</p></article>`;
+    const name = names[rules.positioning.servicePriority.indexOf(id)] || rules.services[id][en ? 'nameEn' : 'nameTh'];
+    const images = {buffet:'buffet-hero-setup.jpg',mealBox:'premium-set.jpg',foodOnly:'buffet-menu-pad.jpg',snackBox:'snackbox/set50-2-1.jpg'};
+    const labels = {buffet: en?'Full-service buffet':'จัดไลน์พร้อมทีมบริการ',mealBox: en?'Meetings and corporate meals':'ประชุมและอาหารพนักงาน',foodOnly: en?'Hotels, tour groups and sports teams':'โรงแรม กรุ๊ปทัวร์ และทีมกีฬา',snackBox: en?'Meeting breaks':'พักเบรกประชุม'};
+    const photo = visual && images[id] ? '<a class="service-card-image" href="'+url(id)+'"><img src="/img/'+images[id]+'" alt="'+escape(name)+'" width="440" height="260" loading="lazy" decoding="async"></a>' : '';
+    const label = visual && labels[id] ? '<span class="service-card-label">'+escape(labels[id])+'</span>' : '';
+    const action = visual ? '<a class="service-card-link" href="'+url(id)+'">'+(en?'Explore service':'ดูรายละเอียดบริการ')+' <span aria-hidden="true">→</span></a>' : '';
+    return `<article class="catering-fact-card" data-service="${id}">${photo}<div class="service-card-content">${label}<h3><a href="${url(id)}">${escape(name)}</a></h3><p>${escape(serviceFacts(rules, id, en, floors))}</p>${action}</div></article>`;
   }).join('\n');
   const summary = rules.positioning[en ? 'descriptionEn' : 'descriptionTh'];
   const policy = en
     ? `All listed services are halal. Final menus, equipment, staffing, capacity and transport costs are confirmed in your quotation. Locations outside Bangkok are quoted case by case. Deposit ${rules.paymentTerms.bookingDepositPercent}%; catering balance due ${rules.paymentTerms.cateringBalanceDaysBeforeEvent} days before the event, meal-box balance ${rules.paymentTerms.mealBoxBalanceDaysBeforeDelivery} day before delivery.`
     : `บริการทั้งหมดเป็นฮาลาล เมนู อุปกรณ์ ทีมบริการ จำนวนที่รองรับ และค่าขนส่งให้ทีมยืนยันในใบเสนอราคาของแต่ละงาน พื้นที่นอกกรุงเทพฯ สอบถามเป็นรายกรณี มัดจำ ${rules.paymentTerms.bookingDepositPercent}% งานจัดเลี้ยงชำระส่วนที่เหลือก่อนวันงาน ${rules.paymentTerms.cateringBalanceDaysBeforeEvent} วัน ข้าวกล่องก่อนส่ง ${rules.paymentTerms.mealBoxBalanceDaysBeforeDelivery} วัน`;
-  return `<!-- BUSINESS-RULES:CATERING -->\n<section class="section catering-facts" aria-label="${en ? 'Halal catering services' : 'บริการจัดเลี้ยงฮาลาล'}"><div class="container"><h2>${detailId ? (en ? 'Service details and booking' : 'รายละเอียดบริการและการจอง') : escape(summary)}</h2><div class="catering-facts-grid">${cards}</div><p>${escape(policy)}</p><p>${en ? `Additional service: halal Snack Box / Coffee Break from ${rules.services.snackBox.priceFrom} THB/box, minimum ${rules.services.snackBox.minimumOrder} boxes.` : `บริการเสริม: Snack Box / Coffee Break ฮาลาล เริ่ม ${rules.services.snackBox.priceFrom} บาท/กล่อง ขั้นต่ำ ${rules.services.snackBox.minimumOrder} กล่อง`}</p><a class="btn btn-primary" href="/catering-brief.html">${en ? 'Request an event quotation' : 'ขอใบเสนอราคาจัดเลี้ยง'}</a> <a class="btn btn-outline" href="/popular-menu.html">${en ? 'Browse meal-box menus' : 'ดูรายการข้าวกล่อง'}</a></div></section>\n<!-- /BUSINESS-RULES:CATERING -->`;
+  return `<!-- BUSINESS-RULES:CATERING -->\n<section ${visual ? 'id="services" class="section catering-facts service-catalog-v2"' : 'class="section catering-facts"'} aria-label="${en ? 'Halal catering services' : 'บริการจัดเลี้ยงฮาลาล'}"><div class="container"><h2>${detailId ? (en ? 'Service details and booking' : 'รายละเอียดบริการและการจอง') : escape(summary)}</h2><div class="catering-facts-grid">${cards}</div><p>${escape(policy)}</p>${detailId === 'buffet' || detailId === 'liveCooking' ? `<p><a href="${en ? '/en' : ''}/snack-box.html">${en ? 'Snack Box &amp; Coffee Break' : 'Snack Box &amp; Coffee Break ฮาลาล'}</a> — ${escape(serviceFacts(rules, 'snackBox', en, floors))}</p>` : ''}<p>${en ? 'Live Cooking Station is available as an option for events: ' : 'ซุ้มอาหารปรุงสดเป็นตัวเลือกเสริมสำหรับงานจัดเลี้ยง: '}<a href="${en ? '/en' : ''}/live-cooking-station.html">${en ? 'Live Cooking Station' : 'ดู Live Station'}</a>.</p><a class="btn btn-primary" href="${en ? '/en' : ''}/catering-brief.html">${en ? 'Request an event quotation' : 'ขอใบเสนอราคาจัดเลี้ยง'}</a> <a class="btn btn-outline" href="${en ? '/en' : ''}/popular-menu.html">${en ? 'Browse meal-box menus' : 'ดูรายการข้าวกล่อง'}</a></div></section>\n<!-- /BUSINESS-RULES:CATERING -->`;
 }
 
 export async function syncCateringContent({ write = false } = {}) {
@@ -120,7 +124,7 @@ export async function syncCateringContent({ write = false } = {}) {
   };
   const urls = rules.positioning.servicePriority.map(id => rules.urls[id === 'mealBox' ? 'corporate' : id]);
   const names = (en) => rules.positioning[en ? 'serviceNamesEn' : 'serviceNamesTh'];
-  const details = { 'buffet.html': 'buffet', 'table-service.html': 'tableService', 'set-menu.html': 'setMenu', 'live-cooking-station.html': 'liveCooking' };
+  const details = { 'buffet.html': 'buffet', 'food-only.html': 'foodOnly', 'live-cooking-station.html': 'liveCooking' };
   const overviewPages = ['index.html', 'catering.html', 'about.html', 'faq.html'];
   const tierTablePages = ['popular-menu.html'];
   const tierCardPages = ['index.html'];
@@ -137,7 +141,7 @@ export async function syncCateringContent({ write = false } = {}) {
     else html = html.replace(/(<div id="footer"[^>]*>)/, `${nav}\n$1`);
     if (!html.includes('<!-- BUSINESS-RULES:SERVICE-LINKS -->')) throw new Error(`${file}: missing footer insertion point`);
     if (overviewPages.includes(base) || details[base]) {
-      const block = renderCatalog(rules, en, details[base], floors);
+      const block = renderCatalog(rules, en, details[base], floors, ['index.html', 'catering.html'].includes(base));
       if (html.includes('<!-- BUSINESS-RULES:CATERING -->')) html = html.replace(/<!-- BUSINESS-RULES:CATERING -->[\s\S]*?<!-- \/BUSINESS-RULES:CATERING -->/, block);
       else {
         const h1 = html.indexOf('</h1>');
@@ -160,7 +164,7 @@ export async function syncCateringContent({ write = false } = {}) {
     }
     // These service pages previously had no structured data. Keep their graph
     // generated from the same facts as the visible service details, in both languages.
-    if (['table-service.html', 'set-menu.html'].includes(base)) {
+    if (base === 'food-only.html') {
       const url = `${new URL(rules.urls[details[base]]).origin}/${file}`;
       const title = /<title>([^<]*)<\/title>/.exec(html)?.[1];
       const description = /<meta\b[^>]*name="description"[^>]*content="([^"]*)"/.exec(html)?.[1];
@@ -227,6 +231,10 @@ export async function syncCateringContent({ write = false } = {}) {
       visit(graph);
       return changed ? `${open}\n${JSON.stringify(graph, null, 2)}\n${close}` : all;
     });
+    if (base === 'catering-brief.html') {
+      const options = '<option value="">' + (en ? 'Select a service' : 'เลือกบริการ') + '</option>' + rules.positioning.servicePriority.map((id, i) => '<option value="'+id+'">'+escape(names(en)[i])+'</option>').join('');
+      html = html.replace(/(<select name="service" required>)[\s\S]*?(<\/select>)/, '$1'+options+'$2');
+    }
     if (!html.includes('href="/llms.txt"')) html = html.replace('</head>', '<link rel="llms.txt" href="/llms.txt">\n</head>');
     await plan(file, html);
   }
@@ -248,15 +256,13 @@ export async function syncCateringContent({ write = false } = {}) {
     if (tier.sideChoiceNoteEn) lines.push(`  ${tier.sideChoiceNoteEn}`);
     return lines.join('\n');
   }).join('\n');
-  const knowledge = `## Service priority and canonical facts\n${rules.positioning.descriptionEn}\n${rules.positioning.descriptionTh}\n\n${rules.positioning.servicePriority.map((id, i) => `${i + 1}. ${names(false)[i]} / ${names(true)[i]} — ${serviceFacts(rules, id, true, floors)} ${urls[i]}`).join('\n')}\n\nAll services above are halal. Snack Box is an additional service: from ${rules.services.snackBox.priceFrom} THB/box, minimum ${rules.services.snackBox.minimumOrder} boxes.\n\n## Meal-box tiers\n${tierKnowledge}\nTier starting prices are computed from the sets open for sale, never typed by hand.\nBusiness data source: \`data/business-rules.json\`. Match the customer's specific service request; this priority is for general business introductions.\n`;
+  const knowledge = `## Service priority and canonical facts\n${rules.positioning.descriptionEn}\n${rules.positioning.descriptionTh}\n\n${rules.positioning.servicePriority.map((id, i) => `${i + 1}. ${names(false)[i]} / ${names(true)[i]} — ${serviceFacts(rules, id, true, floors)} ${urls[i]}`).join('\n')}\n\nAll four primary service groups are halal. Live Cooking Station is a buffet/event option: from ${rules.services.liveCooking.priceFrom} THB/guest, minimum ${rules.services.liveCooking.minimumGuests} guests. ${rules.urls.liveCooking}\n\n## Meal-box tiers\n${tierKnowledge}\nTier starting prices are computed from the sets open for sale, never typed by hand.\nBusiness data source: \`data/business-rules.json\`. Match the customer's specific service request; this priority is for general business introductions.\n`;
   for (const file of ['llms.txt', 'llms-full.md']) {
     let s = await read(file);
     const block = `<!-- BUSINESS-RULES:AI -->\n${knowledge}<!-- /BUSINESS-RULES:AI -->`;
     s = s.includes('<!-- BUSINESS-RULES:AI -->') ? s.replace(/<!-- BUSINESS-RULES:AI -->[\s\S]*?<!-- \/BUSINESS-RULES:AI -->/, block) : s.replace(/^(#[^\n]*\n)/, `$1\n${block}\n`);
     await plan(file, s);
   }
-  const brief = changes.find(c => c.file === 'catering-brief.html')?.next ?? await read('catering-brief.html');
-  await plan('catering-brief.html', brief.replace(/(<select name="service" required>)[\s\S]*?(<\/select>)/, `$1<option value="">เลือกรูปแบบ</option>${names(false).map(n => `<option>${escape(n)}</option>`).join('')}$2`));
   if (!write && changes.length) throw new Error(`Catering content is out of sync: ${changes.map(c => c.file).join(', ')}. Run node scripts/sync-catering-content.mjs --write`);
   if (write) for (const { file, next } of changes) await writeFile(path.join(ROOT, file), next, 'utf8');
   console.log(`Catering content ${write ? 'updated' : 'verified'}: ${changes.length} changed file(s).`);
