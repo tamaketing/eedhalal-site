@@ -172,7 +172,7 @@ test('Thai contact retains all original LINE fields in the compact shared form',
 });
 
 test('ongoing anonymized sports catering case is discoverable and accurate in five locales',async()=>{
- const {CASE_DATE,caseCopy,casePath,foodPath,quotePath}=await import('../scripts/sports-case-study-content.mjs');
+ const {CASE_DATE,CASE_IMAGE,caseCopy,casePath,foodPath,quotePath}=await import('../scripts/sports-case-study-content.mjs');
  for(const lang of Object.keys(caseCopy)){
   const html=read(casePath(lang).slice(1));
   assert.match(html,/data-case-status="ongoing" data-case-date="2026-12-08"/);
@@ -184,6 +184,15 @@ test('ongoing anonymized sports catering case is discoverable and accurate in fi
   assert.equal(article.inLanguage,lang);
   assert.equal(article.datePublished,CASE_DATE);
   assert.equal(article.dateModified,CASE_DATE);
+  assert.equal(article.image,'https://eedhalal.com'+CASE_IMAGE);
+  assert.ok(html.includes('src="'+CASE_IMAGE+'"'));
+  assert.ok(html.includes('property="og:image" content="https://eedhalal.com'+CASE_IMAGE+'"'));
+  assert.ok(html.includes(caseCopy[lang].photoAlt));
+  assert.ok(html.includes(caseCopy[lang].photo.replaceAll('&','&amp;').replaceAll('"','&quot;')));
+  const image=readFileSync(new URL(CASE_IMAGE.slice(1),root));
+  assert.equal(image.subarray(0,4).toString(),'RIFF');
+  assert.equal(image.subarray(8,12).toString(),'WEBP');
+  assert.ok(image.length<250000,'optimized delivery photo');
   assert.ok(!html.includes('aggregateRating'));
   for(const peer of Object.keys(caseCopy))assert.ok(html.includes('hreflang="'+peer+'" href="https://eedhalal.com'+casePath(peer)+'"'));
   for(const file of ['sitemap.xml','llms.txt','llms-full.md'])assert.ok(read(file).includes('https://eedhalal.com'+casePath(lang)));

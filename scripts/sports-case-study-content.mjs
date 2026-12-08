@@ -1,6 +1,7 @@
 // Localized, anonymized case study. Update status only after the work is confirmed complete.
 export const CASE_PAGE='sports-team-catering.html';
 export const CASE_DATE='2026-12-08';
+export const CASE_IMAGE='/img/sports-team-delivery.webp';
 const prefix=lang=>lang==='th'?'':'/'+lang;
 export const casePath=lang=>prefix(lang)+'/'+CASE_PAGE;
 export const foodPath=lang=>prefix(lang)+'/food-only.html';
@@ -42,11 +43,12 @@ export const caseCopy={
     "food": "ดูบริการจัดอาหารส่งถึงสถานที่",
     "menuLink": "ดูเมนูข้าวกล่องฮาลาลเพิ่มเติม",
     "note": "งานนี้ยังอยู่ระหว่างดำเนินการในเดือนธันวาคม 2569 เราขอไม่เปิดเผยชื่อทีมและข้อมูลส่วนตัวของน้อง ๆ นะครับ",
-    "photo": "ภาพอาหารของ EED HALAL ใช้ประกอบเรื่องนี้",
+    "photo": "ภาพจากการส่งอาหารจริง ปรับแต่งด้วย AI และปกปิดข้อมูลสถานที่",
     "teaserTitle": "พาทีมมาไทยหลายวัน ไม่ต้องปวดหัวเรื่องอาหาร",
     "teaserText": "มาดูว่าเราช่วยวางแผนอาหารฮาลาลตลอด 14 วันให้ทีมฟุตบอลเยาวชนจากสิงคโปร์อย่างไร ตั้งแต่การจัดส่งหลายสถานที่ไปจนถึงปรับเมนูให้น้อง ๆ กินง่ายขึ้น",
     "teaserLink": "อ่านเรื่องราวของทีมสิงคโปร์",
-    "label": "เรื่องราวจากงานจริง"
+    "label": "เรื่องราวจากงานจริง",
+    "photoAlt": "กล่องอาหารบนรถเข็นระหว่างจัดส่งอาหาร"
   },
   "en": {
     "lang": "Language",
@@ -83,11 +85,12 @@ export const caseCopy={
     "food": "Explore our food delivery service",
     "menuLink": "Explore halal meal box menus",
     "note": "This story follows an ongoing booking in December 2026. We keep the team's identity and personal details private.",
-    "photo": "EED HALAL food, shown for illustration",
+    "photo": "From an actual food delivery, AI-retouched to protect the venue's privacy.",
     "teaserTitle": "Bringing a team to Thailand for several days?",
     "teaserText": "See how we're planning 14 days of halal meals for a Singapore youth football team, from deliveries at several venues to milder menu options based on their feedback.",
     "teaserLink": "Read the Singapore team's story",
-    "label": "A team’s story"
+    "label": "A team’s story",
+    "photoAlt": "An insulated food box on a trolley during meal delivery"
   },
   "ms": {
     "lang": "Bahasa",
@@ -124,11 +127,12 @@ export const caseCopy={
     "food": "Lihat perkhidmatan penghantaran makanan",
     "menuLink": "Lihat menu nasi kotak halal",
     "note": "Kisah ini mengenai tempahan yang masih berlangsung pada Disember 2026. Identiti dan butiran peribadi pasukan dirahsiakan.",
-    "photo": "Hidangan EED HALAL sebagai ilustrasi",
+    "photo": "Foto penghantaran sebenar, disunting dengan AI untuk menjaga privasi lokasi.",
     "teaserTitle": "Membawa pasukan ke Thailand untuk beberapa hari?",
     "teaserText": "Lihat bagaimana kami merancang hidangan halal selama 14 hari untuk pasukan bola sepak remaja Singapura, termasuk penghantaran ke beberapa lokasi dan menu kurang pedas mengikut maklum balas.",
     "teaserLink": "Baca kisah pasukan Singapura",
-    "label": "Kisah sebuah pasukan"
+    "label": "Kisah sebuah pasukan",
+    "photoAlt": "Bekas makanan berpenebat di atas troli semasa penghantaran"
   },
   "id": {
     "lang": "Bahasa",
@@ -165,11 +169,12 @@ export const caseCopy={
     "food": "Lihat layanan pengiriman makanan",
     "menuLink": "Lihat menu nasi kotak halal",
     "note": "Cerita ini tentang pemesanan yang masih berlangsung pada Desember 2026. Identitas dan detail pribadi tim kami jaga kerahasiaannya.",
-    "photo": "Hidangan EED HALAL sebagai ilustrasi",
+    "photo": "Foto pengantaran sebenarnya, disunting dengan AI untuk menjaga privasi lokasi.",
     "teaserTitle": "Membawa tim ke Thailand selama beberapa hari?",
     "teaserText": "Lihat bagaimana kami merencanakan hidangan halal selama 14 hari untuk tim sepak bola remaja Singapura, mulai dari pengiriman ke beberapa lokasi hingga menu yang tidak terlalu pedas mengikuti masukan mereka.",
     "teaserLink": "Baca cerita tim Singapura",
-    "label": "Cerita sebuah tim"
+    "label": "Cerita sebuah tim",
+    "photoAlt": "Kotak makanan berinsulasi di atas troli saat pengantaran"
   },
   "ar": {
     "lang": "اللغة",
@@ -206,11 +211,12 @@ export const caseCopy={
     "food": "تعرّف على خدمة توصيل الطعام",
     "menuLink": "تصفّح قائمة الوجبات الحلال المعبأة",
     "note": "هذه قصة طلب جارٍ في ديسمبر 2026. نحافظ على خصوصية الفريق وتفاصيل أفراده.",
-    "photo": "صورة توضيحية لأطعمة EED HALAL",
+    "photo": "صورة من عملية توصيل فعلية، عُدّلت بالذكاء الاصطناعي لحماية خصوصية الموقع.",
     "teaserTitle": "هل تصطحب فريقًا إلى تايلاند لعدة أيام؟",
     "teaserText": "تعرّف على كيفية تخطيطنا لوجبات حلال لمدة 14 يومًا لفريق كرة قدم للناشئين من سنغافورة، من التوصيل إلى عدة مواقع إلى تخفيف التوابل الحارة وفق ملاحظاتهم.",
     "teaserLink": "اقرأ قصة فريق سنغافورة",
-    "label": "قصة فريق"
+    "label": "قصة فريق",
+    "photoAlt": "صندوق طعام عازل على عربة أثناء توصيل الوجبات"
   }
 };
 
@@ -220,5 +226,5 @@ export function renderCaseTeaser(lang,e){
 }
 export function renderCaseBody(lang,e){
  const c=caseCopy[lang];
- return '<section class="v2-service-hero" data-case-status="ongoing" data-case-date="'+CASE_DATE+'"><div class="container v2-service-hero-grid"><div><p class="section-label">EED HALAL · '+e(c.label)+'</p><h1>'+e(c.h1)+'</h1><p class="v2-small"><time datetime="'+CASE_DATE+'">'+e(c.status)+'</time></p><p class="v2-lead">'+e(c.lead)+'</p><div class="v2-actions"><a class="btn btn-primary" href="'+quotePath(lang)+'">'+e(c.cta)+'</a><a class="btn btn-outline" href="'+foodPath(lang)+'">'+e(c.food)+'</a></div></div><figure class="v2-food-photo"><img src="/img/buffet-menu-pad.jpg" alt="'+e(c.photo)+'" width="640" height="420" fetchpriority="high"><figcaption>'+e(c.photo)+'</figcaption></figure></div></section>\n<section class="section v2-section"><div class="container v2-feature-grid">'+c.facts.map(([h,p])=>'<article><h2>'+e(h)+'</h2><p>'+e(p)+'</p></article>').join('')+'</div></section>\n<section class="section v2-section v2-sand"><div class="container"><h2>'+e(c.menuTitle)+'</h2><ul>'+c.menu.map(m=>'<li>'+e(m)+'</li>').join('')+'</ul><p>'+e(c.menuNote)+'</p><a href="'+menuPath(lang)+'">'+e(c.menuLink)+'</a></div></section>\n<section class="section v2-section"><div class="container"><h2>'+e(c.planTitle)+'</h2><p>'+e(c.plan)+'</p><p>'+e(c.scope)+'</p><div class="v2-actions"><a href="'+quotePath(lang)+'" class="btn btn-primary">'+e(c.cta)+'</a></div><p class="v2-small">'+e(c.note)+'</p></div></section>';
+ return '<section class="v2-service-hero" data-case-status="ongoing" data-case-date="'+CASE_DATE+'"><div class="container v2-service-hero-grid"><div><p class="section-label">EED HALAL · '+e(c.label)+'</p><h1>'+e(c.h1)+'</h1><p class="v2-small"><time datetime="'+CASE_DATE+'">'+e(c.status)+'</time></p><p class="v2-lead">'+e(c.lead)+'</p><div class="v2-actions"><a class="btn btn-primary" href="'+quotePath(lang)+'">'+e(c.cta)+'</a><a class="btn btn-outline" href="'+foodPath(lang)+'">'+e(c.food)+'</a></div></div><figure class="v2-food-photo"><img src="'+CASE_IMAGE+'" alt="'+e(c.photoAlt)+'" width="1200" height="800" fetchpriority="high"><figcaption>'+e(c.photo)+'</figcaption></figure></div></section>\n<section class="section v2-section"><div class="container v2-feature-grid">'+c.facts.map(([h,p])=>'<article><h2>'+e(h)+'</h2><p>'+e(p)+'</p></article>').join('')+'</div></section>\n<section class="section v2-section v2-sand"><div class="container"><h2>'+e(c.menuTitle)+'</h2><ul>'+c.menu.map(m=>'<li>'+e(m)+'</li>').join('')+'</ul><p>'+e(c.menuNote)+'</p><a href="'+menuPath(lang)+'">'+e(c.menuLink)+'</a></div></section>\n<section class="section v2-section"><div class="container"><h2>'+e(c.planTitle)+'</h2><p>'+e(c.plan)+'</p><p>'+e(c.scope)+'</p><div class="v2-actions"><a href="'+quotePath(lang)+'" class="btn btn-primary">'+e(c.cta)+'</a></div><p class="v2-small">'+e(c.note)+'</p></div></section>';
 }
