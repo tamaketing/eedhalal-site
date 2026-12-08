@@ -229,8 +229,8 @@ test('GA4 blocks collection until consent and removes direct personal metadata',
   const code=src.slice(src.indexOf('  function emitTrackingEvent('),src.indexOf('  function initMetaPixel('))+
     src.slice(src.indexOf('  function initGoogleTag()'),src.indexOf('  function initTracking()'));
   const calls=[],loaded=[],layers=[],stored=new Map();
-  const window={location:{protocol:'https:',hostname:'eedhalal.com'},localStorage:{getItem:k=>stored.get(k),setItem:(k,v)=>stored.set(k,v)},gtag:(...args)=>calls.push(args)};
-  const scope={window,document:{documentElement:{lang:'ar'},cookie:''},TRACKING_CONFIG:{ga4MeasurementId:'G-MDKMDGSRZ8'},TRACKING_STATE:{analyticsAllowed:false,ga4Started:false,pageViewSent:false},
+  const window={location:{protocol:'https:',hostname:'eedhalal.com',href:'https://eedhalal.com/ar/food-only.html'},localStorage:{getItem:k=>stored.get(k),setItem:(k,v)=>stored.set(k,v)},gtag:(...args)=>calls.push(args)};
+  const scope={URL,window,document:{documentElement:{lang:'ar'},cookie:'',referrer:''},TRACKING_CONFIG:{ga4MeasurementId:'G-MDKMDGSRZ8'},TRACKING_STATE:{analyticsAllowed:false,ga4Started:false,pageViewSent:false},
     buildTrackingParams:x=>({...x,page_location:'https://eedhalal.com/ar/food-only.html'}),safePageLocation:()=> 'https://eedhalal.com/ar/food-only.html',
     safePageReferrer:()=> 'https://example.com',loadScriptOnce:(...args)=>loaded.push(args), pushDataLayer:(...args)=>layers.push(args)};
   vm.runInNewContext(code,scope);
@@ -245,7 +245,7 @@ test('GA4 blocks collection until consent and removes direct personal metadata',
   assert.equal(loaded.length,1); assert.match(loaded[0][0],/gtag\/js\?id=G-MDKMDGSRZ8$/);
   assert.equal(calls[0][0],'consent'); assert.equal(calls[0][1],'default'); assert.equal(calls[0][2].analytics_storage,'denied');
   assert.equal(calls[1][2].analytics_storage,'granted'); assert.equal(calls[1][2].ad_storage,'denied');
-  assert.equal(calls.find(x=>x[0]==='config')[2].send_page_view,false);
+  assert.equal(calls.find(x=>x[0]==='config')[2].send_page_view,true);
   scope.trackQuoteEvent('quote_form_submit_intent','private customer','private name','private channel');
   const q=calls.find(x=>x[1]==='quote_form_submit_intent')[2];
   assert.equal(q.service_group,'unspecified');assert.equal(q.contact_channel,'unspecified');assert.equal(q.site_language,'ar');
@@ -257,9 +257,20 @@ test('GA4 blocks collection until consent and removes direct personal metadata',
   assert.equal(calls.length,count);
   scope.setAnalyticsChoice('granted',true);
   assert.equal(loaded.length,1);
-  assert.equal(calls.filter(x=>x[1]==='page_view').length,1);
+  assert.equal(calls.filter(x=>x[1]==='page_view').length,0, 'Google config sends the page view once');
+  assert.equal(layers.length,0, 'Do not duplicate gtag events via dataLayer event objects');
+  assert.equal(calls.find(x=>x[0]==='set')[1].page_location,'https://eedhalal.com/ar/food-only.html');
   assert.equal(stored.get('eedhalal_analytics_consent_v1'),'granted');
   assert.doesNotMatch(JSON.stringify(calls),/private name|private customer|private channel|private message/);
+  window.location.href='https://eedhalal.com/ar/food-only.html?name=private';
+  assert.equal(scope.analyticsUrlSafe(),false);
+  window.location.href='https://eedhalal.com/ar/food-only.html?service=mealBox';
+  assert.equal(scope.analyticsUrlSafe(),true);
+  window.location.href='https://eedhalal.com/ar/food-only.html?service=mealBox&dish=private';
+  assert.equal(scope.analyticsUrlSafe(),false);
+  window.location.href='https://eedhalal.com/ar/food-only.html';
+  scope.document.referrer='https://eedhalal.com/ar/food-only.html?name=private';
+  assert.equal(scope.analyticsUrlSafe(),false);
 });
 test('GA4 config and privacy notice are present, including localized consent copy',()=>{
   assert.match(read('js/tracking-config.js'),/ga4MeasurementId: 'G-MDKMDGSRZ8'/);

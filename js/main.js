@@ -176,8 +176,7 @@
     initialized: false,
     clickListenerAttached: false,
     analyticsAllowed: false,
-    ga4Started: false,
-    pageViewSent: false
+    ga4Started: false
   };
 
   function getTrackingConfig() {
@@ -342,7 +341,8 @@
     delete params.link_text;
     delete params.cta_text;
     params.send_to = TRACKING_CONFIG.ga4MeasurementId;
-    pushDataLayer(eventName, params);
+    // A second {event: ...} push can make the Google tag send an automatic event
+    // with unsanitized location/referrer. Use only the GA4 command queue.
     window.gtag('event', eventName, params);
   }
 
@@ -372,7 +372,7 @@
 
   function initGoogleTag() {
     var googleId = TRACKING_CONFIG.ga4MeasurementId;
-    if (!TRACKING_STATE.analyticsAllowed || !analyticsProduction() || !/^G-[A-Z0-9]+$/.test(googleId)) return;
+    if (!TRACKING_STATE.analyticsAllowed || !analyticsProduction() || !analyticsUrlSafe() || !/^G-[A-Z0-9]+$/.test(googleId)) return;
 
     if (TRACKING_STATE.ga4Started) {
       window.gtag('consent', 'update', analyticsConsentParams(true));
@@ -386,8 +386,9 @@
     window.gtag('consent', 'default', analyticsConsentParams(false));
     window.gtag('consent', 'update', analyticsConsentParams(true));
     window.gtag('js', new Date());
+    window.gtag('set', {page_location: safePageLocation(), page_referrer: safePageReferrer()});
     window.gtag('config', googleId, {
-      send_page_view: false,
+      send_page_view: true,
       page_location: safePageLocation(),
       page_referrer: safePageReferrer(),
       allow_google_signals: false,
@@ -415,6 +416,31 @@
     return window.location.protocol === 'https:' && /^(www\.)?eedhalal\.com$/i.test(window.location.hostname);
   }
 
+  // Google can send automatic measurements with the browser's raw location.
+  // Only load its SDK when both location and referrer contain no free-form URL data.
+  function analyticsUrlSafe() {
+    function safe(url, referrer) {
+      if (!url) return true;
+      try {
+        var parsed = new URL(url);
+        var local = /^(www\.)?eedhalal\.com$/i.test(parsed.hostname);
+        if (!local) return referrer && /^https?:$/.test(parsed.protocol) && parsed.pathname === '/' && !parsed.search && !parsed.hash;
+        if (!parsed.search) return true;
+        if (!/^\/(?:en\/|ms\/|id\/|ar\/)?(?:catering-brief|food-only)\.html$/.test(parsed.pathname)) return false;
+        var seen = {};
+        for (var entry of parsed.searchParams) {
+          if (seen[entry[0]]) return false;
+          seen[entry[0]] = true;
+          if (entry[0] === 'service' && ['buffet','mealBox','foodOnly','snackBox'].indexOf(entry[1]) !== -1) continue;
+          if (entry[0] === 'menu' && /^\d{1,4}$/.test(entry[1])) continue;
+          return false;
+        }
+        return true;
+      } catch(e) { return false; }
+    }
+    return safe(window.location.href, false) && safe(document.referrer, true);
+  }
+
   function analyticsChoice() {
     try { return window.localStorage.getItem(ANALYTICS_CONSENT_KEY); } catch(e) { return null; }
   }
@@ -440,13 +466,9 @@
     TRACKING_STATE.analyticsAllowed = choice === 'granted';
     var id = TRACKING_CONFIG.ga4MeasurementId;
     if (!analyticsProduction() || !/^G-[A-Z0-9]+$/.test(id)) return;
-    window['ga-disable-' + id] = !TRACKING_STATE.analyticsAllowed;
+    window['ga-disable-' + id] = !TRACKING_STATE.analyticsAllowed || !analyticsUrlSafe();
     if (TRACKING_STATE.analyticsAllowed) {
       initGoogleTag();
-      if (!TRACKING_STATE.pageViewSent && TRACKING_STATE.ga4Started) {
-        TRACKING_STATE.pageViewSent = true;
-        emitTrackingEvent('page_view', {event_source: 'site'});
-      }
     } else {
       if (TRACKING_STATE.ga4Started && typeof window.gtag === 'function') {
         window.gtag('consent', 'update', analyticsConsentParams(false));
