@@ -198,3 +198,29 @@ test('ongoing anonymized sports catering case is discoverable and accurate in fi
   for(const file of ['sitemap.xml','llms.txt','llms-full.md'])assert.ok(read(file).includes('https://eedhalal.com'+casePath(lang)));
  }
 });
+
+for(const prefix of ['', 'en/']){
+  test(prefix+'growth pages connect high-intent visitors to real work and quote paths',()=>{
+    for(const page of ['index.html','catering.html']) assert.ok(read(prefix+page).includes('href="/'+prefix+'sports-team-catering.html"'));
+    const blog=read(prefix+'blog/cicot-explained.html');
+    const cta=blog.match(/<aside class="v2-section v2-sand"[\s\S]*?<\/aside>/)[0];
+    assert.ok(cta.includes('href="/'+prefix+'popular-menu.html"'));
+    assert.ok(cta.includes('href="/'+prefix+'catering-brief.html?service=mealBox"'));
+    assert.ok(blog.indexOf(cta)<blog.indexOf('<h2>2.'));
+  });
+}
+test('analytics sanitizes URL payloads and enables tracking for international headers',()=>{
+  const src=read('js/main.js');
+  const code=src.slice(src.indexOf('  function safePageLocation()'),src.indexOf('  function getTextContent'));
+  const scope={URL,window:{location:{origin:'https://eedhalal.com',pathname:'/en/catering-brief.html',href:'https://eedhalal.com/en/catering-brief.html?name=Private'}},document:{referrer:'https://example.com/private?email=secret@example.com'}};
+  vm.runInNewContext(code,scope);
+  assert.equal(scope.safePageLocation(),'https://eedhalal.com/en/catering-brief.html');
+  assert.equal(scope.safePageReferrer(),'https://example.com');
+  assert.equal(scope.safeTrackingDestination('https://line.me/R/oaMessage/?private%20name'),'line');
+  assert.equal(scope.safeTrackingDestination('mailto:office@example.com?body=private'),'email');
+  assert.equal(scope.safeTrackingDestination('tel:+66999999999'),'phone');
+  assert.equal(scope.safeTrackingDestination('https://eedhalal.com/en/catering-brief.html?name=Private'),'/en/catering-brief.html');
+  assert.doesNotMatch(src,/link_url: target\.href|cta_destination: target\.href|page_location: window\.location\.href/);
+  assert.match(src,/initInternationalHeader\(\);\s*initTracking\(\);/);
+  assert.match(src,/emitTrackingEvent\('quote_form_open'/);
+});

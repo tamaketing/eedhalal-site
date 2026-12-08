@@ -213,7 +213,7 @@
   }
 
   function getPageCategory() {
-    var path = window.location.pathname.replace(/^\/en\//, '/');
+    var path = window.location.pathname.replace(/^\/(?:en|ms|id|ar)\//, '/');
 
     if (path === '/' || path === '/index.html') return 'home';
     if (path === '/contact.html') return 'contact';
@@ -234,7 +234,7 @@
   }
 
   function getLandingPageConfig() {
-    var path = window.location.pathname.replace(/^\/en\//, '/');
+    var path = window.location.pathname.replace(/^\/(?:en|ms|id|ar)\//, '/');
 
     return LANDING_PAGE_MAP[path] || {
       lp_slug: 'generic',
@@ -243,23 +243,24 @@
     };
   }
 
-  function getCampaignParams() {
-    var query = window.location.search || '';
-    var params = {};
-    var keys = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'adset', 'audience'];
-    var i;
-    var name;
-    var match;
+  // Do not copy arbitrary query values, prefilled messages or contact details into analytics.
+  function safePageLocation() {
+    return window.location.origin + window.location.pathname;
+  }
 
-    for (i = 0; i < keys.length; i += 1) {
-      name = keys[i];
-      match = new RegExp('[?&]' + name + '=([^&#]*)', 'i').exec(query);
-      if (match && match[1]) {
-        params[name] = decodeURIComponent(match[1].replace(/\+/g, ' '));
-      }
-    }
+  function safePageReferrer() {
+    try { return document.referrer ? new URL(document.referrer).origin : ''; } catch(e) { return ''; }
+  }
 
-    return params;
+  function safeTrackingDestination(href) {
+    if (/^tel:/i.test(href)) return 'phone';
+    if (/^mailto:/i.test(href)) return 'email';
+    try {
+      var url = new URL(href, window.location.origin);
+      if (url.hostname === 'line.me' || url.hostname === 'lin.ee' || url.hostname.endsWith('.line.me')) return 'line';
+      if (url.origin === window.location.origin) return url.pathname;
+      return url.origin;
+    } catch(e) { return 'unknown'; }
   }
 
   function getTextContent(el) {
@@ -286,10 +287,10 @@
 
   function buildTrackingParams(extra) {
     var landingPage = getLandingPageConfig();
-    var campaignParams = getCampaignParams();
     var params = {
       page_title: document.title,
-      page_location: window.location.href,
+      page_location: safePageLocation(),
+      page_referrer: safePageReferrer(),
       page_path: window.location.pathname,
       page_category: getPageCategory(),
       site_name: 'EED HALAL',
@@ -304,12 +305,6 @@
         if (Object.prototype.hasOwnProperty.call(extra, key)) {
           params[key] = extra[key];
         }
-      }
-    }
-
-    for (key in campaignParams) {
-      if (Object.prototype.hasOwnProperty.call(campaignParams, key)) {
-        params[key] = campaignParams[key];
       }
     }
 
@@ -414,7 +409,11 @@
 
     if (hasValue(TRACKING_CONFIG.ga4MeasurementId)) {
       window.gtag('config', TRACKING_CONFIG.ga4MeasurementId, {
-        send_page_view: false
+        send_page_view: false,
+        page_location: safePageLocation(),
+        page_referrer: safePageReferrer(),
+        allow_google_signals: false,
+        allow_ad_personalization_signals: false
       });
     }
 
@@ -441,11 +440,13 @@
             var eventName;
             var context;
             var shouldDelayNavigation;
+            var destination;
 
             if (!target) return;
 
             explicitEvent = target.getAttribute('data-track-event');
             href = target.getAttribute('href') || '';
+            destination = safeTrackingDestination(target.href);
             label = getTextContent(target);
             context = getTrackingContext(target);
             shouldDelayNavigation = target.target !== '_blank' && (explicitEvent || href.indexOf('tel:') === 0 || href.indexOf('lin.ee') !== -1 || href.indexOf('line.me') !== -1);
@@ -453,13 +454,13 @@
             if (explicitEvent) {
               if (shouldDelayNavigation) event.preventDefault();
               emitTrackingEvent(explicitEvent, {
-                link_url: target.href,
+                link_url: destination,
                 link_text: label,
                 link_context: context,
-                link_type: href.indexOf('tel:') === 0 ? 'phone' : 'line',
+                link_type: destination === 'phone' || destination === 'line' || destination === 'email' ? destination : 'internal',
                 cta_section: context,
                 cta_text: label,
-                cta_destination: target.href
+                cta_destination: destination
               });
               if (shouldDelayNavigation) {
                 window.setTimeout(function() {
@@ -469,9 +470,16 @@
               return;
             }
 
+            // Opening the quote form is an interaction, not a submitted enquiry.
+            if (/^\/(?:en\/|ms\/|id\/|ar\/)?catering-brief\.html$/.test(destination)) {
+              emitTrackingEvent('quote_form_open', {cta_destination: destination, cta_section: context, link_type: 'internal'});
+              return;
+            }
             if (href.indexOf('tel:') === 0) {
               eventName = 'lead_phone_click';
-            } else if (href.indexOf('lin.ee') !== -1 || href.indexOf('line.me') !== -1) {
+            } else if (destination === 'email') {
+              eventName = 'lead_email_click';
+            } else if (destination === 'line') {
               eventName = /ราคา|ใบเสนอราคา|quotation|quote|สั่งเลย|เริ่มสั่งเลย|สอบถามราคา|ขอใบเสนอราคา/i.test(label) ? 'lead_quote_click' : 'lead_line_click';
             } else {
               return;
@@ -480,13 +488,13 @@
             if (shouldDelayNavigation) event.preventDefault();
 
             emitTrackingEvent(eventName, {
-              link_url: target.href,
+              link_url: destination,
               link_text: label,
               link_context: context,
-              link_type: href.indexOf('tel:') === 0 ? 'phone' : 'line',
+              link_type: destination === 'phone' || destination === 'line' || destination === 'email' ? destination : 'internal',
               cta_section: context,
               cta_text: label,
-              cta_destination: target.href
+              cta_destination: destination
             });
 
             if (shouldDelayNavigation) {
@@ -1273,6 +1281,7 @@
   function injectComponents() {
     if (document.querySelector('.site-header[data-international-header]')) {
       initInternationalHeader();
+      initTracking();
       return;
     }
     var navEl = document.getElementById('nav');

@@ -11,7 +11,7 @@ export const menuPath=lang=>prefix(lang)+'/popular-menu.html';
 export const caseCopy={
   "th": {
     "lang": "ภาษา",
-    "title": "อาหารฮาลาลสำหรับทีมฟุตบอลเยาวชนสิงคโปร์ในไทย | EED HALAL",
+    "title": "จัดอาหารฮาลาลสำหรับทีมกีฬาในไทย | EED HALAL",
     "h1": "ให้ทีมอิ่มอร่อยกับอาหารฮาลาลตลอดทริปในไทย",
     "desc": "พาทีมกีฬามาไทย? EED HALAL ช่วยวางแผนมื้อกลางวันและเย็น จัดเมนูตามรสชาติที่ทีมชอบ ดูตัวอย่างแผน 14 วันสำหรับทีมฟุตบอลเยาวชนจากสิงคโปร์",
     "status": "อัปเดตจากทริปนี้ · 8 ธันวาคม 2569",
@@ -53,7 +53,7 @@ export const caseCopy={
   },
   "en": {
     "lang": "Language",
-    "title": "Halal Meals for a Singapore Youth Football Team in Thailand | EED HALAL",
+    "title": "Halal Catering for Sports Teams in Thailand | EED HALAL",
     "h1": "Halal meals your team can look forward to in Thailand",
     "desc": "Bringing a sports team to Thailand? EED HALAL helps plan halal lunches and dinners around your schedule and tastes. See our 14-day meal plan for a Singapore youth football team.",
     "status": "A trip in progress · 8 December 2026",
@@ -95,7 +95,7 @@ export const caseCopy={
   },
   "ms": {
     "lang": "Bahasa",
-    "title": "Hidangan Halal untuk Pasukan Bola Sepak Remaja Singapura di Thailand | EED HALAL",
+    "title": "Katering Halal untuk Pasukan Sukan di Thailand | EED HALAL",
     "h1": "Hidangan halal yang boleh dinikmati pasukan anda sepanjang di Thailand",
     "desc": "Membawa pasukan sukan ke Thailand? EED HALAL membantu merancang makan tengah hari dan malam halal mengikut jadual dan cita rasa. Lihat pelan 14 hari untuk pasukan bola sepak remaja Singapura.",
     "status": "Perjalanan sedang berlangsung · 8 Disember 2026",
@@ -137,7 +137,7 @@ export const caseCopy={
   },
   "id": {
     "lang": "Bahasa",
-    "title": "Hidangan Halal untuk Tim Sepak Bola Remaja Singapura di Thailand | EED HALAL",
+    "title": "Katering Halal untuk Tim Olahraga di Thailand | EED HALAL",
     "h1": "Hidangan halal yang bisa dinikmati tim Anda selama di Thailand",
     "desc": "Membawa tim olahraga ke Thailand? EED HALAL membantu merencanakan makan siang dan malam halal sesuai jadwal dan selera. Lihat rencana 14 hari untuk tim sepak bola remaja Singapura.",
     "status": "Perjalanan sedang berlangsung · 8 Desember 2026",
@@ -179,7 +179,7 @@ export const caseCopy={
   },
   "ar": {
     "lang": "اللغة",
-    "title": "وجبات حلال لفريق كرة قدم للناشئين من سنغافورة في تايلاند | EED HALAL",
+    "title": "تقديم وجبات حلال للفرق الرياضية في تايلاند | EED HALAL",
     "h1": "وجبات حلال يستمتع بها فريقك طوال رحلته إلى تايلاند",
     "desc": "هل تصطحب فريقًا رياضيًا إلى تايلاند؟ نساعدك في EED HALAL على تخطيط وجبات الغداء والعشاء الحلال وفق جدول الفريق وأذواقه. اكتشف خطة 14 يومًا لفريق ناشئين من سنغافورة.",
     "status": "الرحلة مستمرة · 8 ديسمبر 2026",
