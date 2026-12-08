@@ -9,211 +9,216 @@ export const menuPath=lang=>prefix(lang)+'/popular-menu.html';
 export const caseCopy={
   "th": {
     "lang": "ภาษา",
-    "title": "จัดอาหารฮาลาลให้ทีมฟุตบอลเยาวชนจากสิงคโปร์ | EED HALAL",
-    "h1": "อาหารฮาลาลสำหรับทีมฟุตบอลเยาวชนจากสิงคโปร์",
-    "desc": "กรณีศึกษาจริงของ EED HALAL: วางแผนจัดอาหารฮาลาล 14 วันสำหรับทีมฟุตบอลเยาวชนจากสิงคโปร์ในไทย พร้อมปรับเมนูตามฟีดแบ็ก",
-    "status": "ข้อมูล ณ 8 ธันวาคม 2569 · งานอยู่ระหว่างดำเนินการ",
-    "lead": "เมื่อทีมกีฬาเยาวชนจากสิงคโปร์เดินทางมาไทย EED HALAL วางแผนอาหารฮาลาลมื้อกลางวันและมื้อเย็นให้สอดคล้องกับตารางของทีม พร้อมรับฟังความคิดเห็นเรื่องรสชาติ",
+    "title": "อาหารฮาลาลสำหรับทีมฟุตบอลเยาวชนสิงคโปร์ในไทย | EED HALAL",
+    "h1": "ให้ทีมอิ่มอร่อยกับอาหารฮาลาลตลอดทริปในไทย",
+    "desc": "พาทีมกีฬามาไทย? EED HALAL ช่วยวางแผนมื้อกลางวันและเย็น จัดเมนูตามรสชาติที่ทีมชอบ ดูตัวอย่างแผน 14 วันสำหรับทีมฟุตบอลเยาวชนจากสิงคโปร์",
+    "status": "อัปเดตจากทริปนี้ · 8 ธันวาคม 2569",
+    "lead": "พาทีมมาแข่งที่ไทย มีเรื่องให้คุณจัดการเยอะอยู่แล้ว เรื่องอาหารให้เราช่วยดูแลครับ ตอนนี้เรากำลังจัดอาหารฮาลาลให้ทีมฟุตบอลเยาวชนจากสิงคโปร์ โดยวางแผนทั้งมื้อกลางวันและมื้อเย็นตลอด 14 วัน ให้เข้ากับตารางของทีมและรสชาติที่น้อง ๆ ชอบ",
     "facts": [
       [
-        "แผน 14 วัน",
-        "วางแผนอาหารต่อเนื่องตลอดช่วงการเดินทางในเดือนธันวาคม 2569"
+        "ไม่ต้องคิดเมนูใหม่ทุกวัน",
+        "ทริปหลายวันมีเรื่องให้จัดการเยอะอยู่แล้ว เราช่วยวางแผนสลับเมนูตลอด 14 วันในเดือนธันวาคม ให้แต่ละมื้อมีความหลากหลาย"
       ],
       [
-        "หลายสถานที่",
-        "วางแผนจัดส่งมื้อกลางวันและเย็นตามกำหนดของผู้จัดงาน"
+        "คุณดูแลทีม เราช่วยดูแลมื้ออาหาร",
+        "เราวางแผนจัดส่งทั้งมื้อกลางวันและเย็นไปตามสถานที่และเวลาที่ผู้จัดงานกำหนด ไม่ว่าจะมีมื้อเดียวหรือหลายมื้อในแต่ละวัน"
       ],
       [
-        "ปรับรสชาติตามฟีดแบ็ก",
-        "เมื่อได้รับความคิดเห็นว่าอยากได้อาหารเผ็ดน้อยลง จึงวางแผนปรับเมนูให้เหมาะกับผู้รับประทาน"
+        "เมื่อน้อง ๆ บอกว่าเผ็ด เราก็ปรับ",
+        "พอน้อง ๆ บอกว่าอยากได้อาหารเผ็ดน้อยลง เราจึงปรับแผนเมนูให้กินง่ายขึ้น เพราะเราอยากให้ทุกคนอิ่มอร่อยกับมื้ออาหารด้วยครับ"
       ]
     ],
-    "menuTitle": "ตัวอย่างเมนูจากแผน",
+    "menuTitle": "มาดูกันว่าเราวางแผนเมนูอะไรไว้บ้าง",
     "menu": [
       "เนื้อผัดหอมใหญ่",
       "ปลาดอรี่ชุบเกล็ดขนมปัง",
       "ไก่ทิกก้า"
     ],
-    "menuNote": "เมนูเป็นตัวอย่างจากแผนงาน ไม่ใช่รายการยืนยันว่าเสิร์ฟครบแล้ว",
-    "planTitle": "กำลังวางแผนอาหารให้ทีมของคุณ?",
-    "plan": "แจ้งจำนวนผู้รับประทาน วันและเวลาจัดส่ง สถานที่ ความเผ็ดที่ต้องการ และข้อจำกัดด้านอาหาร เราจะช่วยวางแผนเมนูและเสนอราคาตามรายละเอียดงาน",
-    "scope": "บริการ Food Only คือบริการจัดอาหารโดยไม่รวมอุปกรณ์บุฟเฟต์หรือพนักงานบริการหน้างาน",
-    "cta": "ขอใบเสนอราคาสำหรับทีม",
-    "food": "ดูบริการจัดอาหาร Food Only",
-    "menuLink": "ดูเมนูข้าวกล่องฮาลาล",
-    "note": "กรณีศึกษานี้ไม่เปิดเผยชื่อทีม ผู้เล่น หรือสถานที่พัก และยังไม่สรุปผลลัพธ์จนกว่างานจะจบ",
-    "photo": "ภาพตัวอย่างอาหารของร้าน ไม่ใช่ภาพถ่ายจากงานนี้",
-    "teaserTitle": "กรณีศึกษา: ทีมฟุตบอลเยาวชนจากสิงคโปร์",
-    "teaserText": "แผนอาหารฮาลาล 14 วัน หลายสถานที่ และการปรับความเผ็ดตามฟีดแบ็กจริง · ข้อมูล ณ 8 ธ.ค. 2569",
-    "teaserLink": "อ่านกรณีศึกษา"
+    "menuNote": "นี่คือเมนูตัวอย่างจากแผนอาหารของทีมนี้ คุณบอกเราได้เลยว่าทีมของคุณชอบอาหารแบบไหน หรือมีเมนูไหนที่อยากให้เราช่วยจัด",
+    "planTitle": "มีทริปของทีมที่กำลังจะมาไทยใช่ไหมครับ?",
+    "plan": "ไม่ต้องเตรียมเมนูมาเองทั้งหมดครับ บอกเราว่ามากี่คน พักที่ไหน ต้องการอาหารวันไหน เวลาใด และมีข้อจำกัดด้านอาหารหรือความเผ็ดไหม เราช่วยคิดเมนูและเสนอราคาให้เหมาะกับงานของคุณ",
+    "scope": "ถ้าคุณมีสถานที่และอุปกรณ์พร้อมแล้ว เลือกบริการ Food Only ได้เลย เราจัดอาหารให้ตามที่ตกลง โดยไม่รวมอุปกรณ์บุฟเฟต์หรือพนักงานบริการหน้างาน",
+    "cta": "ขอราคาอาหารสำหรับทีมของคุณ",
+    "food": "ดูบริการจัดอาหารส่งถึงสถานที่",
+    "menuLink": "ดูเมนูข้าวกล่องฮาลาลเพิ่มเติม",
+    "note": "งานนี้ยังอยู่ระหว่างดำเนินการในเดือนธันวาคม 2569 เราขอไม่เปิดเผยชื่อทีมและข้อมูลส่วนตัวของน้อง ๆ นะครับ",
+    "photo": "ภาพอาหารของ EED HALAL ใช้ประกอบเรื่องนี้",
+    "teaserTitle": "พาทีมมาไทยหลายวัน ไม่ต้องปวดหัวเรื่องอาหาร",
+    "teaserText": "มาดูว่าเราช่วยวางแผนอาหารฮาลาลตลอด 14 วันให้ทีมฟุตบอลเยาวชนจากสิงคโปร์อย่างไร ตั้งแต่การจัดส่งหลายสถานที่ไปจนถึงปรับเมนูให้น้อง ๆ กินง่ายขึ้น",
+    "teaserLink": "อ่านเรื่องราวของทีมสิงคโปร์",
+    "label": "เรื่องราวจากงานจริง"
   },
   "en": {
     "lang": "Language",
-    "title": "Halal Catering for a Singapore Youth Football Team | EED HALAL",
-    "h1": "Halal catering for a Singapore youth football team",
-    "desc": "An ongoing EED HALAL case study in Thailand: a 14-day halal meal plan for a Singapore youth football team, with menu adjustments based on feedback.",
-    "status": "8 December 2026 · Work in progress",
-    "lead": "For a visiting youth football team from Singapore, EED HALAL is planning halal lunches and dinners around the group's schedule in Thailand, with attention to taste preferences and feedback.",
+    "title": "Halal Meals for a Singapore Youth Football Team in Thailand | EED HALAL",
+    "h1": "Halal meals your team can look forward to in Thailand",
+    "desc": "Bringing a sports team to Thailand? EED HALAL helps plan halal lunches and dinners around your schedule and tastes. See our 14-day meal plan for a Singapore youth football team.",
+    "status": "A trip in progress · 8 December 2026",
+    "lead": "Taking a team overseas means a lot to organize. Food doesn't need to be one more worry. We're helping a youth football team from Singapore visiting Thailand with a 14-day plan for halal lunches and dinners, built around their schedule and tastes.",
     "facts": [
       [
-        "14-day meal plan",
-        "A continuous meal plan for the team's December 2026 trip."
+        "One less thing to think about each day",
+        "For this December trip, we're planning a variety of meals across 14 days, so the organizer doesn't need to start from scratch every morning."
       ],
       [
-        "Multiple venues",
-        "Lunch and dinner deliveries planned around the organizer's schedule."
+        "You look after the team. We'll help with meals.",
+        "We're planning lunch and dinner deliveries to the venues and at the times agreed with the organizer, whether the team needs one meal or several in a day."
       ],
       [
-        "Responsive menu planning",
-        "After feedback requesting less spicy meals, the menu is being adjusted to suit the diners."
+        "When the kids ask for less spice, we listen",
+        "The team asked for milder food, so we're adjusting their meal plan. We want them to enjoy what they're eating, as well as making the day easier for their organizer."
       ]
     ],
-    "menuTitle": "Examples from the meal plan",
+    "menuTitle": "What's on the meal plan?",
     "menu": [
       "Beef stir-fried with onions",
       "Breaded dory fish",
       "Chicken tikka"
     ],
-    "menuNote": "These are planned menu examples, not confirmation that every dish has already been served.",
-    "planTitle": "Planning halal meals for your team?",
-    "plan": "Tell us your group size, dates, delivery times and locations, preferred spice level and dietary requirements. We can discuss a suitable menu and prepare a quotation for your event.",
-    "scope": "Food Only provides prepared food without buffet equipment or on-site serving staff.",
-    "cta": "Request a team catering quote",
-    "food": "Explore Food Only catering",
-    "menuLink": "View halal meal box menu",
-    "note": "The team, players and accommodation are not identified. This case remains ongoing; no final outcome is claimed.",
-    "photo": "Example of EED HALAL food, not a photograph from this case.",
-    "teaserTitle": "Case study: Singapore youth football team",
-    "teaserText": "A 14-day halal meal plan, multiple venues and adjustments based on feedback · As of 8 December 2026",
-    "teaserLink": "Read the case study"
+    "menuNote": "These are examples from this team's meal plan. Let us know what your team enjoys or what you'd like us to change.",
+    "planTitle": "Bringing your own team to Thailand?",
+    "plan": "You don't have to work out every dish yourself. Tell us your group size, dates, delivery locations and times, plus any spice preferences or dietary requirements. We'll help you plan the menu and put together a quote.",
+    "scope": "Already have your own venue and equipment? Choose Food Only. We arrange the prepared food you agree on, without buffet equipment or on-site serving staff.",
+    "cta": "Get a quote for your team's meals",
+    "food": "Explore our food delivery service",
+    "menuLink": "Explore halal meal box menus",
+    "note": "This story follows an ongoing booking in December 2026. We keep the team's identity and personal details private.",
+    "photo": "EED HALAL food, shown for illustration",
+    "teaserTitle": "Bringing a team to Thailand for several days?",
+    "teaserText": "See how we're planning 14 days of halal meals for a Singapore youth football team, from deliveries at several venues to milder menu options based on their feedback.",
+    "teaserLink": "Read the Singapore team's story",
+    "label": "A team’s story"
   },
   "ms": {
     "lang": "Bahasa",
-    "title": "Katering Halal untuk Pasukan Bola Sepak Remaja Singapura | EED HALAL",
-    "h1": "Katering halal untuk pasukan bola sepak remaja dari Singapura",
-    "desc": "Kajian kes EED HALAL di Thailand: pelan hidangan halal selama 14 hari untuk pasukan bola sepak remaja Singapura, dengan pelarasan menu mengikut maklum balas.",
-    "status": "8 Disember 2026 · Sedang berlangsung",
-    "lead": "EED HALAL merancang makan tengah hari dan makan malam halal untuk pasukan bola sepak remaja dari Singapura yang berkunjung ke Thailand, mengikut jadual dan maklum balas mereka.",
+    "title": "Hidangan Halal untuk Pasukan Bola Sepak Remaja Singapura di Thailand | EED HALAL",
+    "h1": "Hidangan halal yang boleh dinikmati pasukan anda sepanjang di Thailand",
+    "desc": "Membawa pasukan sukan ke Thailand? EED HALAL membantu merancang makan tengah hari dan malam halal mengikut jadual dan cita rasa. Lihat pelan 14 hari untuk pasukan bola sepak remaja Singapura.",
+    "status": "Perjalanan sedang berlangsung · 8 Disember 2026",
+    "lead": "Membawa pasukan ke luar negara memerlukan banyak persediaan. Soal makanan tidak perlu menambah kerisauan anda. Kami sedang membantu pasukan bola sepak remaja dari Singapura merancang makan tengah hari dan malam halal selama 14 hari di Thailand, mengikut jadual dan cita rasa mereka.",
     "facts": [
       [
-        "Pelan hidangan 14 hari",
-        "Pelan makanan sepanjang perjalanan pada Disember 2026."
+        "Tak perlu fikir menu baharu setiap hari",
+        "Untuk perjalanan pada bulan Disember ini, kami merancang variasi hidangan selama 14 hari supaya penganjur tidak perlu memilih menu daripada awal setiap hari."
       ],
       [
-        "Beberapa lokasi",
-        "Penghantaran makan tengah hari dan malam dirancang mengikut jadual penganjur."
+        "Anda jaga pasukan, kami bantu urus hidangan",
+        "Kami merancang penghantaran makan tengah hari dan malam ke lokasi serta waktu yang dipersetujui bersama penganjur, sama ada satu atau beberapa hidangan sehari."
       ],
       [
-        "Menu mengikut maklum balas",
-        "Selepas menerima permintaan supaya makanan kurang pedas, pelan menu disesuaikan mengikut cita rasa peserta."
+        "Apabila anak-anak minta kurang pedas, kami dengar",
+        "Pasukan meminta makanan yang kurang pedas, jadi kami menyesuaikan pelan menu. Kami mahu mereka menikmati makanan, sambil memudahkan urusan penganjur."
       ]
     ],
-    "menuTitle": "Contoh menu dalam pelan",
+    "menuTitle": "Apa yang ada dalam pelan hidangan?",
     "menu": [
       "Daging lembu tumis bawang",
       "Ikan dori bersalut serbuk roti",
       "Ayam tikka"
     ],
-    "menuNote": "Ini contoh menu yang dirancang, bukan pengesahan bahawa semua hidangan telah disajikan.",
-    "planTitle": "Merancang hidangan halal untuk pasukan anda?",
-    "plan": "Beritahu kami bilangan peserta, tarikh, masa dan lokasi penghantaran, tahap kepedasan serta keperluan pemakanan. Kami boleh membantu merancang menu dan menyediakan sebut harga.",
-    "scope": "Food Only menyediakan makanan tanpa peralatan bufet atau petugas hidangan di lokasi.",
-    "cta": "Minta sebut harga pasukan",
-    "food": "Lihat katering Food Only",
+    "menuNote": "Ini beberapa contoh daripada pelan menu pasukan ini. Beritahu kami apa yang disukai pasukan anda atau apa yang ingin anda ubah.",
+    "planTitle": "Anda juga akan membawa pasukan ke Thailand?",
+    "plan": "Tak perlu fikirkan setiap hidangan sendiri. Beritahu kami bilangan peserta, tarikh, lokasi dan waktu penghantaran, tahap kepedasan serta keperluan pemakanan. Kami akan membantu merancang menu dan menyediakan sebut harga.",
+    "scope": "Sudah ada tempat dan peralatan sendiri? Pilih Food Only. Kami sediakan makanan seperti yang dipersetujui tanpa peralatan bufet atau petugas hidangan di lokasi.",
+    "cta": "Dapatkan sebut harga untuk pasukan anda",
+    "food": "Lihat perkhidmatan penghantaran makanan",
     "menuLink": "Lihat menu nasi kotak halal",
-    "note": "Identiti pasukan, pemain dan tempat penginapan tidak didedahkan. Kerja masih berlangsung; tiada keputusan akhir dinyatakan.",
-    "photo": "Contoh makanan EED HALAL, bukan gambar daripada kes ini.",
-    "teaserTitle": "Kajian kes: pasukan bola sepak remaja Singapura",
-    "teaserText": "Pelan makanan halal 14 hari, beberapa lokasi dan pelarasan berdasarkan maklum balas · Setakat 8 Disember 2026",
-    "teaserLink": "Baca kajian kes"
+    "note": "Kisah ini mengenai tempahan yang masih berlangsung pada Disember 2026. Identiti dan butiran peribadi pasukan dirahsiakan.",
+    "photo": "Hidangan EED HALAL sebagai ilustrasi",
+    "teaserTitle": "Membawa pasukan ke Thailand untuk beberapa hari?",
+    "teaserText": "Lihat bagaimana kami merancang hidangan halal selama 14 hari untuk pasukan bola sepak remaja Singapura, termasuk penghantaran ke beberapa lokasi dan menu kurang pedas mengikut maklum balas.",
+    "teaserLink": "Baca kisah pasukan Singapura",
+    "label": "Kisah sebuah pasukan"
   },
   "id": {
     "lang": "Bahasa",
-    "title": "Katering Halal untuk Tim Sepak Bola Remaja Singapura | EED HALAL",
-    "h1": "Katering halal untuk tim sepak bola remaja dari Singapura",
-    "desc": "Studi kasus EED HALAL di Thailand: rencana makanan halal selama 14 hari untuk tim sepak bola remaja Singapura, disesuaikan dengan masukan peserta.",
-    "status": "8 Desember 2026 · Sedang berlangsung",
-    "lead": "EED HALAL merencanakan makan siang dan makan malam halal untuk tim sepak bola remaja dari Singapura yang berkunjung ke Thailand, sesuai jadwal dan masukan mereka.",
+    "title": "Hidangan Halal untuk Tim Sepak Bola Remaja Singapura di Thailand | EED HALAL",
+    "h1": "Hidangan halal yang bisa dinikmati tim Anda selama di Thailand",
+    "desc": "Membawa tim olahraga ke Thailand? EED HALAL membantu merencanakan makan siang dan malam halal sesuai jadwal dan selera. Lihat rencana 14 hari untuk tim sepak bola remaja Singapura.",
+    "status": "Perjalanan sedang berlangsung · 8 Desember 2026",
+    "lead": "Membawa tim ke luar negeri membutuhkan banyak persiapan. Urusan makanan tidak perlu menambah kekhawatiran Anda. Kami sedang membantu tim sepak bola remaja dari Singapura merencanakan makan siang dan malam halal selama 14 hari di Thailand, sesuai jadwal dan selera mereka.",
     "facts": [
       [
-        "Rencana makanan 14 hari",
-        "Rencana makanan selama perjalanan pada Desember 2026."
+        "Tidak perlu memikirkan menu baru setiap hari",
+        "Untuk perjalanan bulan Desember ini, kami merencanakan variasi hidangan selama 14 hari agar penyelenggara tidak perlu menyusun menu dari awal setiap hari."
       ],
       [
-        "Beberapa lokasi",
-        "Pengiriman makan siang dan malam direncanakan sesuai jadwal penyelenggara."
+        "Anda fokus pada tim, kami bantu urus makanan",
+        "Kami merencanakan pengiriman makan siang dan malam ke lokasi dan pada waktu yang disepakati bersama penyelenggara, baik untuk satu maupun beberapa kali makan dalam sehari."
       ],
       [
-        "Menu mengikuti masukan",
-        "Setelah menerima permintaan agar makanan tidak terlalu pedas, rencana menu disesuaikan dengan selera peserta."
+        "Saat anak-anak minta makanan tidak terlalu pedas, kami dengarkan",
+        "Tim meminta makanan yang lebih ringan tingkat kepedasannya, jadi kami menyesuaikan rencana menu. Kami ingin mereka menikmati makanannya sekaligus memudahkan pekerjaan penyelenggara."
       ]
     ],
-    "menuTitle": "Contoh menu dalam rencana",
+    "menuTitle": "Apa saja contoh menu dalam rencana?",
     "menu": [
       "Tumis daging sapi dengan bawang bombai",
       "Ikan dori berbalut tepung roti",
       "Ayam tikka"
     ],
-    "menuNote": "Ini contoh menu yang direncanakan, bukan konfirmasi bahwa semua hidangan sudah disajikan.",
-    "planTitle": "Merencanakan makanan halal untuk tim Anda?",
-    "plan": "Beri tahu kami jumlah peserta, tanggal, waktu dan lokasi pengiriman, tingkat kepedasan serta kebutuhan diet. Kami dapat membantu merencanakan menu dan menyiapkan penawaran harga.",
-    "scope": "Food Only menyediakan makanan tanpa peralatan prasmanan atau petugas penyajian di lokasi.",
-    "cta": "Minta penawaran katering tim",
-    "food": "Lihat katering Food Only",
+    "menuNote": "Ini beberapa contoh dari rencana menu tim ini. Beri tahu kami makanan yang disukai tim Anda atau apa yang ingin Anda ubah.",
+    "planTitle": "Anda juga akan membawa tim ke Thailand?",
+    "plan": "Tidak harus memikirkan setiap hidangan sendiri. Beri tahu kami jumlah peserta, tanggal, lokasi dan waktu pengiriman, tingkat kepedasan serta kebutuhan makanan. Kami akan membantu merencanakan menu dan menyiapkan penawaran harga.",
+    "scope": "Sudah memiliki tempat dan peralatan sendiri? Pilih Food Only. Kami siapkan makanan sesuai kesepakatan tanpa peralatan prasmanan atau petugas penyajian di lokasi.",
+    "cta": "Minta penawaran makanan untuk tim Anda",
+    "food": "Lihat layanan pengiriman makanan",
     "menuLink": "Lihat menu nasi kotak halal",
-    "note": "Identitas tim, pemain dan tempat menginap tidak diungkapkan. Kegiatan masih berlangsung; hasil akhir belum dinyatakan.",
-    "photo": "Contoh makanan EED HALAL, bukan foto dari kasus ini.",
-    "teaserTitle": "Studi kasus: tim sepak bola remaja Singapura",
-    "teaserText": "Rencana makanan halal 14 hari, beberapa lokasi dan penyesuaian berdasarkan masukan · Per 8 Desember 2026",
-    "teaserLink": "Baca studi kasus"
+    "note": "Cerita ini tentang pemesanan yang masih berlangsung pada Desember 2026. Identitas dan detail pribadi tim kami jaga kerahasiaannya.",
+    "photo": "Hidangan EED HALAL sebagai ilustrasi",
+    "teaserTitle": "Membawa tim ke Thailand selama beberapa hari?",
+    "teaserText": "Lihat bagaimana kami merencanakan hidangan halal selama 14 hari untuk tim sepak bola remaja Singapura, mulai dari pengiriman ke beberapa lokasi hingga menu yang tidak terlalu pedas mengikuti masukan mereka.",
+    "teaserLink": "Baca cerita tim Singapura",
+    "label": "Cerita sebuah tim"
   },
   "ar": {
     "lang": "اللغة",
-    "title": "تموين حلال لفريق كرة قدم للناشئين من سنغافورة | EED HALAL",
-    "h1": "وجبات حلال لفريق كرة قدم للناشئين من سنغافورة",
-    "desc": "دراسة حالة من EED HALAL في تايلاند: خطة وجبات حلال لمدة 14 يومًا لفريق ناشئين من سنغافورة، مع تعديل القائمة وفقًا للملاحظات.",
-    "status": "8 ديسمبر 2026 · العمل جارٍ",
-    "lead": "تخطط EED HALAL لتقديم وجبات غداء وعشاء حلال لفريق كرة قدم للناشئين من سنغافورة يزور تايلاند، وفق جدول الفريق وملاحظاته حول الطعام.",
+    "title": "وجبات حلال لفريق كرة قدم للناشئين من سنغافورة في تايلاند | EED HALAL",
+    "h1": "وجبات حلال يستمتع بها فريقك طوال رحلته إلى تايلاند",
+    "desc": "هل تصطحب فريقًا رياضيًا إلى تايلاند؟ نساعدك في EED HALAL على تخطيط وجبات الغداء والعشاء الحلال وفق جدول الفريق وأذواقه. اكتشف خطة 14 يومًا لفريق ناشئين من سنغافورة.",
+    "status": "الرحلة مستمرة · 8 ديسمبر 2026",
+    "lead": "عندما تسافر مع فريقك إلى الخارج، لديك الكثير من الأمور التي تحتاج إلى ترتيبها. دعنا نساعدك في أمر الطعام. نعمل مع فريق كرة قدم للناشئين من سنغافورة يزور تايلاند، ونخطط لوجبات غداء وعشاء حلال لمدة 14 يومًا بما يناسب جدوله وأذواقه.",
     "facts": [
       [
-        "خطة وجبات لمدة 14 يومًا",
-        "خطة طعام طوال رحلة الفريق في ديسمبر 2026."
+        "لا داعي لاختيار قائمة جديدة كل يوم",
+        "لهذه الرحلة في ديسمبر، نخطط لوجبات متنوعة على مدى 14 يومًا حتى لا يضطر المنظم إلى إعداد قائمة جديدة كل صباح."
       ],
       [
-        "عدة مواقع",
-        "تخطيط توصيل الغداء والعشاء وفق جدول المنظم."
+        "اهتم بفريقك ودعنا نساعدك في ترتيب الوجبات",
+        "نخطط لتوصيل الغداء والعشاء إلى المواقع وفي الأوقات المتفق عليها مع المنظم، سواء احتاج الفريق إلى وجبة واحدة أو عدة وجبات في اليوم."
       ],
       [
-        "تعديل القائمة وفق الملاحظات",
-        "بعد طلب أطعمة أقل حرارة، يجري تعديل خطة القائمة بما يناسب أذواق المشاركين."
+        "عندما يطلب الصغار طعامًا أقل حدة، نصغي إليهم",
+        "طلب الفريق تخفيف التوابل الحارة، لذا نعدل خطة القائمة حسب رغباتهم. نريد أن يستمتعوا بطعامهم ونساعد المنظم على تسهيل يومه."
       ]
     ],
-    "menuTitle": "أمثلة من قائمة الطعام المخططة",
+    "menuTitle": "ماذا تتضمن خطة الوجبات؟",
     "menu": [
       "لحم بقري مقلي مع البصل",
       "سمك دوري مغطى بفتات الخبز",
       "دجاج تيكا"
     ],
-    "menuNote": "هذه أمثلة من الخطة وليست تأكيدًا على تقديم جميع الأطباق بالفعل.",
-    "planTitle": "هل تخطط لوجبات حلال لفريقك؟",
-    "plan": "أخبرنا بعدد المشاركين والتواريخ وأوقات التوصيل ومواقعه ودرجة التوابل المفضلة والمتطلبات الغذائية. يمكننا المساعدة في إعداد القائمة وعرض سعر مناسب.",
-    "scope": "تقدم خدمة Food Only الطعام فقط دون معدات البوفيه أو طاقم تقديم الطعام في الموقع.",
-    "cta": "اطلب عرض سعر لوجبات الفريق",
-    "food": "اطّلع على خدمة Food Only",
-    "menuLink": "اطّلع على قائمة الوجبات الحلال المعبأة",
-    "note": "لم تُكشف هوية الفريق أو اللاعبين أو مكان الإقامة. العمل جارٍ ولم تُعلن نتائج نهائية.",
-    "photo": "صورة توضيحية لطعام EED HALAL وليست صورة من هذه الحالة.",
-    "teaserTitle": "دراسة حالة: فريق كرة قدم للناشئين من سنغافورة",
-    "teaserText": "خطة وجبات حلال لمدة 14 يومًا وعدة مواقع وتعديلات وفق الملاحظات · حتى 8 ديسمبر 2026",
-    "teaserLink": "اقرأ دراسة الحالة"
+    "menuNote": "هذه أمثلة من خطة وجبات هذا الفريق. أخبرنا بما يحبه فريقك أو بما ترغب في تعديله.",
+    "planTitle": "هل تستعد لزيارة تايلاند مع فريقك؟",
+    "plan": "لا داعي لتحديد كل طبق بنفسك. أخبرنا بعدد المشاركين والتواريخ ومواقع التوصيل وأوقاته، ودرجة الحدة المفضلة وأي متطلبات غذائية. نساعدك في اختيار القائمة وإعداد عرض سعر.",
+    "scope": "هل لديك مكان ومعدات خاصة بك؟ اختر خدمة Food Only. نعد الطعام المتفق عليه دون معدات بوفيه أو طاقم تقديم في الموقع.",
+    "cta": "اطلب عرض سعر لوجبات فريقك",
+    "food": "تعرّف على خدمة توصيل الطعام",
+    "menuLink": "تصفّح قائمة الوجبات الحلال المعبأة",
+    "note": "هذه قصة طلب جارٍ في ديسمبر 2026. نحافظ على خصوصية الفريق وتفاصيل أفراده.",
+    "photo": "صورة توضيحية لأطعمة EED HALAL",
+    "teaserTitle": "هل تصطحب فريقًا إلى تايلاند لعدة أيام؟",
+    "teaserText": "تعرّف على كيفية تخطيطنا لوجبات حلال لمدة 14 يومًا لفريق كرة قدم للناشئين من سنغافورة، من التوصيل إلى عدة مواقع إلى تخفيف التوابل الحارة وفق ملاحظاتهم.",
+    "teaserLink": "اقرأ قصة فريق سنغافورة",
+    "label": "قصة فريق"
   }
 };
 
 export function renderCaseTeaser(lang,e){
  const c=caseCopy[lang];
- return '<!-- CASE:SPORTS:START -->\n<section class="section v2-section v2-sand" data-case-study="sports-team"><div class="container"><p class="section-label">EED HALAL · CASE STUDY</p><h2>'+e(c.teaserTitle)+'</h2><p>'+e(c.teaserText)+'</p><a class="btn btn-outline" href="'+casePath(lang)+'">'+e(c.teaserLink)+'</a></div></section>\n<!-- CASE:SPORTS:END -->';
+ return '<!-- CASE:SPORTS:START -->\n<section class="section v2-section v2-sand" data-case-study="sports-team"><div class="container"><p class="section-label">EED HALAL · '+e(c.label)+'</p><h2>'+e(c.teaserTitle)+'</h2><p>'+e(c.teaserText)+'</p><a class="btn btn-outline" href="'+casePath(lang)+'">'+e(c.teaserLink)+'</a></div></section>\n<!-- CASE:SPORTS:END -->';
 }
 export function renderCaseBody(lang,e){
  const c=caseCopy[lang];
- return '<section class="v2-service-hero" data-case-status="ongoing" data-case-date="'+CASE_DATE+'"><div class="container v2-service-hero-grid"><div><p class="section-label" dir="ltr">EED HALAL · THAILAND · CASE STUDY</p><h1>'+e(c.h1)+'</h1><p class="v2-small"><time datetime="'+CASE_DATE+'">'+e(c.status)+'</time></p><p class="v2-lead">'+e(c.lead)+'</p><div class="v2-actions"><a class="btn btn-primary" href="'+quotePath(lang)+'">'+e(c.cta)+'</a><a class="btn btn-outline" href="'+foodPath(lang)+'">'+e(c.food)+'</a></div></div><figure class="v2-food-photo"><img src="/img/buffet-menu-pad.jpg" alt="'+e(c.photo)+'" width="640" height="420" fetchpriority="high"><figcaption>'+e(c.photo)+'</figcaption></figure></div></section>\n<section class="section v2-section"><div class="container v2-feature-grid">'+c.facts.map(([h,p])=>'<article><h2>'+e(h)+'</h2><p>'+e(p)+'</p></article>').join('')+'</div></section>\n<section class="section v2-section v2-sand"><div class="container"><h2>'+e(c.menuTitle)+'</h2><ul>'+c.menu.map(m=>'<li>'+e(m)+'</li>').join('')+'</ul><p>'+e(c.menuNote)+'</p><a href="'+menuPath(lang)+'">'+e(c.menuLink)+'</a></div></section>\n<section class="section v2-section"><div class="container"><h2>'+e(c.planTitle)+'</h2><p>'+e(c.plan)+'</p><p>'+e(c.scope)+'</p><div class="v2-actions"><a href="'+quotePath(lang)+'" class="btn btn-primary">'+e(c.cta)+'</a></div><p class="v2-small">'+e(c.note)+'</p></div></section>';
+ return '<section class="v2-service-hero" data-case-status="ongoing" data-case-date="'+CASE_DATE+'"><div class="container v2-service-hero-grid"><div><p class="section-label">EED HALAL · '+e(c.label)+'</p><h1>'+e(c.h1)+'</h1><p class="v2-small"><time datetime="'+CASE_DATE+'">'+e(c.status)+'</time></p><p class="v2-lead">'+e(c.lead)+'</p><div class="v2-actions"><a class="btn btn-primary" href="'+quotePath(lang)+'">'+e(c.cta)+'</a><a class="btn btn-outline" href="'+foodPath(lang)+'">'+e(c.food)+'</a></div></div><figure class="v2-food-photo"><img src="/img/buffet-menu-pad.jpg" alt="'+e(c.photo)+'" width="640" height="420" fetchpriority="high"><figcaption>'+e(c.photo)+'</figcaption></figure></div></section>\n<section class="section v2-section"><div class="container v2-feature-grid">'+c.facts.map(([h,p])=>'<article><h2>'+e(h)+'</h2><p>'+e(p)+'</p></article>').join('')+'</div></section>\n<section class="section v2-section v2-sand"><div class="container"><h2>'+e(c.menuTitle)+'</h2><ul>'+c.menu.map(m=>'<li>'+e(m)+'</li>').join('')+'</ul><p>'+e(c.menuNote)+'</p><a href="'+menuPath(lang)+'">'+e(c.menuLink)+'</a></div></section>\n<section class="section v2-section"><div class="container"><h2>'+e(c.planTitle)+'</h2><p>'+e(c.plan)+'</p><p>'+e(c.scope)+'</p><div class="v2-actions"><a href="'+quotePath(lang)+'" class="btn btn-primary">'+e(c.cta)+'</a></div><p class="v2-small">'+e(c.note)+'</p></div></section>';
 }
