@@ -350,7 +350,7 @@ export async function checkPublicSite(root = ROOT) {
     }
 
     // Localised pages must have reciprocal links and proper reading direction.
-    for (const page of ['food-only.html','popular-menu.html','contact.html']) {
+    for (const page of ['food-only.html','popular-menu.html','contact.html','sports-team-catering.html']) {
       const locales = Object.fromEntries(['th','en','ms','id','ar'].map(lang => [lang, (lang === 'th' ? '' : lang + '/') + page]));
       if (!Object.values(locales).includes(file)) continue;
       const localLang = Object.keys(locales).find(key => locales[key] === file);

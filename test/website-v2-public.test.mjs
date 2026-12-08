@@ -170,3 +170,22 @@ test('Thai contact retains all original LINE fields in the compact shared form',
   assert.match(html,/mailto:eedh23113@gmail.com/);
   assert.match(html,/href="\/popular-menu.html"/);
 });
+
+test('ongoing anonymized sports catering case is discoverable and accurate in five locales',async()=>{
+ const {CASE_DATE,caseCopy,casePath,foodPath,quotePath}=await import('../scripts/sports-case-study-content.mjs');
+ for(const lang of Object.keys(caseCopy)){
+  const html=read(casePath(lang).slice(1));
+  assert.match(html,/data-case-status="ongoing" data-case-date="2026-12-08"/);
+  assert.ok(html.includes(caseCopy[lang].status));
+  assert.ok(html.includes('href="'+quotePath(lang)+'"'));
+  assert.ok(read(foodPath(lang).slice(1)).includes('href="'+casePath(lang)+'"'));
+  const graph=JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph'];
+  const article=graph.find(n=>n['@type']==='Article');
+  assert.equal(article.inLanguage,lang);
+  assert.equal(article.datePublished,CASE_DATE);
+  assert.equal(article.dateModified,CASE_DATE);
+  assert.ok(!html.includes('aggregateRating'));
+  for(const peer of Object.keys(caseCopy))assert.ok(html.includes('hreflang="'+peer+'" href="https://eedhalal.com'+casePath(peer)+'"'));
+  for(const file of ['sitemap.xml','llms.txt','llms-full.md'])assert.ok(read(file).includes('https://eedhalal.com'+casePath(lang)));
+ }
+});

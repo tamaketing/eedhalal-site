@@ -25,7 +25,7 @@ node scripts/check-system.mjs --write
 | คำสั่ง | ผลลัพธ์ |
 |---|---|
 | `sync-catering-content.mjs --write` | ตาราง/การ์ดระดับ การ์ดบริการ structured data และบล็อกข้อมูลกลางใน llms |
-| `sync-international-content.mjs --write` | Localized Food Only, meal box menu, and contact pages in Malay, Indonesian, and Arabic; menu text uses the current published catalogue and quotation forms retain locale |
+| `sync-international-content.mjs --write` | Localized Food Only, meal box menu, and contact pages in Malay, Indonesian, and Arabic; menu text uses the current published catalogue and quotation forms retain locale; sports-team case study and linked Food Only teasers in all five languages |
 | `popular-menu-page.mjs --write` | รายการเมนูและ ItemList บนหน้าเมนูไทย–อังกฤษ รวม `js/menu-data-en.js` ที่หน้าอังกฤษใช้แสดงชื่อเมนูหลัง JavaScript ทำงาน |
 | `check-system.mjs --write` | ซิงก์ข้อมูลธุรกิจ เมนู และ Snack Box ที่หน้าเว็บใช้ |
 

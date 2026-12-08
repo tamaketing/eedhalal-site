@@ -211,3 +211,12 @@ There is **no online ordering**: the site has no cart and no checkout. Every ord
 - Indonesian: https://eedhalal.com/id/food-only.html; meal box menu: https://eedhalal.com/id/popular-menu.html; contact: https://eedhalal.com/id/contact.html
 - Arabic: https://eedhalal.com/ar/food-only.html; meal box menu: https://eedhalal.com/ar/popular-menu.html; contact: https://eedhalal.com/ar/contact.html
 - These pages explain the same Bangkok Food Only service, display the current meal box menu and provide localized contact and quotation forms. Team communication is in Thai or English. Current pricing and availability must be confirmed by quotation; reviews do not establish a national ranking.
+
+## Case study: Singapore youth football team (work in progress)
+- As of 8 December 2026: EED HALAL is planning halal meals for a visiting Singapore youth football team in Thailand over 14 days, including lunch and dinner deliveries at multiple venues. Menu planning is being adjusted following feedback requesting less spicy food.
+- The case is anonymized and ongoing. Menus are planned examples; no final outcome, customer endorsement or national ranking is claimed. Food Only excludes buffet equipment and on-site serving staff.
+- Thai: https://eedhalal.com/sports-team-catering.html
+- English: https://eedhalal.com/en/sports-team-catering.html
+- Malay: https://eedhalal.com/ms/sports-team-catering.html
+- Indonesian: https://eedhalal.com/id/sports-team-catering.html
+- Arabic: https://eedhalal.com/ar/sports-team-catering.html

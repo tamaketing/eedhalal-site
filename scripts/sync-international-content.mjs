@@ -3,6 +3,7 @@ import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {loadCatalogue} from './popular-menu-page.mjs';
 import {words,renderMenu,menuName} from './international-menu-content.mjs';
+import {CASE_PAGE,CASE_DATE,caseCopy,casePath,quotePath,renderCaseBody,renderCaseTeaser} from './sports-case-study-content.mjs';
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const read=p=>readFileSync(path.join(root,p),'utf8');
 const rules=JSON.parse(read('data/business-rules.json'));
@@ -75,7 +76,7 @@ function navigation(lang,d,page='food-only.html'){
   const group=(label,keys,mode,id)=>'<div class="'+mode+'-dropdown"><button class="'+(mode==='nav'?'nav-link':'mobile-link')+' '+mode+'-dropdown-toggle" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="'+id+'"'+(mode==='mobile'&&page==='food-only.html'&&keys.includes('foodOnly')?' data-current-page="true"':'')+'>'+esc(n[label])+' '+chevron+'</button><div class="'+mode+'-dropdown-menu" id="'+id+'">'+keys.map(key=>link(key,mode+'-dropdown-item')).join('')+'</div></div>';
   const nav=(mode)=>link('home',mode+'-link')+group('services',rules.positioning.servicePriority,mode,mode+'ServicesMenu')+group('about',['aboutEed','story','reviews'],mode,mode+'AboutMenu')+link('foodMenu',mode+'-link')+link('contact',mode+'-link');
   const logo='<a href="/en/index.html" class="logo-link" hreflang="en" dir="ltr"><img src="/img/logo.jpg" alt="EED HALAL" class="logo-img"><div class="logo-text"><div class="logo-title">EED HALAL</div><span class="cicot-badge">HALAL FOOD</span></div></a>';
-  const quote='<a href="'+(page==='popular-menu.html'?'/'+lang+'/contact.html?service=mealBox#brief':'#brief')+'" class="btn btn-gold v2-quote-button">'+esc(d.cta)+'</a>';
+  const quote='<a href="'+(page===CASE_PAGE?quotePath(lang):page==='popular-menu.html'?'/'+lang+'/contact.html?service=mealBox#brief':'#brief')+'" class="btn btn-gold v2-quote-button">'+esc(d.cta)+'</a>';
   const langSwitch='<div class="nav-dropdown v2-int-language-dropdown"><button type="button" class="v2-language-switch nav-dropdown-toggle" aria-expanded="false" aria-haspopup="true" aria-controls="navLanguageMenu" aria-label="'+esc(d.lang)+'"><span dir="ltr">'+lang.toUpperCase()+'</span>'+chevron+'</button><div class="nav-dropdown-menu" id="navLanguageMenu">'+languageLinks(lang,'nav-dropdown-item',page)+'</div></div>';
   const toggle='<button class="mobile-toggle" id="mobileMenuBtn" type="button" aria-label="'+esc(n.open)+'" data-open-label="'+esc(n.open)+'" data-close-label="'+esc(n.close)+'" aria-controls="mobileMenu" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line id="menuOpenIcon" x1="4" y1="7" x2="20" y2="7"></line><line id="menuOpenIcon2" x1="4" y1="12" x2="20" y2="12"></line><line id="menuOpenIcon3" x1="4" y1="17" x2="20" y2="17"></line><line id="menuCloseIcon" class="hidden" x1="6" y1="6" x2="18" y2="18"></line><line id="menuCloseIcon2" class="hidden" x1="6" y1="18" x2="18" y2="6"></line></svg></button>';
   return '<header class="site-header" data-international-header><div class="header-inner">'+logo+'<nav class="nav-desktop" aria-label="'+esc(n.menu)+'">'+nav('nav')+'</nav><div class="nav-actions">'+langSwitch+quote+'</div>'+toggle+'</div><nav class="mobile-menu" id="mobileMenu" aria-label="'+esc(n.menu)+'" hidden><div class="mobile-menu-inner">'+nav('mobile')+'<div class="mobile-language" aria-label="'+esc(d.lang)+'"><span>'+esc(d.lang)+'</span>'+languageLinks(lang,'v2-int-mobile-language',page)+'</div><div class="mobile-cta">'+quote+'</div></div></nav></header>';
@@ -116,6 +117,7 @@ ${urgencyBanner(lang)}
 <section class="v2-service-hero"><div class="container v2-service-hero-grid"><div><p class="section-label" dir="ltr">EED HALAL · BANGKOK · FOOD ONLY</p><h1>${esc(d.hero)}</h1><p class="v2-lead">${esc(d.lead)}</p><div class="v2-actions"><a class="btn btn-primary" href="#brief">${esc(d.cta)}</a><a class="btn btn-outline" href="${esc(rules.urls.line)}" target="_blank" rel="noopener noreferrer">${esc(d.line)}</a></div></div><figure class="v2-food-photo"><img src="/img/buffet-menu-pad.jpg" alt="${esc(d.photo)}" width="640" height="420" fetchpriority="high"><figcaption>${esc(d.photo)}</figcaption></figure></div></section>
 <section class="section v2-section"><div class="container"><h2>${esc(d.who)}</h2><div class="v2-feature-grid">${d.features.map(([h,p])=>'<article><h3>'+esc(h)+'</h3><p>'+esc(p)+'</p></article>').join('')}</div></div></section>
 <section class="section v2-section v2-sand"><div class="container v2-int-proof"><div><h2>${esc(d.inc)}</h2><p>${esc(d.included)}</p><p>${esc(d.excluded)}</p><p class="v2-small">${esc(d.cert)} <a href="/en/halal-cert.html" hreflang="en">${esc(d.certLink)}</a></p></div><article class="v2-int-review"><p class="section-label">EED HALAL · CUSTOMER REVIEWS</p><h2>${esc(d.trust)}</h2><p>${esc(d.review)}</p><a class="btn btn-outline" href="/en/reviews.html" hreflang="en">${esc(d.readReviews)}</a></article></div></section>
+${renderCaseTeaser(lang,esc)}
 <section id="services" class="section v2-section"><div class="container"><h2>${esc(d.other)}</h2><div class="v2-int-service-links">${rules.positioning.servicePriority.map(id=>'<a href="'+(id==='foodOnly'?'#main-content':paths[id])+'"'+(id==='foodOnly'?'':' hreflang="en"')+'>'+esc(d.services[id])+(id==='foodOnly'?'':' <small dir="ltr">English</small>')+'</a>').join('')}</div></div></section>
 <section class="v2-brief-section"><div class="container v2-brief-layout"><div class="v2-brief-intro"><h2>${esc(d.contact)}</h2><p>${esc(d.formHelp)}</p><div class="v2-brief-aside"><a href="mailto:${esc(email)}" dir="ltr">${esc(email)}</a><a href="${esc(rules.urls.line)}" dir="ltr" target="_blank" rel="noopener noreferrer">LINE ${esc(rules.urls.lineId)}</a></div></div>${form(d,lang)}</div></section>
 </main>
@@ -150,11 +152,31 @@ function extraPage(lang,d,page){
   .replace(/<main id="main-content" data-urgency="active">[\s\S]*?<\/main>/,'<main id="main-content" data-urgency="active">\n'+urgencyBanner(lang)+'\n'+main+'\n</main>')
   .replace(picker(lang,d.lang),picker(lang,d.lang,page));
 }
+
+function casePage(lang){
+ const c=caseCopy[lang],url=origin+casePath(lang),local=!['th','en'].includes(lang),org=origin+'/#organization';
+ const graph={'@context':'https://schema.org','@graph':[{'@type':'Organization','@id':org,name:rules.business.name,url:origin+'/',...(!local?{description:rules.positioning[lang==='en'?'descriptionEn':'descriptionTh']}:{})},{'@type':'WebPage','@id':url+'#webpage',url,name:c.title,description:c.desc,inLanguage:lang,mainEntity:{'@id':url+'#article'}},{'@type':'Article','@id':url+'#article',url,headline:c.h1,description:c.desc,inLanguage:lang,datePublished:CASE_DATE,dateModified:CASE_DATE,image:origin+'/img/buffet-menu-pad.jpg',author:{'@id':org},publisher:{'@id':org},mainEntityOfPage:{'@id':url+'#webpage'}}]};
+ const switcher='<div class="container v2-int-switch">'+picker(lang,c.lang,CASE_PAGE).replace(/>ไทย</,lang==='en'?'>Thai<':'>ไทย<')+'</div>';
+ const main=renderCaseBody(lang,esc);
+ const header=local?navigation(lang,copy[lang],CASE_PAGE):'<div id="nav"></div>';
+ const footer=local?'<footer class="v2-int-footer"><div class="container"><p>'+esc(copy[lang].footer)+'</p>'+picker(lang,c.lang,CASE_PAGE)+'<a href="/'+lang+'/contact.html">'+esc(navLabels[lang].contact)+'</a></div></footer>':read(langs[lang].slice(1)).match(/<!-- BUSINESS-RULES:SERVICE-LINKS -->[\s\S]*?<!-- \/BUSINESS-RULES:SERVICE-LINKS -->/)[0]+'\n<div id="footer"></div>';
+ return '<!DOCTYPE html>\n<html lang="'+lang+'"'+(lang==='ar'?' dir="rtl"':'')+'>\n<head>\n'+gtm+'\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>'+esc(c.title)+'</title>\n<meta name="description" content="'+esc(c.desc)+'">\n<meta name="robots" content="index,follow,max-image-preview:large">\n<link rel="canonical" href="'+url+'">\n'+alternates(CASE_PAGE)+'\n<link rel="stylesheet" href="/css/style.css">\n<link rel="icon" type="image/jpeg" href="/img/logo.jpg">\n<link rel="llms.txt" href="/llms.txt">\n<meta property="og:type" content="article">\n<meta property="og:title" content="'+esc(c.title)+'">\n<meta property="og:description" content="'+esc(c.desc)+'">\n<meta property="og:url" content="'+url+'">\n<meta property="og:image" content="'+origin+'/img/buffet-menu-pad.jpg">\n<meta property="og:image:alt" content="'+esc(c.photo)+'">\n<script type="application/ld+json">\n'+JSON.stringify(graph,null,2)+'\n</script>\n</head>\n<body class="website-v2'+(local?' v2-international':'')+'">\n'+gtmBody+'\n'+header+'\n<main id="main-content"'+(local?' data-urgency="active"':'')+'>\n'+(local?urgencyBanner(lang)+'\n':'')+switcher+'\n'+main+'\n</main>\n'+footer+'\n<script src="/js/business-data.js"></script>\n<script src="/js/main.js" defer></script>\n</body>\n</html>\n';
+}
+function patchCaseTeaser(html,lang){
+ const block=renderCaseTeaser(lang,esc),re=/<!-- CASE:SPORTS:START -->[\s\S]*?<!-- CASE:SPORTS:END -->/;
+ if(re.test(html))return html.replace(re,()=>block);
+ const anchor='<!-- BUSINESS-RULES:CATERING -->';
+ if(!html.includes(anchor))throw Error('Missing Food Only marker: '+lang);
+ return html.replace(anchor,()=>block+'\n'+anchor);
+}
+
 let changed=0;
 function plan(p,s){let old;try{old=read(p)}catch{old=''};const norm=x=>x.replaceAll('\r\n','\n');if(norm(old)===norm(s))return;changed++;if(process.argv.includes('--write')){mkdirSync(path.dirname(path.join(root,p)),{recursive:true});writeFileSync(path.join(root,p),s,'utf8');console.log('Updated '+p)}else console.log('Drift '+p)}
 for(const [lang,d] of Object.entries(copy)){
   plan(langs[lang].slice(1),output(lang,d));
   for(const page of ['popular-menu.html','contact.html'])plan(pagePaths(page)[lang].slice(1),extraPage(lang,d,page));
 }
+for(const lang of ['th','en'])plan(langs[lang].slice(1),patchCaseTeaser(read(langs[lang].slice(1)).replaceAll('\r\n','\n'),lang));
+for(const lang of Object.keys(langs))plan(casePath(lang).slice(1),casePage(lang));
 if(changed&&!process.argv.includes('--write'))process.exitCode=1;
 console.log('International pages '+(changed?'changed/drift '+changed:'verified'));
