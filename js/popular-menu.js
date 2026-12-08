@@ -131,7 +131,7 @@ var TOPPINGS_ID = 'pm-toppings-list';
     return '<span class="pm-flag pm-flag-' + (menu.popular ? 'best' : 'own') + '">' + escapeHtml(text) + '</span>';
   }
 
-  function renderCard(menu) {
+  function renderCard(menu, compact) {
   // The anchor id matches scripts/popular-menu-page.mjs so a shared deep link
   // (popular-menu.html#menu-17) lands on the dish before AND after this
   // renderer replaces the container.
@@ -142,7 +142,7 @@ var TOPPINGS_ID = 'pm-toppings-list';
         '<div class="pm-card-body">' +
           '<p class="pm-card-tier">' + escapeHtml(tierLabel(menu.tier)) + '</p>' +
           '<h3 class="pm-card-name">' + escapeHtml(menu.name) + '</h3>' +
-          (menu.desc ? '<p class="pm-card-desc">' + escapeHtml(menu.desc) + '</p>' : '') +
+          (menu.desc ? (compact ? '<details class="pm-card-details"><summary>รายละเอียดเมนู</summary><p class="pm-card-desc">' + escapeHtml(menu.desc) + '</p></details>' : '<p class="pm-card-desc">' + escapeHtml(menu.desc) + '</p>') : '') +
           priceCell(menu, 'pm-card-price') +
           minCell(menu, 'pm-card-min') +
           lineCta('สั่งเมนูนี้', 'popular_menu_card', 'pm-card-cta', menu) +
@@ -259,6 +259,11 @@ var TOPPINGS_ID = 'pm-toppings-list';
       card.hidden = !show;
       if (show) { shown += 1; shownPhotos += 1; }
     });
+    if (grid.hasAttribute && grid.hasAttribute('data-catalogue-layout')) {
+      grid.querySelectorAll('[data-menu-tier-group]').forEach(function(group){
+        group.hidden = !group.querySelector('.pm-card:not([hidden])');
+      });
+    }
     list.querySelectorAll('.pm-row').forEach(function (row) {
       var show = matchesFilter(row, query, activeTier);
       row.hidden = !show;
@@ -309,10 +314,20 @@ var TOPPINGS_ID = 'pm-toppings-list';
       var id = menu.tier || 'classic';
       counts[id] = (counts[id] || 0) + 1;
     }
-    grid.innerHTML = photoMenus.map(function (menu) {
-      count(menu);
-      return renderCard(menu);
-    }).join('');
+    var grouped = grid.hasAttribute && grid.hasAttribute('data-catalogue-layout');
+    if (grouped) {
+      photoMenus.forEach(count);
+      grid.innerHTML = TIER_ORDER.map(function(tier){
+        var members = photoMenus.filter(function(menu){return (menu.tier || 'classic') === tier;});
+        var name = tier === 'executive' ? 'Executive Premium' : tierLabel(tier);
+        return members.length ? '<section class="pm-tier-group" id="pm-tier-group-'+tier+'" data-menu-tier-group="'+tier+'"><h3 class="pm-tier-group-heading">'+name+'</h3><div class="v2-local-menu-grid">'+members.map(function(menu){return renderCard(menu,true);}).join('')+'</div></section>' : '';
+      }).join('');
+    } else {
+      grid.innerHTML = photoMenus.map(function (menu) {
+        count(menu);
+        return renderCard(menu);
+      }).join('');
+    }
     list.innerHTML = plainMenus.map(function (menu) {
       count(menu);
       return renderRow(menu);
@@ -452,6 +467,13 @@ var TOPPINGS_ID = 'pm-toppings-list';
 
   function bindTierLinks() {
     document.addEventListener('click', function (event) {
+      var jump = event.target.closest && event.target.closest('a[data-menu-tier-jump]');
+      if (jump) {
+        activeTier = null;
+        document.getElementById(SEARCH_ID).value = '';
+        applyFilter();
+        return;
+      }
       var link = event.target.closest && event.target.closest('a[href*="#tier-"]');
       if (!link) return;
       var tier = /#tier-(classic|signature|executive)$/.exec(link.getAttribute('href') || '');

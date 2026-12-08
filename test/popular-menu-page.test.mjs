@@ -173,10 +173,11 @@ test('the page publishes the catalogue price for every dish, and no other figure
   });
 });
 
-test('the tier table sits before the menu list and prices only level starts', () => {
+test('compact tier navigation precedes the menu and the full table is preserved below it', () => {
   const table = /<!-- BUSINESS-RULES:MEALBOX-TIERS:TH -->[\s\S]*?<!-- \/BUSINESS-RULES:MEALBOX-TIERS:TH -->/.exec(page);
   assert.ok(table, 'the generated tier table must exist on the menu page');
-  assert.ok(page.indexOf(table[0]) < page.indexOf('MENU:GRID:START'), 'the table must come before the menu list');
+  assert.ok(page.indexOf(table[0]) > page.indexOf('MENU:GRID:END'), 'the full table is supporting information after the primary menu');
+  assert.ok(page.indexOf('MENU:TIER-NAV:START') < page.indexOf('MENU:GRID:START'), 'quick tier navigation must precede the menu');
   const floors = computeTierFloors(setsFromPlanner(overrides)).floors;
   for (const tier of tierDefinitions(rules)) {
     assert.ok(table[0].includes(`id="tier-${tier.id}"`), `${tier.id} row`);

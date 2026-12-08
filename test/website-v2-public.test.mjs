@@ -139,3 +139,34 @@ test('menu quote link preselects meal boxes and preserves the local dish and ID'
   assert.equal(service.value,'mealBox');
   assert.equal(note.value,'Nasi ayam [#135]');
 });
+
+test('Thai menu uses the shared compact tier layout without losing catalogue entries',async()=>{
+  const {loadCatalogue}=await import('../scripts/popular-menu-page.mjs');
+  const catalogue=await loadCatalogue();
+  const html=read('popular-menu.html');
+  assert.match(html,/<main id="main-content" class="pm-easy">/);
+  assert.match(html,/class="v2-service-hero pm-easy-hero"/);
+  assert.ok(html.indexOf('MENU:TIER-NAV:START')<html.indexOf('MENU:GRID:START'));
+  assert.ok(html.indexOf('MENU:GRID:END')<html.indexOf('MENU:HEADCOUNT:START'));
+  const actual=[...html.matchAll(/data-menu-id="([^"]+)" data-tier="([^"]+)"/g)].map(m=>[m[1],m[2]]).sort();
+  assert.deepEqual(actual,catalogue.items.map(i=>[String(i.id),i.tier]).sort());
+  for(const tier of ['classic','signature','executive']){
+    const photoItems=catalogue.items.filter(i=>i.tier===tier && i.image && !/logo\.(png|jpg|jpeg|webp)$/i.test(i.image));
+    if(photoItems.length){
+      assert.ok(html.includes('id="pm-tier-group-'+tier+'" data-menu-tier-group="'+tier+'"'));
+      assert.ok(html.includes('href="#pm-tier-group-'+tier+'" data-menu-tier-jump="'+tier+'"'));
+    }
+  }
+  assert.match(html,/class="pm-card-details"/);
+});
+test('Thai contact retains all original LINE fields in the compact shared form',()=>{
+  const html=read('contact.html');
+  assert.match(html,/<main id="main-content" class="v2-contact-easy">/);
+  assert.match(html,/class="container v2-brief-layout"/);
+  const form=html.match(/<form id="brief"[\s\S]*?<\/form>/)[0];
+  assert.match(form,/data-line-contact-form/);
+  for(const name of ['name','phone','event_date','quantity','location','budget','message'])assert.ok(form.includes('name="'+name+'"'),name);
+  assert.match(form,/type="submit"/);
+  assert.match(html,/mailto:eedh23113@gmail.com/);
+  assert.match(html,/href="\/popular-menu.html"/);
+});

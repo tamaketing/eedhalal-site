@@ -1292,7 +1292,7 @@
     ready.then(function () {
       STARTING_PRICE = (typeof EED !== 'undefined') ? EED.startingPrice : null;
       injectJsonLdSchema();
-      if (!document.getElementById('brief')) injectUrgencyBanner();
+      if (!document.getElementById('brief') || document.querySelector('.v2-contact-easy')) injectUrgencyBanner();
     });
     initTracking();
     initFAQ();

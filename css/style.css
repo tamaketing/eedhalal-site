@@ -3293,3 +3293,18 @@ html[dir="rtl"] .v2-international .logo-title{letter-spacing:-.02em}
 .v2-international [id^="tier-"],.v2-international [id^="menu-"]{scroll-margin-top:calc(var(--international-header-height,70px) + 15px)}
 @media(max-width:900px){.v2-local-menu-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:480px){.v2-local-menu-grid,.v2-local-menu-sides{grid-template-columns:1fr}}
+
+/* Thai contact: shared international page rhythm, retaining the established LINE form. */
+.v2-contact-easy .v2-service-hero .v2-lead{max-width:760px}
+.v2-contact-easy .v2-service-hero .breadcrumb{margin-bottom:.5rem}
+.v2-contact-easy .v2-contact-details{display:grid;gap:1rem}
+.v2-contact-easy .v2-contact-details .catering-fact-card{border-color:var(--border);padding:1.35rem;overflow-wrap:anywhere}
+.v2-contact-easy .v2-contact-details h2{font-size:1.3rem;margin-bottom:.65rem;color:var(--primary-dark)}
+.v2-contact-easy .v2-contact-details p{margin-bottom:.5rem}
+.v2-contact-easy .v2-contact-hours-info{line-height:1.8;color:var(--text-secondary);margin:.65rem 0}
+.v2-contact-easy #brief{scroll-margin-top:6rem}
+@media(max-width:720px){.v2-contact-easy .v2-brief-layout{display:flex;flex-direction:column}.v2-contact-easy .v2-brief-form{order:-1;width:100%}.v2-contact-easy .v2-contact-details{width:100%}}
+
+/* Keep the language chooser below the fixed navigation, even after dismissing the banner. */
+main.pm-easy,main.v2-contact-easy{padding-top:70px}
+main.pm-easy>.urgency-banner,main.v2-contact-easy>.urgency-banner{margin-top:0}

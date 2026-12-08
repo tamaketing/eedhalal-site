@@ -124,3 +124,36 @@
 .pm-budget .pm-btn{flex-shrink:0}
 @media(max-width:1023px){.pm-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}.pm-why-list,.pm-event-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.pm-budget{flex-direction:column;align-items:flex-start}}
 @media(max-width:760px){.pm-controls{grid-template-columns:1fr;margin-top:24px}.pm-grid{grid-template-columns:1fr;gap:20px;padding-top:24px}.pm-subhead{font-size:18px;margin-top:28px}.pm-hero h1{font-size:31px}.pm-hero .pm-intro{font-size:16px}.pm-hero-actions .btn{width:100%}.pm-row{padding:12px 16px;gap:12px;flex-wrap:wrap}.pm-row-name{font-size:15px}.pm-row-cta{min-height:44px;padding:8px 14px;font-size:13px}.pm-card-name{font-size:18px}.pm-why-list,.pm-event-grid,.pm-how-list{grid-template-columns:1fr}.pm-budget{padding:30px 24px}.pm-budget h2{font-size:21px}.pm-budget .pm-btn{width:100%}}
+
+/* Thai catalogue: the same readable grouping and card rhythm as the international menu. */
+.pm-easy .pm-easy-hero .breadcrumb{margin-bottom:.5rem}
+.pm-easy .pm-easy-hero h1{max-width:850px;font-weight:800}
+.pm-easy .pm-easy-hero .v2-lead{max-width:760px}
+.pm-easy .pm-easy-hero .pm-values,.pm-easy .pm-easy-hero .pm-policy{max-width:760px;margin:.65rem 0 0;text-align:start;line-height:1.7}
+.pm-easy .pm-hero-actions{margin:1.2rem 0 0;justify-content:flex-start}
+.pm-easy .pm-tier-nav{padding:1.5rem 0}
+.pm-easy .pm-tier-nav h2{font-size:1.45rem;margin:0 0 .8rem}
+.pm-easy .pm-tier-nav-links{grid-template-columns:repeat(3,minmax(0,1fr))}
+.pm-easy .pm-tier-nav-links a:hover{border-color:var(--primary);background:#f4f9f5}
+.pm-easy .pm-controls{max-width:100%;margin:0}
+.pm-easy .pm-count{text-align:left;margin:.65rem 0}
+.pm-easy .pm-easy-catalogue{padding-top:1.5rem}
+.pm-easy .pm-grid[data-catalogue-layout]{display:block;padding:.7rem 0}
+.pm-easy .pm-tier-group{margin:0 0 2.5rem;scroll-margin-top:6rem}
+.pm-easy .pm-tier-group[hidden]{display:none}
+.pm-easy .pm-tier-group-heading{font-size:1.45rem;color:#183b2a;margin:0 0 1rem;font-weight:800}
+.pm-easy .pm-tier-group .pm-card{border:1px solid var(--primary);border-radius:1rem;box-shadow:none;min-width:0}
+.pm-easy .pm-tier-group .pm-photo{height:195px;aspect-ratio:auto;object-fit:cover}
+.pm-easy .pm-tier-group .pm-card-body{padding:1.1rem;gap:.4rem}
+.pm-easy .pm-tier-group .pm-card-tier{display:none}
+.pm-easy .pm-tier-group .pm-card-name{font-size:1.12rem;line-height:1.5;overflow-wrap:anywhere}
+.pm-easy .pm-tier-group .pm-card-price{font-size:1.25rem;margin:.25rem 0 0;order:1}
+.pm-easy .pm-tier-group .pm-card-min{order:2}
+.pm-easy .pm-tier-group .pm-card-details{order:3;color:var(--text-secondary);font-size:.85rem}
+.pm-easy .pm-tier-group .pm-card-details summary{cursor:pointer;font-size:.82rem;font-weight:700;color:var(--primary)}
+.pm-easy .pm-tier-group .pm-card-details .pm-card-desc{white-space:pre-line;margin:.4rem 0}
+.pm-easy .pm-tier-group .pm-card-cta{order:4;width:auto;align-self:flex-start;margin-top:auto;padding:.65rem .95rem}
+.pm-easy .pm-tier-group .pm-copy-btn{order:5;align-self:flex-start;width:auto;font-size:.75rem;padding:.35rem 0;border:0;background:none;color:var(--text-muted);font-weight:500}
+.pm-easy .pm-quickpick{padding-block:2rem}
+@media(max-width:720px){.pm-easy .pm-tier-nav-links{grid-template-columns:repeat(2,minmax(0,1fr))}.pm-easy .pm-hero-actions{gap:.5rem}.pm-easy .pm-tier-group-heading{font-size:1.3rem}}
+@media(max-width:480px){.pm-easy .pm-tier-nav-links{grid-template-columns:1fr}.pm-easy .pm-tier-group .pm-photo{height:195px}.pm-easy .pm-hero-actions a:first-child{width:100%}.pm-easy .pm-hero-actions a:not(:first-child){flex:1;min-width:0;padding-inline:.5rem;font-size:.8rem}}

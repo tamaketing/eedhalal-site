@@ -214,7 +214,7 @@ function flagHtml(item) {
   return `<span class="pm-flag pm-flag-${item.popular ? 'best' : 'own'}">${escapeHtml(text)}</span>`;
 }
 
-function cardHtml(item) {
+function cardHtml(item, compact = false) {
   const photo = hasDishPhoto(item)
     ? `<img class="pm-photo" src="${escapeHtml(item.image)}" alt="${escapeHtml(item.name)}" loading="lazy">`
     : `<div class="pm-photo-placeholder" aria-hidden="true"><span>${escapeHtml(item.name.trim().charAt(0) || '•')}</span></div>`;
@@ -234,7 +234,7 @@ function cardHtml(item) {
     + '<div class="pm-card-body">'
     + `<p class="pm-card-tier">${escapeHtml(tierLabel(item.tier))}</p>`
     + `<h3 class="pm-card-name">${escapeHtml(item.name)}</h3>`
-    + (item.desc ? `<p class="pm-card-desc">${escapeHtml(item.desc)}</p>` : '')
+    + (item.desc ? (compact ? `<details class="pm-card-details"><summary>รายละเอียดเมนู</summary><p class="pm-card-desc">${escapeHtml(item.desc)}</p></details>` : `<p class="pm-card-desc">${escapeHtml(item.desc)}</p>`) : '')
     + priceHtml(item, 'pm-card-price')
     + minHtml(item, 'pm-card-min')
     + `<a class="pm-btn pm-btn-outline pm-card-cta" href="${lineHref(orderMessage(item))}" target="_blank" rel="noopener noreferrer" data-track-event="lead_line_click" data-track-section="popular_menu" data-track-source="popular_menu_card">สั่งเมนูนี้ <span aria-hidden="true">↗</span></a>`
@@ -270,8 +270,20 @@ function nameOnlyHtml(item) {
     + '</div>';
 }
 
-export function renderStaticMenu(items) {
-  const photos = items.filter(hasDishPhoto).map(cardHtml).join('\n      ');
+const TIER_GROUP_NAMES = { classic: 'Classic', signature: 'Signature', executive: 'Executive Premium' };
+function renderTierNavigation(items) {
+  return Object.entries(TIER_GROUP_NAMES).filter(([tier])=>items.some(item=>item.tier===tier)).map(([tier,label])=>{
+    const group=items.filter(item=>item.tier===tier);
+    const prices=group.filter(item=>item.orderable&&item.price!=null).map(item=>item.price);
+    return '<a href="'+(group.some(hasDishPhoto)?'#pm-tier-group-'+tier:'#pm-list')+'" data-menu-tier-jump="'+tier+'">'+label+'<small>'+(prices.length?'เริ่ม '+Math.min(...prices)+' บาท/กล่อง':'สอบถามราคา')+' · '+group.length+' เมนู</small></a>';
+  }).join('\n');
+}
+export function renderStaticMenu(items, grouped = false) {
+  const photoItems=items.filter(hasDishPhoto);
+  const photos=grouped?Object.entries(TIER_GROUP_NAMES).map(([tier,label])=>{
+    const members=photoItems.filter(item=>item.tier===tier);
+    return members.length?'<section class="pm-tier-group" id="pm-tier-group-'+tier+'" data-menu-tier-group="'+tier+'"><h3 class="pm-tier-group-heading">'+label+'</h3><div class="v2-local-menu-grid">'+members.map(item=>cardHtml(item,true)).join('\n')+'</div></section>':'';
+  }).join('\n'):photoItems.map(item=>cardHtml(item)).join('\n      ');
   const rows = items.filter((item) => !hasDishPhoto(item) && item.image).map(rowHtml).join('\n      ');
   const nameOnly = items.filter((item) => !item.image).map(nameOnlyHtml).join('\n      ');
   return { grid: photos, list: rows + (rows && nameOnly ? '\n      ' : '') + nameOnly };
@@ -433,9 +445,11 @@ function renderHeadcountPicker(floor, minimumOrder, en) {
 
 /** Build the full page with the static block injected from published data. */
 export function renderPopularMenuPage(html, { items, toppings, secondDish, desserts, classicFloor, minimumOrder }) {
-  const { grid, list } = renderStaticMenu(items);
+  const grouped = html.includes('data-catalogue-layout="tiers"');
+  const { grid, list } = renderStaticMenu(items, grouped);
   const toppingsHtml = renderToppingsList(toppings);
   let out = replaceBlock(html, GRID_START, GRID_END, grid);
+  if (grouped) out = replaceBlock(out, '<!-- MENU:TIER-NAV:START -->', '<!-- MENU:TIER-NAV:END -->', renderTierNavigation(items));
   out = replaceBlock(out, LIST_START, LIST_END, list);
   out = replaceBlock(out, TOPPINGS_START, TOPPINGS_END, toppingsHtml);
   out = replaceBlock(out, SECOND_DISH_START, SECOND_DISH_END, renderSecondDishList(secondDish, false));
