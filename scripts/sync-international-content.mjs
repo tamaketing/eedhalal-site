@@ -12,7 +12,7 @@ const langs={th:'/food-only.html',en:'/en/food-only.html',ms:'/ms/food-only.html
 const names={th:'ไทย',en:'English',ms:'Bahasa Melayu',id:'Bahasa Indonesia',ar:'العربية'};
 const email=rules.business.halalRegistration.email;
 const catalogue=await loadCatalogue(root);
-const pagePaths=page=>Object.fromEntries(Object.keys(langs).map(lang=>[lang,(lang==='th'?'':'/'+lang)+'/'+page]));
+const pagePaths=page=>Object.fromEntries(Object.keys(langs).map(lang=>[lang,(page==='index.html'&&lang==='th'?'/':(lang==='th'?'':'/'+lang)+'/'+page)]));
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;');
 const gtm=read('en/food-only.html').match(/<!-- Google Tag Manager -->[\s\S]*?<!-- End Google Tag Manager -->/)[0];
 const gtmBody=read('en/food-only.html').match(/<!-- Google Tag Manager \(noscript\) -->[\s\S]*?<!-- End Google Tag Manager \(noscript\) -->/)[0];
@@ -71,11 +71,11 @@ const navLabels={
 const chevron='<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>';
 const languageLinks=(lang,cls,page)=>Object.entries(pagePaths(page)).map(([code,url])=>'<a class="'+cls+'" href="'+url+'" lang="'+code+'" hreflang="'+code+'"'+(code===lang?' aria-current="page"':'')+'>'+esc(names[code])+'</a>').join('');
 function navigation(lang,d,page='food-only.html'){
-  const n=navLabels[lang],hrefs={home:'/en/index.html',...paths,foodOnly:langs[lang],aboutEed:'/en/about.html',story:'/en/story.html',reviews:'/en/reviews.html',foodMenu:'/'+lang+'/popular-menu.html',contact:'/'+lang+'/contact.html'};
-  const link=(key,cls)=>{const local=['foodOnly','foodMenu','contact'].includes(key),current=hrefs[key]===pagePaths(page)[lang];return '<a class="'+cls+'" href="'+hrefs[key]+'"'+(current?' aria-current="page"':local?' hreflang="'+lang+'"':' hreflang="en"')+'>'+esc(n[key])+(local?'':' <small class="v2-int-en" lang="en" dir="ltr">EN</small>')+'</a>'};
+  const n=navLabels[lang],hrefs={home:'/'+lang+'/index.html',...paths,foodOnly:langs[lang],aboutEed:'/en/about.html',story:'/en/story.html',reviews:'/en/reviews.html',foodMenu:'/'+lang+'/popular-menu.html',contact:'/'+lang+'/contact.html'};
+  const link=(key,cls)=>{const local=['home','foodOnly','foodMenu','contact'].includes(key),current=hrefs[key]===pagePaths(page)[lang];return '<a class="'+cls+'" href="'+hrefs[key]+'"'+(current?' aria-current="page"':local?' hreflang="'+lang+'"':' hreflang="en"')+'>'+esc(n[key])+(local?'':' <small class="v2-int-en" lang="en" dir="ltr">EN</small>')+'</a>'};
   const group=(label,keys,mode,id)=>'<div class="'+mode+'-dropdown"><button class="'+(mode==='nav'?'nav-link':'mobile-link')+' '+mode+'-dropdown-toggle" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="'+id+'"'+(mode==='mobile'&&page==='food-only.html'&&keys.includes('foodOnly')?' data-current-page="true"':'')+'>'+esc(n[label])+' '+chevron+'</button><div class="'+mode+'-dropdown-menu" id="'+id+'">'+keys.map(key=>link(key,mode+'-dropdown-item')).join('')+'</div></div>';
   const nav=(mode)=>link('home',mode+'-link')+group('services',rules.positioning.servicePriority,mode,mode+'ServicesMenu')+group('about',['aboutEed','story','reviews'],mode,mode+'AboutMenu')+link('foodMenu',mode+'-link')+link('contact',mode+'-link');
-  const logo='<a href="/en/index.html" class="logo-link" hreflang="en" dir="ltr"><img src="/img/logo.jpg" alt="EED HALAL" class="logo-img"><div class="logo-text"><div class="logo-title">EED HALAL</div><span class="cicot-badge">HALAL FOOD</span></div></a>';
+  const logo='<a href="/'+lang+'/index.html" class="logo-link" hreflang="'+lang+'" dir="ltr"><img src="/img/logo.jpg" alt="EED HALAL" class="logo-img"><div class="logo-text"><div class="logo-title">EED HALAL</div><span class="cicot-badge">HALAL FOOD</span></div></a>';
   const quote='<a href="'+(page===CASE_PAGE?quotePath(lang):page==='popular-menu.html'?'/'+lang+'/contact.html?service=mealBox#brief':'#brief')+'" class="btn btn-gold v2-quote-button">'+esc(d.cta)+'</a>';
   const langSwitch='<div class="nav-dropdown v2-int-language-dropdown"><button type="button" class="v2-language-switch nav-dropdown-toggle" aria-expanded="false" aria-haspopup="true" aria-controls="navLanguageMenu" aria-label="'+esc(d.lang)+'"><span dir="ltr">'+lang.toUpperCase()+'</span>'+chevron+'</button><div class="nav-dropdown-menu" id="navLanguageMenu">'+languageLinks(lang,'nav-dropdown-item',page)+'</div></div>';
   const toggle='<button class="mobile-toggle" id="mobileMenuBtn" type="button" aria-label="'+esc(n.open)+'" data-open-label="'+esc(n.open)+'" data-close-label="'+esc(n.close)+'" aria-controls="mobileMenu" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line id="menuOpenIcon" x1="4" y1="7" x2="20" y2="7"></line><line id="menuOpenIcon2" x1="4" y1="12" x2="20" y2="12"></line><line id="menuOpenIcon3" x1="4" y1="17" x2="20" y2="17"></line><line id="menuCloseIcon" class="hidden" x1="6" y1="6" x2="18" y2="18"></line><line id="menuCloseIcon2" class="hidden" x1="6" y1="18" x2="18" y2="6"></line></svg></button>';
@@ -153,6 +153,105 @@ function extraPage(lang,d,page){
   .replace(picker(lang,d.lang),picker(lang,d.lang,page));
 }
 
+const homeCopy={
+  "ms": {
+    "title": "Katering Halal & Makanan Kotak di Bangkok",
+    "desc": "Tempah hidangan halal untuk pejabat, mesyuarat, hotel, rombongan Muslim dan pasukan sukan di Bangkok. Pilih bufet, makanan kotak, Food Only atau kotak snek.",
+    "intro": "Sedang merancang makan tengah hari di pejabat, majlis atau perjalanan ke Thailand? Kami menyediakan hidangan halal yang sedap dan membantu memilih menu mengikut jadual, jumlah tetamu dan bajet anda.",
+    "services": "Empat perkhidmatan, mengikut keperluan anda",
+    "details": {
+      "buffet": "Hidangan bufet untuk majlis dan mesyuarat, bersama peralatan dan petugas penyajian.",
+      "mealBox": "Makanan dalam kotak untuk pejabat, seminar, rombongan dan penghantaran berkumpulan.",
+      "foodOnly": "Hidangan siap dimasak untuk hotel, pasukan sukan dan rombongan yang sudah mempunyai peralatan penyajian.",
+      "snackBox": "Kotak snek dan hidangan rehat kopi untuk mesyuarat, seminar dan acara."
+    },
+    "localTitle": "Untuk pejabat & mesyuarat di Bangkok",
+    "localText": "Pilih menu makanan kotak untuk pasukan anda. Beritahu kami bilangan kotak dan waktu penghantaran.",
+    "travelTitle": "Untuk tetamu Muslim yang melawat Thailand",
+    "travelText": "Kami membantu merancang makanan untuk rombongan, hotel dan pasukan sukan, termasuk pilihan kurang pedas.",
+    "browse": "Lihat menu makanan kotak",
+    "sports": "Lihat pengalaman katering pasukan sukan",
+    "detailsLink": "Lihat perkhidmatan",
+    "quote": "Minta sebut harga",
+    "proof": "Pengalaman pelanggan sebenar"
+  },
+  "id": {
+    "title": "Katering Halal & Nasi Kotak di Bangkok",
+    "desc": "Pesan hidangan halal untuk kantor, rapat, hotel, rombongan Muslim dan tim olahraga di Bangkok. Pilih prasmanan, nasi kotak, Food Only atau snack box.",
+    "intro": "Sedang menyiapkan makan siang kantor, acara atau perjalanan ke Thailand? Kami menyediakan hidangan halal yang lezat dan membantu memilih menu sesuai jadwal, jumlah tamu, dan anggaran Anda.",
+    "services": "Empat layanan sesuai kebutuhan Anda",
+    "details": {
+      "buffet": "Prasmanan untuk acara dan rapat, lengkap dengan peralatan dan petugas penyajian.",
+      "mealBox": "Nasi kotak untuk kantor, seminar, rombongan, dan pengiriman dalam jumlah banyak.",
+      "foodOnly": "Hidangan siap santap untuk hotel, tim olahraga dan rombongan yang sudah memiliki peralatan penyajian.",
+      "snackBox": "Snack box dan hidangan coffee break untuk rapat, seminar, dan acara."
+    },
+    "localTitle": "Untuk kantor & rapat di Bangkok",
+    "localText": "Pilih menu nasi kotak untuk tim Anda. Beri tahu kami jumlah kotak serta waktu pengiriman.",
+    "travelTitle": "Untuk tamu Muslim yang berkunjung ke Thailand",
+    "travelText": "Kami membantu merencanakan makanan untuk rombongan, hotel dan tim olahraga, termasuk pilihan tidak terlalu pedas.",
+    "browse": "Lihat menu nasi kotak",
+    "sports": "Lihat pengalaman katering tim olahraga",
+    "detailsLink": "Lihat layanan",
+    "quote": "Minta penawaran",
+    "proof": "Pengalaman pelanggan kami"
+  },
+  "ar": {
+    "title": "ضيافة ووجبات حلال في بانكوك",
+    "desc": "اطلب وجبات حلال للمكاتب والاجتماعات والفنادق والمجموعات المسلمة والفرق الرياضية في بانكوك. بوفيه ووجبات معلبة وطعام جاهز وصناديق وجبات خفيفة.",
+    "intro": "هل تخطط لغداء في المكتب أو مناسبة أو رحلة إلى تايلاند؟ نقدم وجبات حلال شهية ونساعدك في اختيار القائمة المناسبة لجدولك وعدد الضيوف وميزانيتك.",
+    "services": "أربع خدمات تناسب احتياجاتك",
+    "details": {
+      "buffet": "بوفيه للمناسبات والاجتماعات مع معدات التقديم وفريق الخدمة.",
+      "mealBox": "وجبات فردية معلبة للمكاتب والندوات والمجموعات والطلبات الجماعية.",
+      "foodOnly": "طعام مطهو وجاهز للتوصيل للفنادق والفرق الرياضية والمجموعات التي لديها معدات تقديم الطعام.",
+      "snackBox": "صناديق وجبات خفيفة وضيافة استراحة القهوة للاجتماعات والندوات والمناسبات."
+    },
+    "localTitle": "للمكاتب والاجتماعات في بانكوك",
+    "localText": "اختر قائمة الوجبات لفريقك وأخبرنا بعدد الوجبات وموعد التوصيل.",
+    "travelTitle": "للضيوف المسلمين القادمين إلى تايلاند",
+    "travelText": "نساعد في تخطيط الوجبات للمجموعات والفنادق والفرق الرياضية، مع خيارات قليلة التوابل الحارة.",
+    "browse": "اطّلع على قائمة الوجبات",
+    "sports": "اطّلع على تجربتنا مع الفرق الرياضية",
+    "detailsLink": "تفاصيل الخدمة",
+    "quote": "اطلب عرض سعر",
+    "proof": "تجارب عملائنا"
+  }
+};
+
+function homePage(lang,d){
+ const h=homeCopy[lang],url=origin+pagePaths('index.html')[lang],title=h.title+' | EED HALAL';
+ const graph={'@context':'https://schema.org','@graph':[{'@type':'Organization','@id':origin+'/#organization',name:rules.business.name,url:origin+'/'},{'@type':'WebPage','@id':url+'#webpage',name:title,url,description:h.desc,inLanguage:lang,about:{'@id':origin+'/#organization'}}]};
+ const serviceDest={buffet:'/en/buffet.html',mealBox:'/'+lang+'/popular-menu.html',foodOnly:langs[lang],snackBox:'/en/snack-box.html'};
+ const services=rules.positioning.servicePriority.map(id=>{
+   const english=['buffet','snackBox'].includes(id);
+   return '<article data-service="'+id+'"><h3>'+esc(d.services[id])+'</h3><p>'+esc(h.details[id])+'</p><div class="v2-actions"><a class="btn btn-outline" href="'+serviceDest[id]+'" hreflang="'+(english?'en':lang)+'">'+esc(h.detailsLink)+(english?' <small class="v2-int-en" lang="en" dir="ltr">EN</small>':'')+'</a><a class="btn btn-primary" href="/'+lang+'/contact.html?service='+id+'#brief">'+esc(h.quote)+'</a></div></article>';
+ }).join('');
+ const main='<section class="v2-service-hero"><div class="container v2-service-hero-grid"><div><p class="section-label" dir="ltr">EED HALAL · BANGKOK</p><h1>'+esc(h.title)+'</h1><p class="v2-lead">'+esc(h.intro)+'</p><div class="v2-actions"><a class="btn btn-primary" href="#services">'+esc(navLabels[lang].services)+'</a><a class="btn btn-outline" href="#brief">'+esc(d.cta)+'</a></div></div><figure class="v2-food-photo"><img src="/img/buffet-menu-pad.jpg" alt="'+esc(d.photo)+'" width="640" height="420" fetchpriority="high"><figcaption>'+esc(d.photo)+'</figcaption></figure></div></section>'+
+ '<section class="section v2-section v2-sand"><div class="container v2-int-proof"><article><h2>'+esc(h.localTitle)+'</h2><p>'+esc(h.localText)+'</p><a class="btn btn-primary" href="/'+lang+'/popular-menu.html">'+esc(h.browse)+'</a></article><article><h2>'+esc(h.travelTitle)+'</h2><p>'+esc(h.travelText)+'</p><a class="btn btn-outline" href="'+casePath(lang)+'">'+esc(h.sports)+'</a></article></div></section>'+
+ '<section id="services" class="section v2-section"><div class="container"><h2>'+esc(h.services)+'</h2><div class="v2-feature-grid v2-home-service-grid">'+services+'</div></div></section>'+
+ renderCaseTeaser(lang,esc)+
+ '<section class="section v2-section v2-sand"><div class="container v2-int-proof"><article><h2>'+esc(h.proof)+'</h2><p>'+esc(d.review)+'</p><a class="btn btn-outline" href="/en/reviews.html" hreflang="en">'+esc(d.readReviews)+' <small class="v2-int-en" lang="en" dir="ltr">EN</small></a></article><article><p>'+esc(d.cert)+'</p><a href="/en/halal-cert.html" hreflang="en">'+esc(d.certLink)+'</a></article></div></section>'+
+ '<section class="v2-brief-section"><div class="container v2-brief-layout"><div class="v2-brief-intro"><h2>'+esc(d.contact)+'</h2><p>'+esc(d.formHelp)+'</p><div class="v2-brief-aside"><a href="mailto:'+esc(email)+'" dir="ltr">'+esc(email)+'</a><a href="'+esc(rules.urls.line)+'" target="_blank" rel="noopener noreferrer" data-track-event="lead_line_click" data-track-section="home_quote" data-track-source="international_home">'+esc(d.line)+'</a></div></div>'+form(d,lang,'')+'</div></section>';
+ return output(lang,d)
+ .replace(/<title>[^<]*<\/title>/,'<title>'+esc(title)+'</title>')
+ .replace(/(<meta name="description" content=")[^"]*(")/,'$1'+esc(h.desc)+'$2')
+ .replace(/<link rel="canonical" href="[^"]+">/,'<link rel="canonical" href="'+url+'">')
+ .replace(alternates('food-only.html'),alternates('index.html'))
+ .replace(/(<meta property="og:title" content=")[^"]*(")/,'$1'+esc(title)+'$2')
+ .replace(/(<meta property="og:description" content=")[^"]*(")/,'$1'+esc(h.desc)+'$2')
+ .replace(/(<meta property="og:url" content=")[^"]*(")/,'$1'+url+'$2')
+ .replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/,'<script type="application/ld+json">\n'+JSON.stringify(graph,null,2)+'\n</script>')
+ .replace(/<header class="site-header" data-international-header>[\s\S]*?<\/header>/,navigation(lang,d,'index.html'))
+ .replace(/<main id="main-content" data-urgency="active">[\s\S]*?<\/main>/,'<main id="main-content" data-urgency="active">\n'+urgencyBanner(lang)+'\n'+main+'\n</main>')
+ .replace(picker(lang,d.lang),picker(lang,d.lang,'index.html'));
+}
+function patchHomeAlternates(html){
+ const re=/<link rel="alternate" hreflang="th"[^>]*>\s*<link rel="alternate" hreflang="en"[^>]*>\s*(?:<link rel="alternate" hreflang="(?:ms|id|ar)"[^>]*>\s*)*<link rel="alternate" hreflang="x-default"[^>]*>/;
+ if(!re.test(html))throw Error('Homepage alternate tags not found');
+ return html.replace(re,alternates('index.html'));
+}
+
 function casePage(lang){
  const c=caseCopy[lang],url=origin+casePath(lang),local=!['th','en'].includes(lang),org=origin+'/#organization';
  const graph={'@context':'https://schema.org','@graph':[{'@type':'Organization','@id':org,name:rules.business.name,url:origin+'/',...(!local?{description:rules.positioning[lang==='en'?'descriptionEn':'descriptionTh']}:{})},{'@type':'WebPage','@id':url+'#webpage',url,name:c.title,description:c.desc,inLanguage:lang,mainEntity:{'@id':url+'#article'}},{'@type':'Article','@id':url+'#article',url,headline:c.h1,description:c.desc,inLanguage:lang,datePublished:CASE_DATE,dateModified:CASE_DATE,image:origin+CASE_IMAGE,author:{'@id':org},publisher:{'@id':org},mainEntityOfPage:{'@id':url+'#webpage'}}]};
@@ -175,7 +274,9 @@ function plan(p,s){let old;try{old=read(p)}catch{old=''};const norm=x=>x.replace
 for(const [lang,d] of Object.entries(copy)){
   plan(langs[lang].slice(1),output(lang,d));
   for(const page of ['popular-menu.html','contact.html'])plan(pagePaths(page)[lang].slice(1),extraPage(lang,d,page));
+  plan(lang+'/index.html',homePage(lang,d));
 }
+for(const home of ['index.html','en/index.html'])plan(home,patchHomeAlternates(read(home).replaceAll('\r\n','\n')));
 for(const lang of ['th','en'])plan(langs[lang].slice(1),patchCaseTeaser(read(langs[lang].slice(1)).replaceAll('\r\n','\n'),lang));
 for(const lang of Object.keys(langs))plan(casePath(lang).slice(1),casePage(lang));
 if(changed&&!process.argv.includes('--write'))process.exitCode=1;

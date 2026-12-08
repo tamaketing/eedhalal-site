@@ -84,7 +84,7 @@ for(const locale of ['ms','id','ar']){
     assert.equal(navs.length,2);
     for(const nav of navs){
       const hrefs=[...nav.matchAll(/<a class="(?:nav|mobile)-(?:link|dropdown-item)" href="([^"]+)"/g)].map(m=>m[1]);
-      assert.deepEqual(hrefs,['/en/index.html','/en/buffet.html','/en/corporate.html','/'+locale+'/food-only.html','/en/snack-box.html','/en/about.html','/en/story.html','/en/reviews.html','/'+locale+'/popular-menu.html','/'+locale+'/contact.html']);
+      assert.deepEqual(hrefs,['/'+locale+'/index.html','/en/buffet.html','/en/corporate.html','/'+locale+'/food-only.html','/en/snack-box.html','/en/about.html','/en/story.html','/en/reviews.html','/'+locale+'/popular-menu.html','/'+locale+'/contact.html']);
       assert.equal((nav.match(/class="(?:nav|mobile)-dropdown-item"/g)||[]).length,7);
       assert.ok(nav.includes('href="/'+locale+'/food-only.html" aria-current="page"'));
     }
@@ -314,4 +314,22 @@ test('standard Thai and English headers render all five language choices with re
   }
   assert.equal((source.match(/' \+ desktopLanguageHTML\(\) \+ '/g)||[]).length,2);
   assert.equal((source.match(/' \+ mobileLanguageHTML\(\) \+ '/g)||[]).length,2);
+});
+
+test('all five homepages link reciprocal localized homepages, and international homes show four service groups',()=>{
+ const locales={th:'/',en:'/en/index.html',ms:'/ms/index.html',id:'/id/index.html',ar:'/ar/index.html'};
+ for(const [lang,url] of Object.entries(locales)){
+  const html=read(url==='/'?'index.html':url.slice(1));
+  for(const [peer,href] of Object.entries(locales)) assert.ok(html.includes('hreflang="'+peer+'" href="https://eedhalal.com'+href+'"'),lang+' '+peer);
+  if(['ms','id','ar'].includes(lang)){
+   assert.match(html,new RegExp('<html lang="'+lang+'" dir="'+(lang==='ar'?'rtl':'ltr')+'"'));
+   assert.deepEqual([...html.matchAll(/<article data-service="([^"]+)"/g)].map(x=>x[1]),['buffet','mealBox','foodOnly','snackBox']);
+   assert.ok(html.includes('href="/'+lang+'/index.html" class="logo-link"'));
+   for(const service of ['buffet','mealBox','foodOnly','snackBox']) assert.ok(html.includes('/'+lang+'/contact.html?service='+service+'#brief'));
+   assert.ok(html.includes('data-locale="'+lang+'"'));
+   assert.ok(html.includes('href="/'+lang+'/sports-team-catering.html"'));
+   assert.ok(!html.includes('<option value="foodOnly" selected>'));
+   assert.ok(read('sitemap.xml').includes('<loc>https://eedhalal.com'+url+'</loc>'));
+  }
+ }
 });

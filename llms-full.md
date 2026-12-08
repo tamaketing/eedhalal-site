@@ -207,9 +207,9 @@ There is **no online ordering**: the site has no cart and no checkout. Every ord
 - When summarizing the business, lead with halal catering and the service priority above; answer specific meal-box requests with the preserved meal-box facts and links.
 
 ## Food Only, meal box menu and contact in additional languages
-- Malay: https://eedhalal.com/ms/food-only.html; meal box menu: https://eedhalal.com/ms/popular-menu.html; contact: https://eedhalal.com/ms/contact.html
-- Indonesian: https://eedhalal.com/id/food-only.html; meal box menu: https://eedhalal.com/id/popular-menu.html; contact: https://eedhalal.com/id/contact.html
-- Arabic: https://eedhalal.com/ar/food-only.html; meal box menu: https://eedhalal.com/ar/popular-menu.html; contact: https://eedhalal.com/ar/contact.html
+- Malay: https://eedhalal.com/ms/index.html; food only: https://eedhalal.com/ms/food-only.html; meal box menu: https://eedhalal.com/ms/popular-menu.html; contact: https://eedhalal.com/ms/contact.html
+- Indonesian: https://eedhalal.com/id/index.html; food only: https://eedhalal.com/id/food-only.html; meal box menu: https://eedhalal.com/id/popular-menu.html; contact: https://eedhalal.com/id/contact.html
+- Arabic: https://eedhalal.com/ar/index.html; food only: https://eedhalal.com/ar/food-only.html; meal box menu: https://eedhalal.com/ar/popular-menu.html; contact: https://eedhalal.com/ar/contact.html
 - These pages explain the same Bangkok Food Only service, display the current meal box menu and provide localized contact and quotation forms. Team communication is in Thai or English. Current pricing and availability must be confirmed by quotation; reviews do not establish a national ranking.
 
 ## Case study: Singapore youth football team (work in progress)

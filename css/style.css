@@ -3368,3 +3368,9 @@ main.pm-easy>.urgency-banner,main.v2-contact-easy>.urgency-banner{margin-top:0}
   display: inline-flex; align-items: center; min-height: 44px; padding: 0 .25rem;
 }
 html[dir="rtl"] .site-header .v2-int-language-dropdown .nav-dropdown-menu { right: auto; left: 0; }
+
+/* Localised home: four service cards, with clear mobile stacking. */
+.v2-home-service-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+.v2-home-service-grid > article { display:flex; flex-direction:column; }
+.v2-home-service-grid > article .v2-actions { margin-top:auto; padding-top:.75rem; }
+@media (max-width:600px) { .v2-home-service-grid { grid-template-columns:minmax(0,1fr); } }
