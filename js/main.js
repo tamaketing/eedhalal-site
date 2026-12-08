@@ -36,8 +36,6 @@
   var isEN = EN_PREFIX === '/en';
 
   var HOME_PATH = fileAware(EN_PREFIX + '/index.html');
-  var LANG_ALT = document.querySelector('link[rel="alternate"][hreflang="' + (isEN ? 'th' : 'en') + '"]');
-  var LANGUAGE_PATH = fileAware(LANG_ALT ? new URL(LANG_ALT.href).pathname : (isEN ? '/index.html' : '/en/index.html'));
   var ABOUT_PATH = fileAware(EN_PREFIX + '/about.html');
   var STORY_PATH = fileAware(EN_PREFIX + '/story.html');
   var CORPORATE_PATH = fileAware(EN_PREFIX + '/corporate.html');
@@ -693,6 +691,71 @@
     return 'https://line.me/R/oaMessage/' + encodeURIComponent(LINE_OA_ID) + '/?' + encodeURIComponent(lineMessage);
   }
 
+  // Keep the selector consistent with the international navigation.
+  var NAV_LANGUAGES = [
+    {code:'th', label:'ไทย', short:'TH'},
+    {code:'en', label:'English', short:'EN'},
+    {code:'ms', label:'Bahasa Melayu', short:'MS'},
+    {code:'id', label:'Bahasa Indonesia', short:'ID'},
+    {code:'ar', label:'العربية', short:'AR'}
+  ];
+
+  function navLanguagePath(link) {
+    if (!link) return '';
+    try {
+      var url = new URL(link.href);
+      if ((url.hostname === 'eedhalal.com' || url.hostname === 'www.eedhalal.com') &&
+          /^\/[a-z0-9/_\-.]*$/i.test(url.pathname)) return url.pathname;
+    } catch (err) { /* Ignore invalid alternate links. */ }
+    return '';
+  }
+
+  function navLanguageTarget(code) {
+    var alternate = navLanguagePath(document.querySelector('link[rel="alternate"][hreflang="' + code + '"]'));
+    if (alternate) return {path:alternate, exact:true};
+    var canonical = navLanguagePath(document.querySelector('link[rel="canonical"]'));
+    var page = canonical.replace(/^\/(?:en|ms|id|ar)(?=\/)/, '');
+    if (code === (isEN ? 'en' : 'th') && canonical) return {path:canonical, exact:true};
+    if (code === 'th' || code === 'en') return {path:code === 'th' ? '/' : '/en/index.html', exact:false};
+    // Other locales currently offer these four translated pages. When an
+    // equivalent page does not exist, use a relevant real localized page.
+    var destination = '/food-only.html';
+    if (page === '/corporate.html' || page === '/khao-mok.html' || page === '/popular-menu.html') destination = '/popular-menu.html';
+    if (page === '/contact.html' || page === '/sports-team-catering.html') destination = page;
+    if (page === '/catering-brief.html') destination += '#brief';
+    return {path:'/' + code + destination, exact:false};
+  }
+
+  function navLanguageHref(path) {
+    if (!IS_FILE) return path;
+    var canonical = navLanguagePath(document.querySelector('link[rel="canonical"]'));
+    var depth = canonical.split('/').filter(Boolean).length - (canonical.endsWith('/') ? 0 : 1);
+    return '../'.repeat(Math.max(0, depth)) + (path === '/' ? 'index.html' : path.slice(1));
+  }
+
+  function navLanguageLinks(desktop) {
+    return NAV_LANGUAGES.map(function(language) {
+      var target = navLanguageTarget(language.code);
+      var current = language.code === (isEN ? 'en' : 'th');
+      var title = target.exact ? '' : ' title="' + (isEN ? 'Open the available page in this language' : 'เปิดหน้าที่รองรับภาษานี้') + '"';
+      return '<a' + (desktop ? ' class="nav-dropdown-item"' : '') + ' href="' + navLanguageHref(target.path) +
+        '" lang="' + language.code + '" hreflang="' + language.code + '"' +
+        (current ? ' aria-current="page"' : '') + title + '>' + language.label + '</a>';
+    }).join('');
+  }
+
+  function desktopLanguageHTML() {
+    return '<div class="nav-dropdown v2-int-language-dropdown"><button type="button" class="v2-language-switch nav-dropdown-toggle" aria-expanded="false" aria-haspopup="true" aria-controls="navLanguageMenu" aria-label="' +
+      (isEN ? 'Change language' : 'เปลี่ยนภาษา') + '"><span dir="ltr">' + (isEN ? 'EN' : 'TH') +
+      '</span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button><div class="nav-dropdown-menu" id="navLanguageMenu">' +
+      navLanguageLinks(true) + '</div></div>';
+  }
+
+  function mobileLanguageHTML() {
+    var label = isEN ? 'Language' : 'ภาษา';
+    return '<div class="mobile-language" aria-label="' + label + '"><span>' + label + '</span>' + navLanguageLinks(false) + '</div>';
+  }
+
   function getNavHTML() {
     if (isEN) {
       return '\
@@ -727,7 +790,7 @@
 <a href="' + CONTACT_PATH + '" class="nav-link">Contact</a>\
     </nav>\
     <div class="nav-actions">\
-      <a class="v2-language-switch" href="' + LANGUAGE_PATH + '" lang="' + (isEN ? 'th' : 'en') + '">' + (isEN ? 'ไทย' : 'EN') + '</a>\
+      ' + desktopLanguageHTML() + '\
       <a href="' + CATERING_BRIEF_PATH + '" class="btn btn-gold v2-quote-button">\
         ' + (isEN ? 'Get a quote' : 'ขอใบเสนอราคา') + '\
       </a>\
@@ -762,7 +825,7 @@
         </div>\
       </div>\
       <a href="' + CONTACT_PATH + '" class="mobile-link">Contact</a>\
-      <div class="mobile-language" aria-label="Language"><span>Language</span><span lang="en" aria-current="true">English</span><a href="' + LANGUAGE_PATH + '" lang="th">ไทย</a></div>\
+      ' + mobileLanguageHTML() + '\
       <div class="mobile-cta">\
         <a href="' + QUOTE_LINE_URL + '" target="_blank" rel="noopener noreferrer" class="btn btn-gold w-full" style="justify-content:center" data-track-event="lead_line_click" data-track-section="header" data-track-source="mobile_nav">\
           Message LINE\
@@ -804,7 +867,7 @@
 <a href="' + CONTACT_PATH + '" class="nav-link">\u0e15\u0e34\u0e14\u0e15\u0e48\u0e2d</a>\
     </nav>\
     <div class="nav-actions">\
-      <a class="v2-language-switch" href="' + LANGUAGE_PATH + '" lang="' + (isEN ? 'th' : 'en') + '">' + (isEN ? 'ไทย' : 'EN') + '</a>\
+      ' + desktopLanguageHTML() + '\
       <a href="' + CATERING_BRIEF_PATH + '" class="btn btn-gold v2-quote-button">\
         ' + (isEN ? 'Get a quote' : 'ขอใบเสนอราคา') + '\
       </a>\
@@ -839,7 +902,7 @@
         </div>\
       </div>\
       <a href="' + CONTACT_PATH + '" class="mobile-link">\u0e15\u0e34\u0e14\u0e15\u0e48\u0e2d</a>\
-      <div class="mobile-language" aria-label="ภาษา"><span>ภาษา</span><span lang="th" aria-current="true">ไทย</span><a href="' + LANGUAGE_PATH + '" lang="en">English</a></div>\
+      ' + mobileLanguageHTML() + '\
       <div class="mobile-cta">\
         <a href="' + QUOTE_LINE_URL + '" target="_blank" rel="noopener noreferrer" class="btn btn-gold w-full" style="justify-content:center" data-track-event="lead_line_click" data-track-section="header" data-track-source="mobile_nav">\
           \u0e17\u0e31\u0e01 LINE\

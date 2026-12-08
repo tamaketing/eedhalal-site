@@ -280,3 +280,38 @@ test('GA4 config and privacy notice are present, including localized consent cop
     assert.match(read(p),/https:\/\/policies.google.com\/technologies\/partner-sites/);
   }
 });
+
+test('standard Thai and English headers render all five language choices with real destinations', () => {
+  const source = read('js/main.js');
+  const helpers = source.slice(source.indexOf('  var NAV_LANGUAGES'), source.indexOf('  function getNavHTML()'));
+  assert.ok(helpers.includes('function desktopLanguageHTML()'));
+  const languages = ['th','en','ms','id','ar'];
+  for (const prefix of ['', 'en/']) {
+    for (const page of ['index.html','food-only.html','popular-menu.html','contact.html','corporate.html','catering-brief.html','blog/cicot-explained.html']) {
+      const html = read(prefix + page);
+      const links = [...html.matchAll(/<link\b[^>]*>/g)].map(x=>x[0]);
+      const document = {querySelector(selector) {
+        const attrs = [...selector.matchAll(/\[([^=]+)="([^"]+)"\]/g)];
+        const link = links.find(l=>attrs.every(a=>l.includes(a[1]+'="'+a[2]+'"')));
+        return link ? {href:link.match(/href="([^"]+)"/)[1]} : null;
+      }};
+      const ctx = {document, URL, IS_FILE:false, isEN:!!prefix};
+      vm.runInNewContext(helpers, ctx);
+      for (const name of ['desktopLanguageHTML','mobileLanguageHTML']) {
+        const markup = ctx[name]();
+        const entries = [...markup.matchAll(/<a[^>]*href="([^"]+)"[^>]*hreflang="([^"]+)"[^>]*>/g)];
+        assert.deepEqual(entries.map(x=>x[2]),languages, prefix+page+' '+name);
+        assert.equal(entries.filter(x=>x[0].includes('aria-current="page"')).length,1);
+        for(const entry of entries) {
+          const path = entry[1].split('#')[0];
+          assert.ok(read(path==='/'?'index.html':path.slice(1)).length>0, entry[1]);
+          const alt = document.querySelector('link[rel="alternate"][hreflang="'+entry[2]+'"]');
+          if (alt) assert.equal(entry[1],new URL(alt.href).pathname);
+          if (entry[1].endsWith('#brief')) assert.ok(read(path.slice(1)).includes('id="brief"'));
+        }
+      }
+    }
+  }
+  assert.equal((source.match(/' \+ desktopLanguageHTML\(\) \+ '/g)||[]).length,2);
+  assert.equal((source.match(/' \+ mobileLanguageHTML\(\) \+ '/g)||[]).length,2);
+});

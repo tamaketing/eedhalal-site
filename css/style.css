@@ -3349,3 +3349,22 @@ main.pm-easy>.urgency-banner,main.v2-contact-easy>.urgency-banner{margin-top:0}
 @media (max-width: 900px) {
   .eed-analytics-consent { bottom: calc(5rem + env(safe-area-inset-bottom)); }
 }
+
+/* Shared five-language selector for the Thai and English navigation. */
+.site-header .v2-int-language-dropdown .nav-dropdown-menu {
+  left: auto; right: 0; min-width: 166px;
+}
+.site-header .v2-int-language-dropdown .v2-language-switch {
+  gap: .28rem; padding: .5rem .65rem; border: 1px solid var(--border); border-radius: 9px;
+}
+.site-header .v2-int-language-dropdown .nav-dropdown-item[aria-current="page"],
+.site-header .mobile-language a[aria-current="page"] {
+  color: var(--primary); background: var(--primary-soft); font-weight: 800; border-radius: 6px;
+}
+.site-header .mobile-menu .mobile-language {
+  flex-wrap: wrap; gap: .25rem .8rem; padding: .35rem 0;
+}
+.site-header .mobile-menu .mobile-language a {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0 .25rem;
+}
+html[dir="rtl"] .site-header .v2-int-language-dropdown .nav-dropdown-menu { right: auto; left: 0; }
