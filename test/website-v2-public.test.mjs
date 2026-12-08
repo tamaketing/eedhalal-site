@@ -188,7 +188,7 @@ test('ongoing anonymized sports catering case is discoverable and accurate in fi
   assert.ok(html.includes('src="'+CASE_IMAGE+'"'));
   assert.ok(html.includes('property="og:image" content="https://eedhalal.com'+CASE_IMAGE+'"'));
   assert.ok(html.includes(caseCopy[lang].photoAlt));
-  assert.ok(html.includes(caseCopy[lang].photo.replaceAll('&','&amp;').replaceAll('"','&quot;')));
+  assert.doesNotMatch(html, /<figcaption\b/i, 'no visible case photo caption');
   const image=readFileSync(new URL(CASE_IMAGE.slice(1),root));
   assert.equal(image.subarray(0,4).toString(),'RIFF');
   assert.equal(image.subarray(8,12).toString(),'WEBP');
