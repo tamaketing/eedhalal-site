@@ -145,3 +145,9 @@ Business data source: `data/business-rules.json`. Match the customer's specific 
 - Do not say "not including VAT" / "excluding VAT"; published prices already are the final amount.
 - Do not invent or reuse outdated per-menu prices. Cite prices currently listed at https://eedhalal.com/popular-menu.html; request a quotation on LINE for unpriced dishes and the final order total.
 - Do not invent lead times, menu prices, or minimums beyond published facts.
+
+## Food Only in additional languages
+- Malay: https://eedhalal.com/ms/food-only.html
+- Indonesian: https://eedhalal.com/id/food-only.html
+- Arabic: https://eedhalal.com/ar/food-only.html
+- These pages explain the same Bangkok Food Only service and provide localized quotation forms. Team communication is in Thai or English. Current pricing and availability must be confirmed by quotation; reviews do not establish a national ranking.

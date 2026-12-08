@@ -2,7 +2,9 @@
   'use strict';
   var form = document.getElementById('brief');
   if (!form) return;
-  var en = form.dataset.locale === 'en';
+  var locale = ['th','en','ms','id','ar'].indexOf(form.dataset.locale)!==-1 ? form.dataset.locale : 'th';
+  var en = locale !== 'th';
+  var serviceNamesEn = {buffet:'Halal Buffet',mealBox:'Halal Meal Boxes',foodOnly:'Halal Food Only',snackBox:'Halal Snack Box & Coffee Break'};
   var service = form.elements.service;
   var valid = Array.from(service.options).map(function(o){ return o.value; }).filter(Boolean);
   var requested = new URLSearchParams(window.location.search).get('service');
@@ -12,7 +14,7 @@
   form.elements.date.min=today;
   function event(name, channel) {
     window.dataLayer = window.dataLayer || [];
-    window.dataLayer.push({ event: name, service_group: valid.indexOf(service.value)!==-1?service.value:'unspecified', language:en?'en':'th', form_id:'catering_brief', contact_channel:channel||'unspecified' });
+    window.dataLayer.push({ event: name, service_group: valid.indexOf(service.value)!==-1?service.value:'unspecified', language:locale, form_id:'catering_brief', contact_channel:channel||'unspecified' });
   }
   form.addEventListener('focusin',function(){event('quote_form_start');},{once:true});
   form.addEventListener('submit',function(e){
@@ -21,7 +23,7 @@
     var names = en ? { service:'Service',quantity:'Guests / boxes',date:'Date',time:'Time',location:'Venue',budget:'Budget',name:'Contact / organisation',note:'Details' } : { service:'บริการ',quantity:'จำนวนคน / กล่อง',date:'วันที่',time:'เวลา',location:'สถานที่',budget:'งบประมาณ',name:'ชื่อ / องค์กร',note:'รายละเอียด' };
     var values = new FormData(form);
     var lines = [en?'Request a quotation from EED HALAL':'ขอใบเสนอราคาจาก EED HALAL'];
-    Object.keys(names).forEach(function(key){var value=key==='service'?service.selectedOptions[0].textContent:String(values.get(key)||'').trim();if(value)lines.push(names[key]+': '+value);});
+    Object.keys(names).forEach(function(key){var value=key==='service'?(locale==='th'||locale==='en'?service.selectedOptions[0].textContent:serviceNamesEn[service.value]):String(values.get(key)||'').trim();if(value)lines.push(names[key]+': '+value);});
     var channel=e.submitter && e.submitter.value==='email'?'email':'line';
     event('quote_form_submit_intent',channel);
     var id = (typeof EED !== 'undefined' && EED.lineId) ? EED.lineId : '@eedhalal';

@@ -37,6 +37,7 @@ jobs:
           node scripts/check-line-endings.mjs
           node scripts/check-system.mjs
           node scripts/sync-catering-content.mjs --check
+          node scripts/sync-international-content.mjs --check
           node scripts/popular-menu-page.mjs --check
           node scripts/check-starting-price.mjs
           node scripts/check-public-site.mjs
@@ -82,7 +83,7 @@ jobs:
               -exec cp {} _site/ \;
             cp robots.txt sitemap.xml llms.txt llms-full.md _site/
 
-            for dir in blog css img en data; do
+            for dir in blog css img en ms id ar data; do
               if [ -d "$dir" ]; then
                 cp -R "$dir" "_site/$dir"
               fi

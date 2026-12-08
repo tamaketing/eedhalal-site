@@ -13,7 +13,7 @@ const ORIGIN = 'https://eedhalal.com';
 
 // Match the directories copied by the Pages workflow; local release copies
 // and owner tools are not public source pages.
-const PUBLIC_DIRECTORIES = new Set(['blog', 'css', 'img', 'en', 'data', 'js']);
+const PUBLIC_DIRECTORIES = new Set(['blog', 'css', 'img', 'en', 'ms', 'id', 'ar', 'data', 'js']);
 export async function listHtml(directory, relative = '') {
   const entries = await readdir(directory, { withFileTypes: true });
   const files = await Promise.all(entries.map(async (entry) => {
@@ -349,6 +349,18 @@ export async function checkPublicSite(root = ROOT) {
       if (hreflangs.th !== th || hreflangs.en !== en || hreflangs['x-default'] !== th) failures.push(`${file}: incomplete reciprocal hreflang links`);
     }
 
+    // Food Only is available in five languages; every variant must point back to all others.
+    const foodLocales = {th:'food-only.html',en:'en/food-only.html',ms:'ms/food-only.html',id:'id/food-only.html',ar:'ar/food-only.html'};
+    if (Object.values(foodLocales).includes(file)) {
+      const localLang = Object.keys(foodLocales).find(key => foodLocales[key] === file);
+      const hreflangs = getHreflangs(html);
+      for (const [lang, peer] of Object.entries(foodLocales)) {
+        if (!contents.has(peer) || hreflangs[lang] !== pageUrl(peer)) failures.push(`${file}: missing Food Only locale ${lang}`);
+      }
+      if (hreflangs['x-default'] !== pageUrl(foodLocales.th)) failures.push(`${file}: incorrect Food Only x-default`);
+      if (!new RegExp('<html[^>]*lang="'+localLang+'"').test(html)) failures.push(`${file}: incorrect HTML language`);
+      if (localLang === 'ar' && !/<html[^>]*dir="rtl"/i.test(html)) failures.push(`${file}: Arabic must be right-to-left`);
+    }
     const graphs = jsonLdBodies(html).flatMap((body) => {
       try {
         const parsed = JSON.parse(body);

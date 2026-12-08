@@ -17,6 +17,7 @@
 
 ```powershell
 node scripts/sync-catering-content.mjs --write
+node scripts/sync-international-content.mjs --write
 node scripts/popular-menu-page.mjs --write
 node scripts/check-system.mjs --write
 ```
@@ -24,6 +25,7 @@ node scripts/check-system.mjs --write
 | คำสั่ง | ผลลัพธ์ |
 |---|---|
 | `sync-catering-content.mjs --write` | ตาราง/การ์ดระดับ การ์ดบริการ structured data และบล็อกข้อมูลกลางใน llms |
+| `sync-international-content.mjs --write` | Localized Food Only pages in Malay, Indonesian, and Arabic, including quotation forms and language variants |
 | `popular-menu-page.mjs --write` | รายการเมนูและ ItemList บนหน้าเมนูไทย–อังกฤษ รวม `js/menu-data-en.js` ที่หน้าอังกฤษใช้แสดงชื่อเมนูหลัง JavaScript ทำงาน |
 | `check-system.mjs --write` | ซิงก์ข้อมูลธุรกิจ เมนู และ Snack Box ที่หน้าเว็บใช้ |
 
@@ -37,6 +39,7 @@ node scripts/check-line-endings.mjs
 node scripts/check-docs.mjs
 node scripts/sync-business-content.mjs --check
 node scripts/sync-catering-content.mjs --check
+node scripts/sync-international-content.mjs --check
 node scripts/check-system.mjs --check
 node scripts/popular-menu-page.mjs --check
 node scripts/check-starting-price.mjs

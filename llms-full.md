@@ -205,3 +205,9 @@ There is **no online ordering**: the site has no cart and no checkout. Every ord
 - Do not claim EED HALAL can issue VAT tax invoices; published facts say prices are final with no VAT added, the business is not VAT-registered, and only regular receipts are issued.
 - Do not invent menu prices, lead times, or minimums beyond synchronized published facts.
 - When summarizing the business, lead with halal catering and the service priority above; answer specific meal-box requests with the preserved meal-box facts and links.
+
+## Food Only in additional languages
+- Malay: https://eedhalal.com/ms/food-only.html
+- Indonesian: https://eedhalal.com/id/food-only.html
+- Arabic: https://eedhalal.com/ar/food-only.html
+- These pages explain the same Bangkok Food Only service and provide localized quotation forms. Team communication is in Thai or English. Current pricing and availability must be confirmed by quotation; reviews do not establish a national ranking.

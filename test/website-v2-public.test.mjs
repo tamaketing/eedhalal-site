@@ -35,3 +35,39 @@ for(const channel of ['line','email']){
     assert.deepEqual(event,{event:'quote_form_submit_intent',service_group:'mealBox',language:'en',form_id:'catering_brief',contact_channel:channel});
   });
 }
+
+const foodOnlyLocales={th:'/food-only.html',en:'/en/food-only.html',ms:'/ms/food-only.html',id:'/id/food-only.html',ar:'/ar/food-only.html'};
+for(const [locale,url] of Object.entries(foodOnlyLocales)){
+  test(locale+' Food Only page links all five languages and genuine customer reviews',()=>{
+    const html=read(url.slice(1));
+    for(const [lang,dest] of Object.entries(foodOnlyLocales)){
+      assert.ok(html.includes('hreflang="'+lang+'" href="https://eedhalal.com'+dest+'"'),lang);
+      assert.ok(html.includes('href="'+dest+'" lang="'+lang+'"'),dest);
+    }
+    assert.match(html,/href="\/(?:en\/)?reviews\.html"/);
+    if(!['th','en'].includes(locale)){
+      assert.match(html,new RegExp('<html lang="'+locale+'" dir="'+(locale==='ar'?'rtl':'ltr')+'"'));
+      assert.match(html,new RegExp('data-locale="'+locale+'"'));
+      assert.deepEqual([...html.matchAll(/<option value="([^"]+)"(?: selected)?>/g)].map(m=>m[1]),['buffet','mealBox','foodOnly','snackBox']);
+      assert.match(html,/<option value="foodOnly" selected>/);
+      assert.match(html,/type="submit" value="line"/);
+      assert.match(html,/type="submit" value="email"/);
+    }
+  });
+}
+for(const locale of ['ms','id','ar'])for(const channel of ['line','email']){
+  test(locale+' '+channel+' quotation prepares an English draft and records locale only',()=>{
+    const handlers={};
+    const service={options:[{value:''},{value:'foodOnly'}],value:'foodOnly',selectedOptions:[{textContent:'Localized service label'}]};
+    const form={dataset:{locale},elements:{service,date:{}},addEventListener:(event,cb)=>handlers[event]=cb,checkValidity:()=>true};
+    const values={quantity:'45',date:'2027-01-10',location:'Test Hotel',name:'Private Contact'};
+    const window={location:{search:'',href:''},dataLayer:[]};
+    const scope={document:{getElementById:()=>form},window,URLSearchParams,FormData:class {get(k){return values[k]}},setTimeout:fn=>fn(),encodeURIComponent};
+    vm.runInNewContext(read('js/catering-brief.js'),scope);
+    handlers.submit({preventDefault(){},submitter:{value:channel}});
+    assert.ok(window.location.href.startsWith(channel==='email'?'mailto:':'https://line.me/R/oaMessage/'));
+    assert.ok(decodeURIComponent(window.location.href).includes('Service: Halal Food Only'));
+    assert.ok(decodeURIComponent(window.location.href).includes('Private Contact'));
+    assert.deepEqual(JSON.parse(JSON.stringify(window.dataLayer[0])),{event:'quote_form_submit_intent',service_group:'foodOnly',language:locale,form_id:'catering_brief',contact_channel:channel});
+  });
+}

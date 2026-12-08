@@ -1,0 +1,104 @@
+import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
+import path from 'node:path';
+import {fileURLToPath} from 'node:url';
+const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
+const read=p=>readFileSync(path.join(root,p),'utf8');
+const rules=JSON.parse(read('data/business-rules.json'));
+const origin=new URL(rules.urls.home).origin;
+const langs={th:'/food-only.html',en:'/en/food-only.html',ms:'/ms/food-only.html',id:'/id/food-only.html',ar:'/ar/food-only.html'};
+const names={th:'ไทย',en:'English',ms:'Bahasa Melayu',id:'Bahasa Indonesia',ar:'العربية'};
+const email=rules.business.halalRegistration.email;
+const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+const gtm=read('en/food-only.html').match(/<!-- Google Tag Manager -->[\s\S]*?<!-- End Google Tag Manager -->/)[0];
+const gtmBody=read('en/food-only.html').match(/<!-- Google Tag Manager \(noscript\) -->[\s\S]*?<!-- End Google Tag Manager \(noscript\) -->/)[0];
+const copy={
+ms:{
+title:'Katering Halal Bangkok untuk Rombongan & Pasukan Sukan | EED HALAL',
+desc:'Makanan halal yang baru disediakan dan dihantar ke hotel, rombongan pelancong, pasukan sukan serta acara korporat di Bangkok.',
+hero:'Makanan halal yang sedap untuk rombongan anda di Bangkok',
+lead:'Nikmati hidangan Thai dan India yang disediakan segar. Kami membantu merancang menu untuk keluarga dalam rombongan, pasukan sukan, hotel dan acara korporat di Bangkok, sama ada untuk satu hidangan atau beberapa hari.',
+cta:'Minta sebut harga',line:'Hubungi melalui LINE',photo:'Contoh hidangan yang disediakan oleh EED HALAL',
+who:'Makanan mengikut jadual anda', features:[['Pasukan sukan','Maklumkan kepada kami jadual latihan atau pertandingan, bilangan peserta dan pilihan makanan. Kami boleh mencadangkan hidangan yang sesuai, termasuk pilihan kurang pedas.'],['Hotel & rombongan pelancong','Rancang waktu sarapan, makan tengah hari atau makan malam mengikut jadual perjalanan dan lokasi penghantaran.'],['Rombongan korporat','Pesan makanan untuk mesyuarat dan acara yang telah menyediakan peralatan serta kakitangan penyajian.']],
+inc:'Food Only: apa yang termasuk?', included:'Makanan halal yang telah dimasak, dibungkus untuk penghantaran yang dipersetujui. Menu dan kuantiti dirancang mengikut keperluan rombongan.',
+excluded:'Peralatan bufet, pemanas makanan, pinggan mangkuk dan kakitangan penyajian di lokasi tidak termasuk. Harga makanan dan penghantaran dinyatakan dalam sebut harga. Lokasi di luar Bangkok tertakluk kepada semakan.',
+trust:'Rasa yang membuat pelanggan mahu kembali', review:'Pelanggan kami memuji rasa makanan, termasuk hidangan nasi goreng, dan ada pasukan yang menyatakan hasrat untuk membuat pesanan lagi. Lihat ulasan pelanggan sebenar di laman kami (bahasa Inggeris).',
+readReviews:'Baca ulasan pelanggan',cert:'Untuk dokumen pensijilan halal semasa, sila hubungi kami sebelum membuat tempahan.',certLink:'Maklumat dokumen halal (English)',
+other:'Pilihan perkhidmatan lain',services:{buffet:'Bufet halal dengan perkhidmatan',mealBox:'Makanan halal dalam kotak',foodOnly:'Food Only – makanan siap dihantar',snackBox:'Kotak snek & rehat kopi halal'},
+form:'Beritahu kami keperluan rombongan anda',formHelp:'Isi maklumat bertanda *. Kami akan menyemak ketersediaan dan menyediakan sebut harga.',fields:['Perkhidmatan','Bilangan orang / kotak','Tarikh penghantaran atau acara','Masa (jika diketahui)','Bajet (THB, pilihan)','Hotel / lokasi / daerah','Nama / organisasi (pilihan)','Butiran tambahan (pilihan)'],note:'Contoh: tarikh lain, pilihan tidak pedas, menu, keperluan diet',email:'Sediakan e-mel',lineForm:'Sediakan mesej LINE',manual:'Semak dan hantar sendiri dalam e-mel atau LINE. Ini bukan pengesahan tempahan. Tajuk dan nama perkhidmatan mesej disediakan dalam bahasa Inggeris. Pasukan kami berkomunikasi dalam bahasa Thai atau Inggeris.',privacy:'Dasar privasi (English)',footer:'EED HALAL · Bangkok, Thailand',contact:'Hubungi kami',nav:'Perkhidmatan',lang:'Bahasa',select:'Pilih perkhidmatan',
+},
+id:{
+title:'Katering Halal Bangkok untuk Rombongan & Tim Olahraga | EED HALAL',
+desc:'Pengantaran makanan halal yang dimasak segar untuk hotel, rombongan wisata, tim olahraga, dan acara perusahaan di Bangkok.',
+hero:'Makanan halal lezat untuk rombongan Anda di Bangkok',
+lead:'Nikmati hidangan Thailand dan India yang dimasak segar. Kami membantu merencanakan menu untuk rombongan wisata, tim olahraga, hotel, dan acara perusahaan di Bangkok, baik untuk satu kali makan maupun beberapa hari.',
+cta:'Minta penawaran harga',line:'Hubungi melalui LINE',photo:'Contoh hidangan EED HALAL',
+who:'Makanan sesuai jadwal Anda',features:[['Tim olahraga','Ceritakan jadwal latihan atau pertandingan, jumlah peserta, dan selera makanan. Kami dapat mengusulkan menu yang sesuai, termasuk pilihan tidak pedas atau kurang pedas.'],['Hotel & rombongan wisata','Rencanakan sarapan, makan siang, atau makan malam sesuai jadwal perjalanan dan tempat pengantaran.'],['Rombongan perusahaan','Pesan hidangan untuk rapat atau acara yang sudah memiliki peralatan dan staf penyajian.']],
+inc:'Food Only: apa saja yang termasuk?',included:'Makanan halal yang sudah dimasak, dikemas untuk pengantaran yang disepakati. Menu dan jumlah disesuaikan dengan kebutuhan rombongan.',
+excluded:'Tidak termasuk peralatan prasmanan, penghangat makanan, alat makan, dan staf penyajian di lokasi. Harga makanan dan pengantaran dikonfirmasi dalam penawaran. Lokasi di luar Bangkok diperiksa terlebih dahulu.',
+trust:'Rasa yang membuat pelanggan ingin memesan lagi',review:'Pelanggan kami memuji kelezatan makanan, termasuk nasi goreng. Ada tim yang menyatakan ingin memesan lagi. Lihat ulasan pelanggan asli di situs kami (bahasa Inggris).',
+readReviews:'Baca ulasan pelanggan',cert:'Untuk dokumen sertifikasi halal terkini, hubungi tim kami sebelum memesan.',certLink:'Informasi dokumen halal (English)',
+other:'Pilihan layanan lainnya',services:{buffet:'Prasmanan halal dengan layanan',mealBox:'Nasi kotak dan makanan kotak halal',foodOnly:'Food Only – makanan siap diantar',snackBox:'Snack box & coffee break halal'},
+form:'Ceritakan kebutuhan rombongan Anda',formHelp:'Isi kolom bertanda *. Kami akan memeriksa ketersediaan dan menyiapkan penawaran.',fields:['Layanan','Jumlah orang / kotak','Tanggal pengantaran atau acara','Waktu (bila diketahui)','Anggaran (THB, opsional)','Hotel / lokasi / kawasan','Nama / organisasi (opsional)','Keterangan tambahan (opsional)'],note:'Contoh: beberapa tanggal, menu tidak pedas, kebutuhan diet',email:'Siapkan email',lineForm:'Siapkan pesan LINE',manual:'Periksa dan kirim pesan sendiri melalui email atau LINE. Ini bukan konfirmasi pemesanan. Judul dan nama layanan pesan disiapkan dalam bahasa Inggris. Tim kami berkomunikasi dalam bahasa Thailand atau Inggris.',privacy:'Kebijakan privasi (English)',footer:'EED HALAL · Bangkok, Thailand',contact:'Hubungi kami',nav:'Layanan',lang:'Bahasa',select:'Pilih layanan',
+},
+ar:{
+title:'توصيل طعام حلال في بانكوك للمجموعات والفرق الرياضية | EED HALAL',
+desc:'وجبات حلال طازجة مع التوصيل إلى الفنادق والمجموعات السياحية والفرق الرياضية ومناسبات الشركات في بانكوك.',
+hero:'طعام حلال شهي لمجموعتكم في بانكوك',
+lead:'استمتعوا بأطباق تايلاندية وهندية طازجة التحضير. نساعدكم على تخطيط وجبات المجموعات السياحية والفرق الرياضية والفنادق ومناسبات الشركات في بانكوك، سواء لوجبة واحدة أو لعدة أيام.',
+cta:'اطلب عرض سعر',line:'تواصل عبر LINE',photo:'مثال على أطباق EED HALAL',
+who:'وجبات تناسب جدولكم',features:[['الفرق الرياضية','أخبرونا بجدول التدريب أو المباريات وعدد المشاركين وتفضيلاتهم الغذائية. يمكننا اقتراح وجبات مناسبة، بما فيها خيارات غير حارة أو قليلة التوابل.'],['الفنادق والمجموعات السياحية','خططوا لمواعيد الإفطار والغداء والعشاء وفق برنامج الرحلة ومكان التوصيل.'],['مجموعات الشركات','اطلبوا وجبات للاجتماعات والمناسبات التي يتوفر فيها بالفعل طاقم تقديم الطعام والمعدات.']],
+inc:'ماذا تشمل خدمة الطعام فقط؟',included:'طعام حلال مطهو ومعبأ للتوصيل المتفق عليه. نخطط للقائمة والكميات وفق احتياجات المجموعة.',
+excluded:'لا تشمل الخدمة تجهيز البوفيه أو معدات تسخين الطعام أو أدوات المائدة أو طاقم التقديم في الموقع. تُحدد تكلفة الطعام والتوصيل في عرض السعر. ويخضع التوصيل خارج بانكوك للمراجعة.',
+trust:'نكهات تدفع عملاءنا إلى تكرار الطلب',review:'أشاد عملاؤنا بمذاق الطعام، بما في ذلك أطباق الأرز المقلي، وأعرب بعضهم عن رغبتهم في الطلب مجدداً. اطّلعوا على آراء العملاء الحقيقية على موقعنا باللغة الإنجليزية.',
+readReviews:'اطّلع على آراء العملاء',cert:'للتأكد من وثائق شهادة الحلال الحالية، يرجى التواصل مع فريقنا قبل الحجز.',certLink:'معلومات وثائق الحلال (بالإنجليزية)',
+other:'خدمات أخرى',services:{buffet:'بوفيه حلال مع خدمة التقديم',mealBox:'وجبات حلال معبأة في علب',foodOnly:'طعام جاهز للتوصيل فقط',snackBox:'علب وجبات خفيفة واستراحات القهوة الحلال'},
+form:'أخبرونا باحتياجات مجموعتكم',formHelp:'يرجى ملء الحقول المميزة بعلامة *. سنتحقق من التوفر ونعد عرض سعر مناسباً.',fields:['الخدمة','عدد الأشخاص أو العلب','تاريخ التوصيل أو المناسبة','الوقت (إن عُرف)','الميزانية بالبات التايلاندي (اختياري)','الفندق أو المكان أو المنطقة','الاسم أو المؤسسة (اختياري)','تفاصيل إضافية (اختياري)'],note:'مثال: عدة مواعيد أو وجبات غير حارة أو متطلبات غذائية',email:'إعداد رسالة بريد إلكتروني',lineForm:'إعداد رسالة LINE',manual:'راجعوا التفاصيل وأرسلوا الرسالة بأنفسكم عبر البريد الإلكتروني أو LINE. لا يُعد ذلك تأكيداً للحجز. يُعد عنوان الرسالة واسم الخدمة باللغة الإنجليزية. يتواصل فريقنا بالتايلاندية أو الإنجليزية.',privacy:'سياسة الخصوصية (بالإنجليزية)',footer:'EED HALAL · بانكوك، تايلاند',contact:'تواصلوا معنا',nav:'الخدمات',lang:'اللغة',select:'اختر الخدمة',
+}};
+const alt=Object.entries(langs).map(([lang,url])=>'<link rel="alternate" hreflang="'+lang+'" href="'+origin+url+'">').join('\n')+'\n<link rel="alternate" hreflang="x-default" href="'+origin+langs.th+'">';
+const picker=(lang,label)=>'<nav class="v2-language-list" aria-label="'+esc(label)+'">'+Object.entries(langs).map(([code,url])=>'<a href="'+url+'" lang="'+code+'" hreflang="'+code+'"'+(code===lang?' aria-current="page"':'')+'>'+names[code]+'</a>').join('')+'</nav>';
+const paths=Object.fromEntries(rules.positioning.servicePriority.map(id=>[id,'/en'+new URL(rules.urls[id==='mealBox'?'corporate':id]).pathname]));
+const form=(d,lang)=>{const f=d.fields;const opts=rules.positioning.servicePriority.map(id=>'<option value="'+id+'"'+(id==='foodOnly'?' selected':'')+'>'+esc(d.services[id])+'</option>').join('');return `<form id="brief" class="v2-brief-form" data-locale="${lang}"><h2>${esc(d.form)}</h2><p class="v2-small">${esc(d.formHelp)}</p><div class="v2-field-grid"><label class="v2-wide">${esc(f[0])} *<select name="service" required><option value="">${esc(d.select)}</option>${opts}</select></label><label>${esc(f[1])} *<input type="number" name="quantity" min="1" max="100000" inputmode="numeric" required></label><label>${esc(f[2])} *<input name="date" type="date" required></label><label>${esc(f[3])}<input name="time" type="time"></label><label>${esc(f[4])}<input name="budget" maxlength="100" dir="auto"></label><label class="v2-wide">${esc(f[5])} *<input name="location" required maxlength="180" dir="auto"></label><label class="v2-wide">${esc(f[6])}<input name="name" maxlength="120" autocomplete="organization" dir="auto"></label><label class="v2-wide">${esc(f[7])}<textarea name="note" rows="4" maxlength="900" placeholder="${esc(d.note)}" dir="auto"></textarea></label></div><div class="v2-actions"><button class="btn btn-primary v2-submit" type="submit" value="email">${esc(d.email)}</button><button class="btn btn-outline v2-submit" type="submit" value="line">${esc(d.lineForm)}</button></div><p class="v2-small">${esc(d.manual)}</p><p class="v2-small"><a href="/en/privacy.html" hreflang="en">${esc(d.privacy)}</a></p></form>`};
+const output=(lang,d)=>{let url=origin+langs[lang], graph={'@context':'https://schema.org','@graph':[{'@type':'Organization','@id':origin+'/#organization',name:rules.business.name,url:origin+'/'},{'@type':'WebPage','@id':url+'#webpage',url,name:d.title,description:d.desc,inLanguage:lang,mainEntity:{'@id':url+'#service'}},{'@type':'Service','@id':url+'#service',url,name:d.services.foodOnly,description:d.desc+' '+d.included+' '+d.excluded,provider:{'@id':origin+'/#organization'},areaServed:{'@type':'City',name:'Bangkok'}}]};return `<!DOCTYPE html>
+<html lang="${lang}" dir="${lang==='ar'?'rtl':'ltr'}">
+<head>
+${gtm}
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(d.title)}</title>
+<meta name="description" content="${esc(d.desc)}">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="${url}">
+${alt}
+<link rel="stylesheet" href="/css/style.css">
+<link rel="icon" type="image/jpeg" href="/img/logo.jpg">
+<link rel="llms.txt" href="/llms.txt">
+<meta property="og:type" content="website">
+<meta property="og:title" content="${esc(d.title)}">
+<meta property="og:description" content="${esc(d.desc)}">
+<meta property="og:url" content="${url}">
+<meta property="og:image" content="${origin}/img/buffet-og.jpg">
+<script type="application/ld+json">
+${JSON.stringify(graph,null,2)}
+</script>
+</head>
+<body class="website-v2 v2-international">
+${gtmBody}
+<header class="v2-international-header"><div class="container v2-int-header-inner"><a class="v2-int-brand" href="/en/index.html" hreflang="en"><img src="/img/logo.jpg" alt="" width="52" height="52"> <span dir="ltr">EED HALAL</span></a><a href="#services">${esc(d.nav)}</a><a class="btn btn-primary" href="#brief">${esc(d.cta)}</a></div><div class="container">${picker(lang,d.lang)}</div></header>
+<main id="main-content">
+<section class="v2-service-hero"><div class="container v2-service-hero-grid"><div><p class="section-label" dir="ltr">EED HALAL · BANGKOK · FOOD ONLY</p><h1>${esc(d.hero)}</h1><p class="v2-lead">${esc(d.lead)}</p><div class="v2-actions"><a class="btn btn-primary" href="#brief">${esc(d.cta)}</a><a class="btn btn-outline" href="${esc(rules.urls.line)}" target="_blank" rel="noopener noreferrer">${esc(d.line)}</a></div></div><figure class="v2-food-photo"><img src="/img/buffet-menu-pad.jpg" alt="${esc(d.photo)}" width="640" height="420" fetchpriority="high"><figcaption>${esc(d.photo)}</figcaption></figure></div></section>
+<section class="section v2-section"><div class="container"><h2>${esc(d.who)}</h2><div class="v2-feature-grid">${d.features.map(([h,p])=>'<article><h3>'+esc(h)+'</h3><p>'+esc(p)+'</p></article>').join('')}</div></div></section>
+<section class="section v2-section v2-sand"><div class="container v2-int-proof"><div><h2>${esc(d.inc)}</h2><p>${esc(d.included)}</p><p>${esc(d.excluded)}</p><p class="v2-small">${esc(d.cert)} <a href="/en/halal-cert.html" hreflang="en">${esc(d.certLink)}</a></p></div><article class="v2-int-review"><p class="section-label">EED HALAL · CUSTOMER REVIEWS</p><h2>${esc(d.trust)}</h2><p>${esc(d.review)}</p><a class="btn btn-outline" href="/en/reviews.html" hreflang="en">${esc(d.readReviews)}</a></article></div></section>
+<section id="services" class="section v2-section"><div class="container"><h2>${esc(d.other)}</h2><div class="v2-int-service-links">${rules.positioning.servicePriority.map(id=>'<a href="'+(id==='foodOnly'?'#main-content':paths[id])+'"'+(id==='foodOnly'?'':' hreflang="en"')+'>'+esc(d.services[id])+(id==='foodOnly'?'':' <small dir="ltr">English</small>')+'</a>').join('')}</div></div></section>
+<section class="v2-brief-section"><div class="container v2-brief-layout"><div class="v2-brief-intro"><h2>${esc(d.contact)}</h2><p>${esc(d.formHelp)}</p><div class="v2-brief-aside"><a href="mailto:${esc(email)}" dir="ltr">${esc(email)}</a><a href="${esc(rules.urls.line)}" dir="ltr" target="_blank" rel="noopener noreferrer">LINE ${esc(rules.urls.lineId)}</a></div></div>${form(d,lang)}</div></section>
+</main>
+<footer class="v2-int-footer"><div class="container"><p>${esc(d.footer)}</p>${picker(lang,d.lang)}<a href="/en/index.html" hreflang="en">English website</a></div></footer>
+<script src="/js/business-data.js"></script>
+<script src="/js/catering-brief.js" defer></script>
+</body>
+</html>
+`};
+let changed=0;
+function plan(p,s){let old;try{old=read(p)}catch{old=''};const norm=x=>x.replaceAll('\r\n','\n');if(norm(old)===norm(s))return;changed++;if(process.argv.includes('--write')){mkdirSync(path.dirname(path.join(root,p)),{recursive:true});writeFileSync(path.join(root,p),s,'utf8');console.log('Updated '+p)}else console.log('Drift '+p)}
+for(const [lang,d] of Object.entries(copy))plan(langs[lang].slice(1),output(lang,d));
+if(changed&&!process.argv.includes('--write'))process.exitCode=1;
+console.log('International pages '+(changed?'changed/drift '+changed:'verified'));
