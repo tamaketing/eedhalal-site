@@ -71,3 +71,21 @@ for(const locale of ['ms','id','ar'])for(const channel of ['line','email']){
     assert.deepEqual(JSON.parse(JSON.stringify(window.dataLayer[0])),{event:'quote_form_submit_intent',service_group:'foodOnly',language:locale,form_id:'catering_brief',contact_channel:channel});
   });
 }
+
+for(const locale of ['ms','id','ar']){
+  test(locale+' international header includes complete responsive navigation and truthful language links',()=>{
+    const header=read(locale+'/food-only.html').match(/<header class="v2-international-header">[\s\S]*?<\/header>/)[0];
+    assert.match(header,/<details class="v2-int-nav-mobile"><summary>/);
+    assert.match(header,/<div class="v2-int-nav-desktop">/);
+    const navs=[...header.matchAll(/<nav class="v2-int-primary-nav"[^>]*>([\s\S]*?)<\/nav>/g)].map(m=>m[1]);
+    assert.equal(navs.length,2);
+    assert.equal(navs[0],navs[1]);
+    for(const nav of navs){
+      const hrefs=[...nav.matchAll(/<a href="([^"]+)"/g)].map(m=>m[1]);
+      assert.deepEqual(hrefs,['/en/index.html','/en/buffet.html','/en/corporate.html','#main-content','/en/snack-box.html','/en/popular-menu.html','/en/reviews.html','/en/about.html']);
+      assert.equal((nav.match(/hreflang="en"/g)||[]).length,7);
+      assert.match(nav,/<a href="#main-content" aria-current="page">/);
+      assert.equal((nav.match(/class="v2-int-en" lang="en"/g)||[]).length,7);
+    }
+  });
+}
