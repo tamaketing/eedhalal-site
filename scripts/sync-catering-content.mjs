@@ -1,4 +1,5 @@
 import { readFile, writeFile, readdir } from 'node:fs/promises';
+import { renderCorporateSales } from './corporate-sales-content.mjs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { renderTierCards, renderTierTable, setsFromPlanner, sideChoiceSummary, sideItemsFromPlanner, tierContext } from './mealbox-tiers.mjs';
@@ -134,6 +135,11 @@ export async function syncCateringContent({ write = false } = {}) {
     if (/<meta\b[^>]*name=["']robots["'][^>]*content=["'][^"']*noindex/i.test(html)) continue;
     const en = file.startsWith('en/');
     const base = en ? file.slice(3) : file;
+    if (base === 'corporate.html') {
+      const previous = /<!-- CORPORATE-SALES:START -->[\s\S]*?<!-- CORPORATE-SALES:END -->|<!-- Page Header -->[\s\S]*?(?=<!-- Key Features -->)/;
+      if (!previous.test(html)) throw new Error('Missing corporate sales block: ' + file);
+      html = html.replace(previous, (old) => renderCorporateSales(rules, floors, en) + (old.startsWith('<!-- Page Header -->') ? '\n\n    ' : ''));
+    }
     const summary = rules.positioning[en ? 'descriptionEn' : 'descriptionTh'];
     const links = urls.map((url, i) => `<a href="${new URL(url).pathname.replace(/^\//, en ? '/en/' : '/')}">${escape(names(en)[i])}</a>`).join(' · ');
     const nav = `<!-- BUSINESS-RULES:SERVICE-LINKS -->\n<nav class="service-discovery container" aria-label="${en ? 'Explore halal services' : 'เลือกบริการฮาลาล'}"><p>${escape(summary)}</p>${links}</nav>\n<!-- /BUSINESS-RULES:SERVICE-LINKS -->`;
