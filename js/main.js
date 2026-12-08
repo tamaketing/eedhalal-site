@@ -884,7 +884,7 @@
       menu.classList.toggle('open', isOpen);
       menu.hidden = !isOpen;
       btn.setAttribute('aria-expanded', String(isOpen));
-      btn.setAttribute('aria-label', isEN ? (isOpen ? 'Close menu' : 'Open menu') : (isOpen ? '\u0e1b\u0e34\u0e14\u0e40\u0e21\u0e19\u0e39' : '\u0e40\u0e1b\u0e34\u0e14\u0e40\u0e21\u0e19\u0e39'));
+      btn.setAttribute('aria-label', btn.getAttribute(isOpen ? 'data-close-label' : 'data-open-label') || (isEN ? (isOpen ? 'Close menu' : 'Open menu') : (isOpen ? '\u0e1b\u0e34\u0e14\u0e40\u0e21\u0e19\u0e39' : '\u0e40\u0e1b\u0e34\u0e14\u0e40\u0e21\u0e19\u0e39')));
       menuOpenLines.forEach(function(el) { el.classList.toggle('hidden', isOpen); });
       menuCloseLines.forEach(function(el) { el.classList.toggle('hidden', !isOpen); });
       if (!isOpen) {
@@ -1232,7 +1232,49 @@
     updateTotal();
   }
 
+  // International landing pages contain a static, fully translated header.
+  // Reuse the same interaction handlers, without injecting Thai/English content.
+  function initInternationalHeader() {
+    initMobileMenu();
+    initDesktopDropdowns();
+    initHeaderScroll();
+    // Measure the collapsed header row, not the open mobile menu. This keeps the
+    // announcement flush against it at every font size and viewport width.
+    var headerRow = document.querySelector('.site-header .header-inner');
+    if (headerRow) {
+      function sizeHeaderOffset() {
+        var outer = headerRow.parentElement;
+        var border = parseFloat(window.getComputedStyle(outer).borderBottomWidth) || 0;
+        document.body.style.setProperty('--international-header-height', (headerRow.getBoundingClientRect().height + border) + 'px');
+      }
+      sizeHeaderOffset();
+      window.addEventListener('resize', sizeHeaderOffset, {passive: true});
+      if (typeof ResizeObserver !== 'undefined') new ResizeObserver(sizeHeaderOffset).observe(headerRow);
+    }
+    var banner = document.querySelector('.urgency-banner');
+    if (banner) {
+      var storageKey = 'eedhalal_urgency_hide';
+      function hideBanner() {
+        banner.classList.add('banner-hidden');
+        var main = document.querySelector('main');
+        if (main) main.removeAttribute('data-urgency');
+      }
+      try {
+        if (Number(localStorage.getItem(storageKey)) > Date.now()) hideBanner();
+      } catch (e) {}
+      var close = banner.querySelector('.urgency-close');
+      if (close) close.addEventListener('click', function () {
+        hideBanner();
+        try { localStorage.setItem(storageKey, String(Date.now() + 86400000)); } catch(e) {}
+      });
+    }
+  }
+
   function injectComponents() {
+    if (document.querySelector('.site-header[data-international-header]')) {
+      initInternationalHeader();
+      return;
+    }
     var navEl = document.getElementById('nav');
     if (navEl) navEl.innerHTML = getNavHTML();
 

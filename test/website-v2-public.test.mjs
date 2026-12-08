@@ -73,19 +73,27 @@ for(const locale of ['ms','id','ar'])for(const channel of ['line','email']){
 }
 
 for(const locale of ['ms','id','ar']){
-  test(locale+' international header includes complete responsive navigation and truthful language links',()=>{
-    const header=read(locale+'/food-only.html').match(/<header class="v2-international-header">[\s\S]*?<\/header>/)[0];
-    assert.match(header,/<details class="v2-int-nav-mobile"><summary>/);
-    assert.match(header,/<div class="v2-int-nav-desktop">/);
-    const navs=[...header.matchAll(/<nav class="v2-int-primary-nav"[^>]*>([\s\S]*?)<\/nav>/g)].map(m=>m[1]);
-    assert.equal(navs.length,2);
-    assert.equal(navs[0],navs[1]);
-    for(const nav of navs){
-      const hrefs=[...nav.matchAll(/<a href="([^"]+)"/g)].map(m=>m[1]);
-      assert.deepEqual(hrefs,['/en/index.html','/en/buffet.html','/en/corporate.html','#main-content','/en/snack-box.html','/en/popular-menu.html','/en/reviews.html','/en/about.html']);
-      assert.equal((nav.match(/hreflang="en"/g)||[]).length,7);
-      assert.match(nav,/<a href="#main-content" aria-current="page">/);
-      assert.equal((nav.match(/class="v2-int-en" lang="en"/g)||[]).length,7);
+  test(locale+' international header matches the shared site header and provides all language choices',()=>{
+    const html=read(locale+'/food-only.html');
+    const header=html.match(/<header class="site-header" data-international-header>[\s\S]*?<\/header>/)[0];
+    for(const cls of ['header-inner','logo-link','logo-img','logo-text','logo-title','cicot-badge','nav-desktop','nav-actions','v2-language-switch','btn btn-gold v2-quote-button','mobile-toggle','mobile-menu']){
+      assert.ok(header.includes('class="'+cls+'"')||header.includes('class="'+cls+' '),cls);
     }
+    assert.match(header,/<nav class="mobile-menu" id="mobileMenu"[^>]* hidden>/);
+    const navs=[...header.matchAll(/<nav class="(?:nav-desktop|mobile-menu)"[^>]*>([\s\S]*?)<\/nav>/g)].map(m=>m[1]);
+    assert.equal(navs.length,2);
+    for(const nav of navs){
+      const hrefs=[...nav.matchAll(/<a class="(?:nav|mobile)-(?:link|dropdown-item)" href="([^"]+)"/g)].map(m=>m[1]);
+      assert.deepEqual(hrefs,['/en/index.html','/en/buffet.html','/en/corporate.html','/'+locale+'/food-only.html','/en/snack-box.html','/en/about.html','/en/story.html','/en/reviews.html','/en/popular-menu.html','/en/contact.html']);
+      assert.equal((nav.match(/class="(?:nav|mobile)-dropdown-item"/g)||[]).length,7);
+      assert.ok(nav.includes('href="/'+locale+'/food-only.html" aria-current="page"'));
+    }
+    assert.equal((header.match(/href="#brief" class="btn btn-gold v2-quote-button"/g)||[]).length,2);
+    for(const [lang,dest] of Object.entries(foodOnlyLocales)){
+      assert.ok(header.includes('href="'+dest+'" lang="'+lang+'" hreflang="'+lang+'"'),lang);
+    }
+    assert.match(html,/class="urgency-banner banner-default"/);
+    assert.match(html,/class="urgency-close"/);
+    assert.match(html,/<script src="\/js\/main.js" defer><\/script>/);
   });
 }
