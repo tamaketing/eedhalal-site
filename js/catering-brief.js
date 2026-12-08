@@ -9,6 +9,11 @@
   var valid = Array.from(service.options).map(function(o){ return o.value; }).filter(Boolean);
   var requested = new URLSearchParams(window.location.search).get('service');
   if (valid.indexOf(requested) !== -1) service.value = requested;
+  var params = new URLSearchParams(window.location.search);
+  var dish = params.get('dish'), menuId = params.get('menu');
+  if (requested === 'mealBox' && dish && form.elements.note && !form.elements.note.value) {
+    form.elements.note.value = dish.trim().slice(0, 750) + (/^\d{1,10}$/.test(menuId || '') ? ' [#' + menuId + ']' : '');
+  }
   var date = new Date();
   var today = date.getFullYear() + '-' + String(date.getMonth()+1).padStart(2,'0') + '-' + String(date.getDate()).padStart(2,'0');
   form.elements.date.min=today;

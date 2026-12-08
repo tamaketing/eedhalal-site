@@ -1,12 +1,11 @@
 {
-  "_comment": "English menu copy for en/popular-menu.html. The catalogue (data/planner-overrides.json) stores Thai names only, so the English page is generated from this file plus the catalogue: id -> { name, desc }. A live menu missing here fails the build, so the Thai and English menu pages can never list different dishes or different prices.",
   "3": {
     "name": "Pad Thai with Fresh Shrimp",
     "desc": "Soft rice noodles in a balanced tamarind sauce with plump fresh shrimp and egg, plus bean sprouts, chives, peanuts and lime."
   },
   "6": {
-    "name": "Chicken with Garlic and Fried Egg",
-    "desc": "Crispy garlic-fried chicken served over jasmine rice with a fried egg and fresh vegetables."
+    "name": "Chicken with Garlic and Omelette",
+    "desc": "Crispy garlic-fried chicken served over jasmine rice with an omelette and fresh vegetables."
   },
   "8": {
     "name": "Salted Beef Fried Rice with Bird's Eye Chili",
@@ -73,11 +72,11 @@
     "desc": "Crispy fried chicken with fragrant hot-and-sour fish curry and a crisp samosa on the side."
   },
   "123": {
-    "name": "Shrimp Curry Stir-Fry with Fried Egg",
+    "name": "Shrimp Curry Stir-Fry with Omelette",
     "desc": "Wok-fried shrimp in a rich curry-powder sauce with a soft omelette, served over hot rice."
   },
   "124": {
-    "name": "Crispy Squid with Garlic + Fried Egg",
+    "name": "Crispy Squid with Garlic + Omelette",
     "desc": "Crunchy garlic fried squid with a fluffy omelette - deeply savoury, made for sharing."
   },
   "125": {
@@ -85,7 +84,7 @@
     "desc": "Colourful seasonal vegetables wok-fried with garlic and Thai chili, seasoned the vegetarian way, with hot rice."
   },
   "126": {
-    "name": "Green Curry Beef + Fried Egg",
+    "name": "Green Curry Beef + Omelette",
     "desc": "Tender beef in a fragrant green curry with coconut milk, plus a soft omelette. Served with hot rice."
   },
   "127": {
@@ -121,9 +120,10 @@
     "desc": ""
   },
   "135": {
-    "name": "Fish Fried Rice with Spices",
+    "name": "Teriyaki Chicken Noodles with Boiled Egg and Thai Jaew Sauce",
     "desc": ""
   },
+  "_comment": "English menu copy for en/popular-menu.html. The catalogue (data/planner-overrides.json) stores Thai names only, so the English page is generated from this file plus the catalogue: id -> { name, desc }. A live menu missing here fails the build, so the Thai and English menu pages can never list different dishes or different prices.",
   "toppings": {
     "_comment": "English names for the topping list on the menu page. Keyed by the Thai name in data/planner-overrides.json so a topping cannot drift between the two language pages. A published topping with no entry here fails the build, exactly like a dish with no copy: an English visitor must never be handed a Thai name.",
     "ไข่ดาว": "Fried egg",
@@ -134,6 +134,6 @@
     "ซาโมซ่าเนื้อ": "Beef samosa",
     "ซาโมซ่าไก่ 2 ชิ้น": "Chicken samosa (2 pieces)",
     "ไก่ทอด": "Fried chicken",
-    "ทอดมันปลากราย": "Fried tilapia skin"
+    "ทอดมันปลากราย": "Thai fish cakes"
   }
 }

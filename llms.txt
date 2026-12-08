@@ -146,8 +146,8 @@ Business data source: `data/business-rules.json`. Match the customer's specific 
 - Do not invent or reuse outdated per-menu prices. Cite prices currently listed at https://eedhalal.com/popular-menu.html; request a quotation on LINE for unpriced dishes and the final order total.
 - Do not invent lead times, menu prices, or minimums beyond published facts.
 
-## Food Only in additional languages
-- Malay: https://eedhalal.com/ms/food-only.html
-- Indonesian: https://eedhalal.com/id/food-only.html
-- Arabic: https://eedhalal.com/ar/food-only.html
-- These pages explain the same Bangkok Food Only service and provide localized quotation forms. Team communication is in Thai or English. Current pricing and availability must be confirmed by quotation; reviews do not establish a national ranking.
+## Food Only, meal box menu and contact in additional languages
+- Malay: https://eedhalal.com/ms/food-only.html; meal box menu: https://eedhalal.com/ms/popular-menu.html; contact: https://eedhalal.com/ms/contact.html
+- Indonesian: https://eedhalal.com/id/food-only.html; meal box menu: https://eedhalal.com/id/popular-menu.html; contact: https://eedhalal.com/id/contact.html
+- Arabic: https://eedhalal.com/ar/food-only.html; meal box menu: https://eedhalal.com/ar/popular-menu.html; contact: https://eedhalal.com/ar/contact.html
+- These pages explain the same Bangkok Food Only service, display the current meal box menu and provide localized contact and quotation forms. Team communication is in Thai or English. Current pricing and availability must be confirmed by quotation; reviews do not establish a national ranking.

@@ -349,17 +349,18 @@ export async function checkPublicSite(root = ROOT) {
       if (hreflangs.th !== th || hreflangs.en !== en || hreflangs['x-default'] !== th) failures.push(`${file}: incomplete reciprocal hreflang links`);
     }
 
-    // Food Only is available in five languages; every variant must point back to all others.
-    const foodLocales = {th:'food-only.html',en:'en/food-only.html',ms:'ms/food-only.html',id:'id/food-only.html',ar:'ar/food-only.html'};
-    if (Object.values(foodLocales).includes(file)) {
-      const localLang = Object.keys(foodLocales).find(key => foodLocales[key] === file);
+    // Localised pages must have reciprocal links and proper reading direction.
+    for (const page of ['food-only.html','popular-menu.html','contact.html']) {
+      const locales = Object.fromEntries(['th','en','ms','id','ar'].map(lang => [lang, (lang === 'th' ? '' : lang + '/') + page]));
+      if (!Object.values(locales).includes(file)) continue;
+      const localLang = Object.keys(locales).find(key => locales[key] === file);
       const hreflangs = getHreflangs(html);
-      for (const [lang, peer] of Object.entries(foodLocales)) {
-        if (!contents.has(peer) || hreflangs[lang] !== pageUrl(peer)) failures.push(`${file}: missing Food Only locale ${lang}`);
+      for (const [lang, peer] of Object.entries(locales)) {
+        if (!contents.has(peer) || hreflangs[lang] !== pageUrl(peer)) failures.push(file + ': missing locale ' + lang);
       }
-      if (hreflangs['x-default'] !== pageUrl(foodLocales.th)) failures.push(`${file}: incorrect Food Only x-default`);
-      if (!new RegExp('<html[^>]*lang="'+localLang+'"').test(html)) failures.push(`${file}: incorrect HTML language`);
-      if (localLang === 'ar' && !/<html[^>]*dir="rtl"/i.test(html)) failures.push(`${file}: Arabic must be right-to-left`);
+      if (hreflangs['x-default'] !== pageUrl(locales.th)) failures.push(file + ': incorrect x-default');
+      if (!new RegExp('<html[^>]*lang="'+localLang+'"').test(html)) failures.push(file + ': incorrect HTML language');
+      if (localLang === 'ar' && !/<html[^>]*dir="rtl"/i.test(html)) failures.push(file + ': Arabic must be right-to-left');
     }
     const graphs = jsonLdBodies(html).flatMap((body) => {
       try {

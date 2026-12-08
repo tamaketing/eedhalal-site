@@ -3279,3 +3279,17 @@ html[dir="rtl"] .v2-international .mobile-dropdown-menu{padding-left:0;padding-r
 html[dir="rtl"] .v2-international .logo-title{letter-spacing:-.02em}
 @media(min-width:768px) and (max-width:1050px){.v2-international .header-inner{gap:.35rem;padding-inline:.7rem}.v2-international .nav-desktop{gap:0}.v2-international .nav-link,.v2-international .nav-dropdown-toggle{padding:.4rem .35rem;font-size:.74rem}.v2-international .nav-actions{gap:.35rem}.v2-international .v2-quote-button{padding:.55rem .65rem;font-size:.75rem}.v2-international .logo-link{gap:.4rem}.v2-international .logo-title{font-size:.98rem}.v2-international .v2-int-en{font-size:.59rem}}
 @media(min-width:768px) and (max-width:900px){.v2-international .logo-text{display:none}}
+
+/* Localized menu catalogue shares the website's service cards. */
+.v2-local-menu-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+.v2-local-menu-card{display:flex;flex-direction:column;padding:0!important;overflow:hidden}
+.v2-local-menu-card .service-card-content{flex:1;gap:.4rem}
+.v2-local-menu-card h3{font-size:1.12rem;overflow-wrap:anywhere}
+.v2-local-menu-card .service-card-content .btn{margin-top:auto;align-self:flex-start}
+.v2-local-menu-card .service-card-image img{height:195px}
+.v2-local-menu-price{font-size:1.3rem;font-weight:800;color:var(--primary)}
+.v2-local-menu-sides{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem}
+.v2-local-menu-sides li{padding:.8rem 1rem;border:1px solid var(--border);border-radius:10px;background:white;overflow-wrap:anywhere}
+.v2-international [id^="tier-"],.v2-international [id^="menu-"]{scroll-margin-top:calc(var(--international-header-height,70px) + 15px)}
+@media(max-width:900px){.v2-local-menu-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.v2-local-menu-grid,.v2-local-menu-sides{grid-template-columns:1fr}}

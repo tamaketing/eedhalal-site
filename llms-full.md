@@ -206,8 +206,8 @@ There is **no online ordering**: the site has no cart and no checkout. Every ord
 - Do not invent menu prices, lead times, or minimums beyond synchronized published facts.
 - When summarizing the business, lead with halal catering and the service priority above; answer specific meal-box requests with the preserved meal-box facts and links.
 
-## Food Only in additional languages
-- Malay: https://eedhalal.com/ms/food-only.html
-- Indonesian: https://eedhalal.com/id/food-only.html
-- Arabic: https://eedhalal.com/ar/food-only.html
-- These pages explain the same Bangkok Food Only service and provide localized quotation forms. Team communication is in Thai or English. Current pricing and availability must be confirmed by quotation; reviews do not establish a national ranking.
+## Food Only, meal box menu and contact in additional languages
+- Malay: https://eedhalal.com/ms/food-only.html; meal box menu: https://eedhalal.com/ms/popular-menu.html; contact: https://eedhalal.com/ms/contact.html
+- Indonesian: https://eedhalal.com/id/food-only.html; meal box menu: https://eedhalal.com/id/popular-menu.html; contact: https://eedhalal.com/id/contact.html
+- Arabic: https://eedhalal.com/ar/food-only.html; meal box menu: https://eedhalal.com/ar/popular-menu.html; contact: https://eedhalal.com/ar/contact.html
+- These pages explain the same Bangkok Food Only service, display the current meal box menu and provide localized contact and quotation forms. Team communication is in Thai or English. Current pricing and availability must be confirmed by quotation; reviews do not establish a national ranking.

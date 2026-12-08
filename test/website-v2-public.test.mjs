@@ -84,7 +84,7 @@ for(const locale of ['ms','id','ar']){
     assert.equal(navs.length,2);
     for(const nav of navs){
       const hrefs=[...nav.matchAll(/<a class="(?:nav|mobile)-(?:link|dropdown-item)" href="([^"]+)"/g)].map(m=>m[1]);
-      assert.deepEqual(hrefs,['/en/index.html','/en/buffet.html','/en/corporate.html','/'+locale+'/food-only.html','/en/snack-box.html','/en/about.html','/en/story.html','/en/reviews.html','/en/popular-menu.html','/en/contact.html']);
+      assert.deepEqual(hrefs,['/en/index.html','/en/buffet.html','/en/corporate.html','/'+locale+'/food-only.html','/en/snack-box.html','/en/about.html','/en/story.html','/en/reviews.html','/'+locale+'/popular-menu.html','/'+locale+'/contact.html']);
       assert.equal((nav.match(/class="(?:nav|mobile)-dropdown-item"/g)||[]).length,7);
       assert.ok(nav.includes('href="/'+locale+'/food-only.html" aria-current="page"'));
     }
@@ -97,3 +97,45 @@ for(const locale of ['ms','id','ar']){
     assert.match(html,/<script src="\/js\/main.js" defer><\/script>/);
   });
 }
+
+for (const page of ['popular-menu.html','contact.html']) for (const lang of ['th','en','ms','id','ar']) {
+  test(lang+' '+page+' has reciprocal locale links',()=>{
+    const prefix=lang==='th'?'':lang+'/';
+    const html=read(prefix+page);
+    for(const peer of ['th','en','ms','id','ar']){
+      const dst='/'+(peer==='th'?'':peer+'/')+page;
+      assert.ok(html.includes('hreflang="'+peer+'" href="https://eedhalal.com'+dst+'"'),peer);
+      assert.ok(html.includes('href="'+dst+'" lang="'+peer+'"'),dst);
+    }
+    if(['ms','id','ar'].includes(lang)){
+      assert.match(html,new RegExp('<html lang="'+lang+'" dir="'+(lang==='ar'?'rtl':'ltr')+'"'));
+      const header=html.match(/<header class="site-header" data-international-header>[\s\S]*?<\/header>/)[0];
+      for(const dest of ['food-only.html','popular-menu.html','contact.html']) assert.ok(header.includes('href="/'+lang+'/'+dest+'"'),dest);
+      if(page==='contact.html'){
+        assert.ok(html.includes('data-locale="'+lang+'"'));
+        assert.match(html,/type="submit" value="email"/);
+        assert.match(html,/type="submit" value="line"/);
+      }
+    }
+  });
+}
+test('international meal box pages use the canonical catalogue IDs and prices',async()=>{
+  const {loadCatalogue}=await import('../scripts/popular-menu-page.mjs');
+  const catalogue=await loadCatalogue();
+  for(const lang of ['ms','id','ar']){
+    const html=read(lang+'/popular-menu.html');
+    const actual=[...html.matchAll(/data-menu-id="([^"]+)" data-price="([^"]*)"/g)].map(m=>[m[1],m[2]]).sort();
+    const expected=catalogue.items.map(item=>[String(item.id),String(item.price??'')]).sort();
+    assert.deepEqual(actual,expected,lang);
+    assert.ok(html.includes('href="/'+lang+'/contact.html?service=mealBox&amp;dish='));
+  }
+});
+test('menu quote link preselects meal boxes and preserves the local dish and ID',()=>{
+  const service={options:[{value:''},{value:'mealBox'}],value:''};
+  const note={value:''};
+  const form={dataset:{locale:'ms'},elements:{service,date:{},note},addEventListener(){}};
+  const window={location:{search:'?service=mealBox&dish=Nasi+ayam&menu=135'},dataLayer:[]};
+  vm.runInNewContext(read('js/catering-brief.js'),{document:{getElementById:()=>form},window,URLSearchParams});
+  assert.equal(service.value,'mealBox');
+  assert.equal(note.value,'Nasi ayam [#135]');
+});

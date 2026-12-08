@@ -243,6 +243,7 @@ export async function buildIntoWorktree({ worktreeDir, central, now, sourceRoot 
 export const WEBSITE_BUILD_COMMANDS = [
   { cmd: 'scripts/sync-catering-content.mjs', args: ['--write'] },
   { cmd: 'scripts/popular-menu-page.mjs', args: ['--write'] },
+  { cmd: 'scripts/sync-international-content.mjs', args: ['--write'] },
   { cmd: 'scripts/check-system.mjs', args: ['--write'] },
 ];
 
@@ -256,6 +257,7 @@ export const WEBSITE_VERIFY_COMMANDS = [
   { cmd: 'scripts/sync-catering-content.mjs', args: ['--check'] },
   { cmd: 'scripts/check-system.mjs', args: ['--check'] },
   { cmd: 'scripts/popular-menu-page.mjs', args: ['--check'] },
+  { cmd: 'scripts/sync-international-content.mjs', args: ['--check'] },
   { cmd: 'scripts/check-starting-price.mjs', args: [] },
   { cmd: 'scripts/check-business-sync.mjs', args: ['--check'] },
   { cmd: 'scripts/check-public-site.mjs', args: [] },

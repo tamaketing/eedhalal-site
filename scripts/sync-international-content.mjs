@@ -1,6 +1,8 @@
 import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
+import {loadCatalogue} from './popular-menu-page.mjs';
+import {words,renderMenu,menuName} from './international-menu-content.mjs';
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const read=p=>readFileSync(path.join(root,p),'utf8');
 const rules=JSON.parse(read('data/business-rules.json'));
@@ -8,6 +10,8 @@ const origin=new URL(rules.urls.home).origin;
 const langs={th:'/food-only.html',en:'/en/food-only.html',ms:'/ms/food-only.html',id:'/id/food-only.html',ar:'/ar/food-only.html'};
 const names={th:'ไทย',en:'English',ms:'Bahasa Melayu',id:'Bahasa Indonesia',ar:'العربية'};
 const email=rules.business.halalRegistration.email;
+const catalogue=await loadCatalogue(root);
+const pagePaths=page=>Object.fromEntries(Object.keys(langs).map(lang=>[lang,(lang==='th'?'':'/'+lang)+'/'+page]));
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;');
 const gtm=read('en/food-only.html').match(/<!-- Google Tag Manager -->[\s\S]*?<!-- End Google Tag Manager -->/)[0];
 const gtmBody=read('en/food-only.html').match(/<!-- Google Tag Manager \(noscript\) -->[\s\S]*?<!-- End Google Tag Manager \(noscript\) -->/)[0];
@@ -54,8 +58,8 @@ readReviews:'اطّلع على آراء العملاء',cert:'للتأكد من 
 other:'خدمات أخرى',services:{buffet:'بوفيه حلال مع خدمة التقديم',mealBox:'وجبات حلال معبأة في علب',foodOnly:'طعام جاهز للتوصيل فقط',snackBox:'علب وجبات خفيفة واستراحات القهوة الحلال'},
 form:'أخبرونا باحتياجات مجموعتكم',formHelp:'يرجى ملء الحقول المميزة بعلامة *. سنتحقق من التوفر ونعد عرض سعر مناسباً.',fields:['الخدمة','عدد الأشخاص أو العلب','تاريخ التوصيل أو المناسبة','الوقت (إن عُرف)','الميزانية بالبات التايلاندي (اختياري)','الفندق أو المكان أو المنطقة','الاسم أو المؤسسة (اختياري)','تفاصيل إضافية (اختياري)'],note:'مثال: عدة مواعيد أو وجبات غير حارة أو متطلبات غذائية',email:'إعداد رسالة بريد إلكتروني',lineForm:'إعداد رسالة LINE',manual:'راجعوا التفاصيل وأرسلوا الرسالة بأنفسكم عبر البريد الإلكتروني أو LINE. لا يُعد ذلك تأكيداً للحجز. يُعد عنوان الرسالة واسم الخدمة باللغة الإنجليزية. يتواصل فريقنا بالتايلاندية أو الإنجليزية.',privacy:'سياسة الخصوصية (بالإنجليزية)',footer:'EED HALAL · بانكوك، تايلاند',contact:'تواصلوا معنا',nav:'الخدمات',lang:'اللغة',select:'اختر الخدمة',
 }};
-const alt=Object.entries(langs).map(([lang,url])=>'<link rel="alternate" hreflang="'+lang+'" href="'+origin+url+'">').join('\n')+'\n<link rel="alternate" hreflang="x-default" href="'+origin+langs.th+'">';
-const picker=(lang,label)=>'<nav class="v2-language-list" aria-label="'+esc(label)+'">'+Object.entries(langs).map(([code,url])=>'<a href="'+url+'" lang="'+code+'" hreflang="'+code+'"'+(code===lang?' aria-current="page"':'')+'>'+names[code]+'</a>').join('')+'</nav>';
+const alternates=page=>Object.entries(pagePaths(page)).map(([lang,url])=>'<link rel="alternate" hreflang="'+lang+'" href="'+origin+url+'">').join('\n')+'\n<link rel="alternate" hreflang="x-default" href="'+origin+pagePaths(page).th+'">';
+const picker=(lang,label,page='food-only.html')=>'<nav class="v2-language-list" aria-label="'+esc(label)+'">'+Object.entries(pagePaths(page)).map(([code,url])=>'<a href="'+url+'" lang="'+code+'" hreflang="'+code+'"'+(code===lang?' aria-current="page"':'')+'>'+names[code]+'</a>').join('')+'</nav>';
 const paths=Object.fromEntries(rules.positioning.servicePriority.map(id=>[id,'/en'+new URL(rules.urls[id==='mealBox'?'corporate':id]).pathname]));
 // Same header structure, classes and interaction as the Thai/English site.
 const navLabels={
@@ -64,23 +68,23 @@ const navLabels={
   ar:{menu:'القائمة',home:'الرئيسية',services:'الخدمات',buffet:'بوفيه حلال',mealBox:'وجبات معلبة',foodOnly:'توصيل الطعام',snackBox:'وجبات خفيفة',foodMenu:'قائمة الوجبات',reviews:'آراء العملاء',about:'من نحن',aboutEed:'عن EED HALAL',story:'قصتنا',contact:'اتصل بنا',open:'فتح القائمة',close:'إغلاق القائمة',announce:'إعلان',closeBanner:'إغلاق',banner:'هل تخططون لاجتماع أو رحلة جماعية أو مناسبة؟ شاركونا التاريخ وعدد الضيوف والمكان.',line:'استفسر عبر LINE'}
 };
 const chevron='<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>';
-const languageLinks=(lang,cls)=>Object.entries(langs).map(([code,url])=>'<a class="'+cls+'" href="'+url+'" lang="'+code+'" hreflang="'+code+'"'+(code===lang?' aria-current="page"':'')+'>'+esc(names[code])+'</a>').join('');
-function navigation(lang,d){
-  const n=navLabels[lang],hrefs={home:'/en/index.html',...paths,foodOnly:langs[lang],aboutEed:'/en/about.html',story:'/en/story.html',reviews:'/en/reviews.html',foodMenu:'/en/popular-menu.html',contact:'/en/contact.html'};
-  const link=(key,cls)=>'<a class="'+cls+'" href="'+hrefs[key]+'"'+(key==='foodOnly'?' aria-current="page"':' hreflang="en"')+'>'+esc(n[key])+(key==='foodOnly'?'':' <small class="v2-int-en" lang="en" dir="ltr">EN</small>')+'</a>';
-  const group=(label,keys,mode,id)=>'<div class="'+mode+'-dropdown"><button class="'+(mode==='nav'?'nav-link':'mobile-link')+' '+mode+'-dropdown-toggle" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="'+id+'"'+(mode==='mobile'&&keys.includes('foodOnly')?' data-current-page="true"':'')+'>'+esc(n[label])+' '+chevron+'</button><div class="'+mode+'-dropdown-menu" id="'+id+'">'+keys.map(key=>link(key,mode+'-dropdown-item')).join('')+'</div></div>';
+const languageLinks=(lang,cls,page)=>Object.entries(pagePaths(page)).map(([code,url])=>'<a class="'+cls+'" href="'+url+'" lang="'+code+'" hreflang="'+code+'"'+(code===lang?' aria-current="page"':'')+'>'+esc(names[code])+'</a>').join('');
+function navigation(lang,d,page='food-only.html'){
+  const n=navLabels[lang],hrefs={home:'/en/index.html',...paths,foodOnly:langs[lang],aboutEed:'/en/about.html',story:'/en/story.html',reviews:'/en/reviews.html',foodMenu:'/'+lang+'/popular-menu.html',contact:'/'+lang+'/contact.html'};
+  const link=(key,cls)=>{const local=['foodOnly','foodMenu','contact'].includes(key),current=hrefs[key]===pagePaths(page)[lang];return '<a class="'+cls+'" href="'+hrefs[key]+'"'+(current?' aria-current="page"':local?' hreflang="'+lang+'"':' hreflang="en"')+'>'+esc(n[key])+(local?'':' <small class="v2-int-en" lang="en" dir="ltr">EN</small>')+'</a>'};
+  const group=(label,keys,mode,id)=>'<div class="'+mode+'-dropdown"><button class="'+(mode==='nav'?'nav-link':'mobile-link')+' '+mode+'-dropdown-toggle" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="'+id+'"'+(mode==='mobile'&&page==='food-only.html'&&keys.includes('foodOnly')?' data-current-page="true"':'')+'>'+esc(n[label])+' '+chevron+'</button><div class="'+mode+'-dropdown-menu" id="'+id+'">'+keys.map(key=>link(key,mode+'-dropdown-item')).join('')+'</div></div>';
   const nav=(mode)=>link('home',mode+'-link')+group('services',rules.positioning.servicePriority,mode,mode+'ServicesMenu')+group('about',['aboutEed','story','reviews'],mode,mode+'AboutMenu')+link('foodMenu',mode+'-link')+link('contact',mode+'-link');
   const logo='<a href="/en/index.html" class="logo-link" hreflang="en" dir="ltr"><img src="/img/logo.jpg" alt="EED HALAL" class="logo-img"><div class="logo-text"><div class="logo-title">EED HALAL</div><span class="cicot-badge">HALAL FOOD</span></div></a>';
-  const quote='<a href="#brief" class="btn btn-gold v2-quote-button">'+esc(d.cta)+'</a>';
-  const langSwitch='<div class="nav-dropdown v2-int-language-dropdown"><button type="button" class="v2-language-switch nav-dropdown-toggle" aria-expanded="false" aria-haspopup="true" aria-controls="navLanguageMenu" aria-label="'+esc(d.lang)+'"><span dir="ltr">'+lang.toUpperCase()+'</span>'+chevron+'</button><div class="nav-dropdown-menu" id="navLanguageMenu">'+languageLinks(lang,'nav-dropdown-item')+'</div></div>';
+  const quote='<a href="'+(page==='popular-menu.html'?'/'+lang+'/contact.html?service=mealBox#brief':'#brief')+'" class="btn btn-gold v2-quote-button">'+esc(d.cta)+'</a>';
+  const langSwitch='<div class="nav-dropdown v2-int-language-dropdown"><button type="button" class="v2-language-switch nav-dropdown-toggle" aria-expanded="false" aria-haspopup="true" aria-controls="navLanguageMenu" aria-label="'+esc(d.lang)+'"><span dir="ltr">'+lang.toUpperCase()+'</span>'+chevron+'</button><div class="nav-dropdown-menu" id="navLanguageMenu">'+languageLinks(lang,'nav-dropdown-item',page)+'</div></div>';
   const toggle='<button class="mobile-toggle" id="mobileMenuBtn" type="button" aria-label="'+esc(n.open)+'" data-open-label="'+esc(n.open)+'" data-close-label="'+esc(n.close)+'" aria-controls="mobileMenu" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line id="menuOpenIcon" x1="4" y1="7" x2="20" y2="7"></line><line id="menuOpenIcon2" x1="4" y1="12" x2="20" y2="12"></line><line id="menuOpenIcon3" x1="4" y1="17" x2="20" y2="17"></line><line id="menuCloseIcon" class="hidden" x1="6" y1="6" x2="18" y2="18"></line><line id="menuCloseIcon2" class="hidden" x1="6" y1="18" x2="18" y2="6"></line></svg></button>';
-  return '<header class="site-header" data-international-header><div class="header-inner">'+logo+'<nav class="nav-desktop" aria-label="'+esc(n.menu)+'">'+nav('nav')+'</nav><div class="nav-actions">'+langSwitch+quote+'</div>'+toggle+'</div><nav class="mobile-menu" id="mobileMenu" aria-label="'+esc(n.menu)+'" hidden><div class="mobile-menu-inner">'+nav('mobile')+'<div class="mobile-language" aria-label="'+esc(d.lang)+'"><span>'+esc(d.lang)+'</span>'+languageLinks(lang,'v2-int-mobile-language')+'</div><div class="mobile-cta">'+quote+'</div></div></nav></header>';
+  return '<header class="site-header" data-international-header><div class="header-inner">'+logo+'<nav class="nav-desktop" aria-label="'+esc(n.menu)+'">'+nav('nav')+'</nav><div class="nav-actions">'+langSwitch+quote+'</div>'+toggle+'</div><nav class="mobile-menu" id="mobileMenu" aria-label="'+esc(n.menu)+'" hidden><div class="mobile-menu-inner">'+nav('mobile')+'<div class="mobile-language" aria-label="'+esc(d.lang)+'"><span>'+esc(d.lang)+'</span>'+languageLinks(lang,'v2-int-mobile-language',page)+'</div><div class="mobile-cta">'+quote+'</div></div></nav></header>';
 }
 function urgencyBanner(lang){
   const n=navLabels[lang];
   return '<div class="urgency-banner banner-default" aria-label="'+esc(n.announce)+'"><span class="urgency-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></span><span class="urgency-text">'+esc(n.banner)+'</span><a href="'+esc(rules.urls.line)+'" target="_blank" rel="noopener noreferrer" class="urgency-link" data-track-event="lead_line_click" data-track-section="urgency_banner" data-track-source="seasonal_banner">'+esc(n.line)+'</a><button type="button" class="urgency-close" aria-label="'+esc(n.closeBanner)+'"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div>';
 }
-const form=(d,lang)=>{const f=d.fields;const opts=rules.positioning.servicePriority.map(id=>'<option value="'+id+'"'+(id==='foodOnly'?' selected':'')+'>'+esc(d.services[id])+'</option>').join('');return `<form id="brief" class="v2-brief-form" data-locale="${lang}"><h2>${esc(d.form)}</h2><p class="v2-small">${esc(d.formHelp)}</p><div class="v2-field-grid"><label class="v2-wide">${esc(f[0])} *<select name="service" required><option value="">${esc(d.select)}</option>${opts}</select></label><label>${esc(f[1])} *<input type="number" name="quantity" min="1" max="100000" inputmode="numeric" required></label><label>${esc(f[2])} *<input name="date" type="date" required></label><label>${esc(f[3])}<input name="time" type="time"></label><label>${esc(f[4])}<input name="budget" maxlength="100" dir="auto"></label><label class="v2-wide">${esc(f[5])} *<input name="location" required maxlength="180" dir="auto"></label><label class="v2-wide">${esc(f[6])}<input name="name" maxlength="120" autocomplete="organization" dir="auto"></label><label class="v2-wide">${esc(f[7])}<textarea name="note" rows="4" maxlength="900" placeholder="${esc(d.note)}" dir="auto"></textarea></label></div><div class="v2-actions"><button class="btn btn-primary v2-submit" type="submit" value="email">${esc(d.email)}</button><button class="btn btn-outline v2-submit" type="submit" value="line">${esc(d.lineForm)}</button></div><p class="v2-small">${esc(d.manual)}</p><p class="v2-small"><a href="/en/privacy.html" hreflang="en">${esc(d.privacy)}</a></p></form>`};
+const form=(d,lang,selected='foodOnly')=>{const f=d.fields;const opts=rules.positioning.servicePriority.map(id=>'<option value="'+id+'"'+(id===selected?' selected':'')+'>'+esc(d.services[id])+'</option>').join('');return `<form id="brief" class="v2-brief-form" data-locale="${lang}"><h2>${esc(d.form)}</h2><p class="v2-small">${esc(d.formHelp)}</p><div class="v2-field-grid"><label class="v2-wide">${esc(f[0])} *<select name="service" required><option value="">${esc(d.select)}</option>${opts}</select></label><label>${esc(f[1])} *<input type="number" name="quantity" min="1" max="100000" inputmode="numeric" required></label><label>${esc(f[2])} *<input name="date" type="date" required></label><label>${esc(f[3])}<input name="time" type="time"></label><label>${esc(f[4])}<input name="budget" maxlength="100" dir="auto"></label><label class="v2-wide">${esc(f[5])} *<input name="location" required maxlength="180" dir="auto"></label><label class="v2-wide">${esc(f[6])}<input name="name" maxlength="120" autocomplete="organization" dir="auto"></label><label class="v2-wide">${esc(f[7])}<textarea name="note" rows="4" maxlength="900" placeholder="${esc(d.note)}" dir="auto"></textarea></label></div><div class="v2-actions"><button class="btn btn-primary v2-submit" type="submit" value="email">${esc(d.email)}</button><button class="btn btn-outline v2-submit" type="submit" value="line">${esc(d.lineForm)}</button></div><p class="v2-small">${esc(d.manual)}</p><p class="v2-small"><a href="/en/privacy.html" hreflang="en">${esc(d.privacy)}</a></p></form>`};
 const output=(lang,d)=>{let url=origin+langs[lang], graph={'@context':'https://schema.org','@graph':[{'@type':'Organization','@id':origin+'/#organization',name:rules.business.name,url:origin+'/'},{'@type':'WebPage','@id':url+'#webpage',url,name:d.title,description:d.desc,inLanguage:lang,mainEntity:{'@id':url+'#service'}},{'@type':'Service','@id':url+'#service',url,name:d.services.foodOnly,description:d.desc+' '+d.included+' '+d.excluded,provider:{'@id':origin+'/#organization'},areaServed:{'@type':'City',name:'Bangkok'}}]};return `<!DOCTYPE html>
 <html lang="${lang}" dir="${lang==='ar'?'rtl':'ltr'}">
 <head>
@@ -91,7 +95,7 @@ ${gtm}
 <meta name="description" content="${esc(d.desc)}">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="${url}">
-${alt}
+${alternates('food-only.html')}
 <link rel="stylesheet" href="/css/style.css">
 <link rel="icon" type="image/jpeg" href="/img/logo.jpg">
 <link rel="llms.txt" href="/llms.txt">
@@ -122,8 +126,35 @@ ${urgencyBanner(lang)}
 </body>
 </html>
 `};
+function contactBody(lang,d){
+ const w=words[lang],business=rules.business,phone=business.phone,phoneHref='+66'+phone.replace(/\D/g,'').replace(/^0/,'');
+ const days=business.operatingDays==='จันทร์-เสาร์'?w.days:business.operatingDays;
+ return '<section class="v2-service-hero"><div class="container"><h1>'+esc(w.contactTitle)+'</h1><p class="v2-lead">'+esc(w.contactLead)+'</p><div class="v2-actions"><a class="btn btn-primary" href="#brief">'+esc(d.cta)+'</a><a class="btn btn-outline" href="/'+lang+'/popular-menu.html">'+esc(w.menuLink)+'</a></div></div></section><section class="section v2-section v2-sand"><div class="container v2-feature-grid"><article><h2>'+esc(w.phone)+'</h2><a href="tel:'+esc(phoneHref)+'" dir="ltr">'+esc(phone)+'</a></article><article><h2>'+esc(w.email)+'</h2><a href="mailto:'+esc(email)+'" dir="ltr">'+esc(email)+'</a></article><article><h2>LINE</h2><a href="'+esc(rules.urls.line)+'" target="_blank" rel="noopener noreferrer" dir="ltr">'+esc(rules.urls.lineId)+'</a></article><article><h2>'+esc(w.hours)+'</h2><p>'+esc(days)+' <bdi>'+esc(business.operatingHours)+'</bdi> · '+esc(w.location)+'</p><p>'+esc(w.outside)+'</p></article></div></section><section class="v2-brief-section"><div class="container v2-brief-layout"><div class="v2-brief-intro"><h2>'+esc(d.contact)+'</h2><p>'+esc(d.formHelp)+'</p><p>'+esc(d.cert)+' <a href="/en/halal-cert.html" hreflang="en">'+esc(d.certLink)+'</a></p></div>'+form(d,lang,'')+'</div></section>';
+}
+function extraPage(lang,d,page){
+ const w=words[lang],menu=page==='popular-menu.html',url=origin+pagePaths(page)[lang],headline=menu?w.menuTitle:w.contactTitle,description=menu?w.menuDesc:w.contactDesc;
+ const graph={'@context':'https://schema.org','@graph':[{'@type':'Organization','@id':origin+'/#organization',name:rules.business.name,url:origin+'/'},{'@type':'WebPage','@id':url+'#webpage',name:headline,url,description,inLanguage:lang}]};
+ if(menu)graph['@graph'].push({'@type':'ItemList','@id':url+'#menu',numberOfItems:catalogue.items.length,itemListElement:catalogue.items.map((item,i)=>({'@type':'ListItem',position:i+1,item:{'@type':'Product',name:menuName(item,lang).text,url:url+'#menu-'+item.id,...(item.image?{image:origin+'/'+item.image}:{}),...(item.price!=null?{offers:{'@type':'Offer',price:item.price,priceCurrency:'THB'}}:{})}}))});
+ const main=menu?renderMenu(lang,catalogue,rules,esc):contactBody(lang,d);
+ // Use the identical header, banner, typography, and footer as Food Only.
+ const template=output(lang,d);
+ return template.replace(/<title>[^<]*<\/title>/,'<title>'+esc(headline)+' | EED HALAL</title>')
+  .replace(/(<meta name="description" content=")[^"]*(")/,'$1'+esc(description)+'$2')
+  .replace(/<link rel="canonical" href="[^"]+">/,'<link rel="canonical" href="'+url+'">')
+  .replace(alternates('food-only.html'),alternates(page))
+  .replace(/(<meta property="og:title" content=")[^"]*(")/,'$1'+esc(headline)+' | EED HALAL$2')
+  .replace(/(<meta property="og:description" content=")[^"]*(")/,'$1'+esc(description)+'$2')
+  .replace(/(<meta property="og:url" content=")[^"]*(")/,'$1'+url+'$2')
+  .replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/,'<script type="application/ld+json">\n'+JSON.stringify(graph,null,2)+'\n</script>')
+  .replace(/<header class="site-header" data-international-header>[\s\S]*?<\/header>/,navigation(lang,d,page))
+  .replace(/<main id="main-content" data-urgency="active">[\s\S]*?<\/main>/,'<main id="main-content" data-urgency="active">\n'+urgencyBanner(lang)+'\n'+main+'\n</main>')
+  .replace(picker(lang,d.lang),picker(lang,d.lang,page));
+}
 let changed=0;
 function plan(p,s){let old;try{old=read(p)}catch{old=''};const norm=x=>x.replaceAll('\r\n','\n');if(norm(old)===norm(s))return;changed++;if(process.argv.includes('--write')){mkdirSync(path.dirname(path.join(root,p)),{recursive:true});writeFileSync(path.join(root,p),s,'utf8');console.log('Updated '+p)}else console.log('Drift '+p)}
-for(const [lang,d] of Object.entries(copy))plan(langs[lang].slice(1),output(lang,d));
+for(const [lang,d] of Object.entries(copy)){
+  plan(langs[lang].slice(1),output(lang,d));
+  for(const page of ['popular-menu.html','contact.html'])plan(pagePaths(page)[lang].slice(1),extraPage(lang,d,page));
+}
 if(changed&&!process.argv.includes('--write'))process.exitCode=1;
 console.log('International pages '+(changed?'changed/drift '+changed:'verified'));
