@@ -282,7 +282,7 @@
           "name": "เลือกเมนูเองได้ไหม?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "ได้ครับ เลือกได้จากเมนูฮาลาลที่เปิดขายอยู่ตอนนี้ ทั้งข้าวกล่องไทย ข้าวหมก ผัดไทย และชุดระดับพรีเมียม หรือบอกงบและความต้องการ ทีมงานช่วยจัดเมนูให้ตรงงาน ทุกเมนูปรุงสดภายใต้มาตรฐานฮาลาล"
+            "text": "ได้ครับ เลือกได้จากเมนูฮาลาลที่สั่งได้ในตอนนี้ ทั้งข้าวกล่องไทย ข้าวหมก ผัดไทย และชุดระดับพรีเมียม หรือบอกงบและความต้องการ ทีมงานช่วยจัดเมนูให้ตรงงาน ทุกเมนูปรุงสดภายใต้มาตรฐานฮาลาล"
           }
         },
         {
@@ -319,13 +319,13 @@
 
   <style>
     /* ─── Hero Stats Strip ─── */
-    .faq-stat-strip {
+   .faq-stat-strip {
       display: flex;
       flex-wrap: wrap;
       gap: 0.75rem 2rem;
       margin-top: 2rem;
     }
-    .faq-stat-item {
+   .faq-stat-item {
       display: flex;
       align-items: center;
       gap: 0.55rem;
@@ -333,7 +333,7 @@
       font-weight: 800;
       color: var(--text-secondary);
     }
-    .faq-stat-item .dot {
+   .faq-stat-item .dot {
       width: 7px;
       height: 7px;
       border-radius: 50%;
@@ -342,7 +342,7 @@
     }
 
     /* ─── FAQ List ─── */
-    .faq-list {
+   .faq-list {
       display: flex;
       flex-direction: column;
       gap: 0;
@@ -350,14 +350,14 @@
       border-radius: var(--radius-xl);
       overflow: hidden;
     }
-    .faq-item {
+   .faq-item {
       border-bottom: 1px solid var(--border);
       transition: background var(--transition);
     }
-    .faq-item:last-child {
+   .faq-item:last-child {
       border-bottom: none;
     }
-    .faq-question {
+   .faq-question {
       width: 100%;
       text-align: left;
       background: var(--white);
@@ -374,18 +374,18 @@
       transition: background var(--transition);
       line-height: 1.4;
     }
-    .faq-question:hover {
+   .faq-question:hover {
       background: var(--bg);
     }
-    .faq-item.open .faq-question {
+   .faq-item.open .faq-question {
       background: var(--primary-soft);
     }
-    .faq-question .faq-q-left {
+   .faq-question .faq-q-left {
       display: flex;
       align-items: flex-start;
       gap: 1rem;
     }
-    .faq-q-num {
+   .faq-q-num {
       font-size: 0.65rem;
       font-weight: 800;
       letter-spacing: 0.15em;
@@ -397,31 +397,31 @@
       flex-shrink: 0;
       margin-top: 0.1em;
     }
-    .arrow {
+   .arrow {
       font-size: 0.75rem;
       opacity: 0.45;
       transition: transform var(--transition);
       flex-shrink: 0;
     }
-    .faq-item.open .arrow {
+   .faq-item.open .arrow {
       transform: rotate(180deg);
       opacity: 0.7;
     }
-    .faq-answer {
+   .faq-answer {
       display: none;
       padding: 0 2rem 1.75rem 2rem;
       background: var(--primary-soft);
     }
-    .faq-item.open .faq-answer {
+   .faq-item.open .faq-answer {
       display: block;
     }
-    .faq-answer p {
+   .faq-answer p {
       font-size: 0.95rem;
       line-height: 1.9;
       color: var(--text-muted);
       padding-left: 2.65rem;
     }
-    .faq-answer .answer-tag {
+   .faq-answer .answer-tag {
       display: inline-block;
       font-size: 0.7rem;
       font-weight: 800;
@@ -434,7 +434,7 @@
       margin-bottom: 0.65rem;
       margin-left: 2.65rem;
     }
-    .faq-answer .cta-inline {
+   .faq-answer .cta-inline {
       display: inline-flex;
       align-items: center;
       gap: 0.4rem;
@@ -446,10 +446,10 @@
       text-decoration: none;
       transition: all var(--transition);
     }
-    .faq-answer .cta-inline:hover { opacity: 0.65; }
+   .faq-answer .cta-inline:hover { opacity: 0.65; }
 
     /* ─── Highlight box ─── */
-    .faq-highlight {
+   .faq-highlight {
       display: flex;
       align-items: flex-start;
       gap: 0.85rem;
@@ -460,7 +460,7 @@
       margin-top: 1rem;
       margin-left: 2.65rem;
     }
-    .faq-highlight-icon {
+   .faq-highlight-icon {
       width: 32px;
       height: 32px;
       background: var(--primary);
@@ -470,13 +470,13 @@
       justify-content: center;
       flex-shrink: 0;
     }
-    .faq-highlight-text {
+   .faq-highlight-text {
       font-size: 0.85rem;
       font-weight: 800;
       color: var(--primary);
       line-height: 1.55;
     }
-    .faq-highlight-sub {
+   .faq-highlight-sub {
       font-size: 0.78rem;
       color: var(--text-muted);
       font-weight: 500;
@@ -485,14 +485,14 @@
     }
 
     /* ─── Image Gallery Inside Answer ─── */
-    .faq-img-row {
+   .faq-img-row {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 0.75rem;
       margin-top: 1.25rem;
       margin-left: 2.65rem;
     }
-    .faq-img-row img {
+   .faq-img-row img {
       width: 100%;
       border-radius: var(--radius-lg);
       aspect-ratio: 4/3;
@@ -501,7 +501,7 @@
     }
 
     /* ─── Trust Banner ─── */
-    .faq-cert-banner {
+   .faq-cert-banner {
       display: flex;
       flex-wrap: wrap;
       gap: 1rem;
@@ -512,12 +512,12 @@
       padding: 1.75rem 2rem;
       margin-bottom: 3.5rem;
     }
-    .faq-cert-banner-left {
+   .faq-cert-banner-left {
       display: flex;
       align-items: center;
       gap: 1.25rem;
     }
-    .faq-cert-icon {
+   .faq-cert-icon {
       width: 52px;
       height: 52px;
       border-radius: 50%;
@@ -528,30 +528,30 @@
       justify-content: center;
       flex-shrink: 0;
     }
-    .faq-cert-label {
+   .faq-cert-label {
       font-size: 0.65rem;
       font-weight: 800;
       letter-spacing: 0.2em;
       text-transform: uppercase;
       color: var(--accent);
     }
-    .faq-cert-num {
+   .faq-cert-num {
       font-size: 1.3rem;
       font-weight: 800;
       color: var(--white);
       margin-top: 0.2rem;
     }
-    .faq-cert-sub {
+   .faq-cert-sub {
       font-size: 0.78rem;
       color: rgba(255,255,255,0.65);
       margin-top: 0.15rem;
     }
-    .faq-cert-tags {
+   .faq-cert-tags {
       display: flex;
       flex-wrap: wrap;
       gap: 0.5rem;
     }
-    .faq-cert-tag {
+   .faq-cert-tag {
       display: inline-flex;
       align-items: center;
       gap: 0.4rem;
@@ -563,7 +563,7 @@
       border-radius: 999px;
       padding: 0.35rem 0.85rem;
     }
-    .faq-cert-tag-dot {
+   .faq-cert-tag-dot {
       width: 5px;
       height: 5px;
       border-radius: 50%;
@@ -571,23 +571,23 @@
     }
 
     /* ─── Sidebar quick links ─── */
-    .faq-layout {
+   .faq-layout {
       display: grid;
       grid-template-columns: 1fr 300px;
       gap: 3rem;
       align-items: flex-start;
     }
-    .faq-sidebar {
+   .faq-sidebar {
       position: sticky;
       top: 88px;
     }
-    .faq-sidebar-card {
+   .faq-sidebar-card {
       border: 1px solid var(--border);
       border-radius: var(--radius-xl);
       background: var(--white);
       overflow: hidden;
     }
-    .faq-sidebar-header {
+   .faq-sidebar-header {
       background: var(--primary);
       padding: 1.25rem 1.5rem;
       font-size: 0.75rem;
@@ -596,10 +596,10 @@
       text-transform: uppercase;
       color: var(--accent);
     }
-    .faq-sidebar-links {
+   .faq-sidebar-links {
       padding: 1rem 0;
     }
-    .faq-sidebar-link {
+   .faq-sidebar-link {
       display: flex;
       align-items: flex-start;
       gap: 0.65rem;
@@ -611,10 +611,10 @@
       transition: background var(--transition);
       line-height: 1.4;
     }
-    .faq-sidebar-link:hover {
+   .faq-sidebar-link:hover {
       background: var(--bg);
     }
-    .faq-sidebar-link .link-num {
+   .faq-sidebar-link .link-num {
       font-size: 0.62rem;
       font-weight: 800;
       color: var(--accent);
@@ -625,18 +625,18 @@
       flex-shrink: 0;
       margin-top: 0.1em;
     }
-    .faq-sidebar-cta {
+   .faq-sidebar-cta {
       padding: 1.25rem 1.5rem;
       border-top: 1px solid var(--border);
     }
 
     /* ─── Related Section ─── */
-    .related-grid {
+   .related-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 1.25rem;
     }
-    .related-card {
+   .related-card {
       border: 1px solid var(--border);
       border-radius: var(--radius-xl);
       background: var(--white);
@@ -647,12 +647,12 @@
       gap: 1rem;
       transition: all var(--transition);
     }
-    .related-card:hover {
+   .related-card:hover {
       box-shadow: var(--shadow-sm);
       border-color: rgba(200,151,58,0.35);
       transform: translateY(-3px);
     }
-    .related-card-icon {
+   .related-card-icon {
       width: 44px;
       height: 44px;
       background: var(--primary-soft);
@@ -662,27 +662,27 @@
       justify-content: center;
       color: var(--primary);
     }
-    .related-card-tag {
+   .related-card-tag {
       font-size: 0.62rem;
       font-weight: 800;
       letter-spacing: 0.18em;
       text-transform: uppercase;
       color: var(--accent);
     }
-    .related-card-title {
+   .related-card-title {
       font-size: 1rem;
       font-weight: 800;
       color: var(--primary);
       line-height: 1.3;
       margin-top: 0.35rem;
     }
-    .related-card-desc {
+   .related-card-desc {
       font-size: 0.82rem;
       line-height: 1.7;
       color: var(--text-muted);
       margin-top: 0.4rem;
     }
-    .related-card-cta {
+   .related-card-cta {
       display: inline-flex;
       align-items: center;
       gap: 0.35rem;
@@ -693,25 +693,25 @@
     }
 
     /* ─── AEO Quick Answers ─── */
-    .aeo-answers {
+   .aeo-answers {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 1rem;
       margin-bottom: 2rem;
     }
-    .aeo-answer {
+   .aeo-answer {
       padding: 1.35rem 1.5rem;
       border: 1px solid var(--border);
       border-radius: var(--radius-xl);
       background: var(--white);
     }
-    .aeo-answer h2 {
+   .aeo-answer h2 {
       margin: 0;
       font-size: 1rem;
       line-height: 1.5;
       color: var(--primary);
     }
-    .aeo-answer p {
+   .aeo-answer p {
       margin: 0.65rem 0 0;
       font-size: 0.92rem;
       line-height: 1.8;
@@ -719,20 +719,20 @@
     }
 
     @media (max-width: 900px) {
-      .faq-layout { grid-template-columns: 1fr; }
-      .faq-sidebar { position: static; }
+     .faq-layout { grid-template-columns: 1fr; }
+     .faq-sidebar { position: static; }
     }
     @media (max-width: 640px) {
-      .aeo-answers { grid-template-columns: 1fr; }
-      .faq-question { padding: 1.25rem 1.25rem; font-size: 0.95rem; }
-      .faq-answer { padding: 0 1.25rem 1.5rem; }
-      .faq-answer p { padding-left: 0; }
-      .faq-answer .answer-tag { margin-left: 0; }
-      .faq-answer .cta-inline { margin-left: 0; }
-      .faq-highlight { margin-left: 0; }
-      .faq-img-row { margin-left: 0; grid-template-columns: repeat(2, 1fr); }
-      .faq-cert-banner { flex-direction: column; }
-      .related-grid { grid-template-columns: 1fr; }
+     .aeo-answers { grid-template-columns: 1fr; }
+     .faq-question { padding: 1.25rem 1.25rem; font-size: 0.95rem; }
+     .faq-answer { padding: 0 1.25rem 1.5rem; }
+     .faq-answer p { padding-left: 0; }
+     .faq-answer .answer-tag { margin-left: 0; }
+     .faq-answer .cta-inline { margin-left: 0; }
+     .faq-highlight { margin-left: 0; }
+     .faq-img-row { margin-left: 0; grid-template-columns: repeat(2, 1fr); }
+     .faq-cert-banner { flex-direction: column; }
+     .related-grid { grid-template-columns: 1fr; }
     }
   </style>
 <link rel="alternate" hreflang="th" href="https://eedhalal.com/faq.html">
@@ -766,7 +766,7 @@
           รวมคำตอบที่ HR ฝ่ายจัดซื้อ และผู้ประสานงานกิจกรรมถามบ่อย — ข้าวกล่องฮาลาลขั้นต่ำกี่กล่อง, ค่าส่งคิดอย่างไร, ใบรับรองฮาลาล และเอกสารองค์กร ตอบตรง ครบ ไม่อ้อมค้อม
         </p>
         <div class="faq-stat-strip">
-          <div class="faq-stat-item"><span class="dot"></span>ใบรับรองฮาลาล 926/2568</div>
+          <div class="faq-stat-item"><span class="dot"></span>สอบถามเอกสารฮาลาลปัจจุบันกับทีมงาน</div>
           <div class="faq-stat-item"><span class="dot"></span>ปรุงสดใหม่ทุกวัน</div>
           <div class="faq-stat-item"><span class="dot"></span>เอกสารองค์กรครบ</div>
           <div class="faq-stat-item"><span class="dot"></span>ส่งตรงเวลาตามที่นัดหมาย</div>
@@ -948,7 +948,7 @@
                     <strong>Executive Premium Halal Box — ข้าวกล่องฮาลาลระดับพรีเมียม</strong> สำหรับผู้บริหาร VIP และคณะกรรมการ เริ่มต้น <strong>230 บาท/กล่อง</strong> ขึ้นอยู่กับวัตถุดิบและความซับซ้อนของเมนู
                   </p>
                   <p style="margin-top:0.75rem;">
-                    <strong>หมายเหตุ:</strong> ราคาที่แสดงเป็นราคาอ้างอิงเริ่มต้นเท่านั้น ราคาจริงสำหรับองค์กรและออเดอร์ปริมาณมาก กรุณาทัก LINE เพื่อขอใบเสนอราคาส่วนตัว — ทีมงานจะแนะนำเมนูที่เหมาะสมและส่งใบเสนอราคากลับให้โดยปกติภายใน 15 นาทีหลังทัก LINE (เวลาทำการ)
+                    <strong>หมายเหตุ:</strong> ราคานี้เป็นราคาเริ่มต้น ราคาจริงสำหรับองค์กรและออเดอร์ปริมาณมาก กรุณาทัก LINE เพื่อขอใบเสนอราคาส่วนตัว — ทีมงานจะแนะนำเมนูที่เหมาะสมและส่งใบเสนอราคากลับให้โดยปกติภายใน 15 นาทีหลังทัก LINE (เวลาทำการ)
                   </p>
                   <div class="faq-img-row">
                     <img src="img/menu-kaprao-nuea.jpg" alt="ข้าวผัดกะเพราเนื้อ พร้อมผลไม้ EED HALAL" width="300" height="225" loading="lazy">
@@ -1303,8 +1303,8 @@
                 </button>
                 <div class="faq-answer">
                   <div class="answer-tag">เมนู</div>
-                  <p class="faq-summary" style="font-weight:800;color:var(--primary)">ได้ — เลือกจากเมนูที่เปิดขายอยู่ หรือให้ทีมงานจัดตามงบก็ได้</p>
-                  <p>ได้ครับ เลือกได้จากเมนูฮาลาลที่เปิดขายอยู่ตอนนี้ ทั้งข้าวกล่องไทย ข้าวหมก ผัดไทย และชุดระดับพรีเมียม หรือบอกงบและความต้องการ ทีมงานช่วยจัดเมนูให้ตรงงาน — ทุกเมนูปรุงสดภายใต้มาตรฐานฮาลาล และเราเพิ่มเมนูใหม่เข้ามาเรื่อยๆ</p>
+                  <p class="faq-summary" style="font-weight:800;color:var(--primary)">ได้ — เลือกจากเมนูที่สั่งได้ หรือให้ทีมงานจัดตามงบก็ได้</p>
+                  <p>ได้ครับ เลือกได้จากเมนูฮาลาลที่สั่งได้ในตอนนี้ ทั้งข้าวกล่องไทย ข้าวหมก ผัดไทย และชุดระดับพรีเมียม หรือบอกงบและความต้องการ ทีมงานช่วยจัดเมนูให้ตรงงาน — ทุกเมนูปรุงสดภายใต้มาตรฐานฮาลาล และเราเพิ่มเมนูใหม่เข้ามาเรื่อยๆ</p>
                   <a href="popular-menu.html" class="cta-inline">
                     ดูข้าวกล่องฮาลาลทั้งหมด
                     <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
@@ -1648,7 +1648,7 @@
       <p>ถ้าคุณต้องการตัวอย่างเมนูและรายละเอียดการส่ง ดูหน้าข้าวกล่องฮาลาลสำหรับองค์กรหรือพื้นที่จัดส่งของเรา ส่วนงานที่ต้องการ Halal Catering Bangkok สามารถขอใบเสนอราคาจัดเลี้ยงได้จากหน้าบริการจัดเลี้ยง</p>
       <p><a class="btn btn-primary" href="corporate.html">ดูข้าวกล่องฮาลาลสำหรับองค์กร</a> <a class="btn btn-outline" href="delivery-area.html">ดูพื้นที่ส่งในกรุงเทพฯ</a> <a class="btn btn-outline" href="catering.html">ดู Halal Catering Bangkok</a></p>
     </div></section>
-  <aside class="cert-record-notice container" role="note" style="font-size:.85rem;padding:1rem 10px;margin:1rem auto;color:var(--text-muted);border-top:1px solid var(--border)">ใบรับรองฮาลาลที่แสดงบนเว็บไซต์เป็นข้อมูลเอกสารฉบับเดิม ติดต่อทีมงานเพื่อตรวจสอบเอกสารปัจจุบันก่อนจองครับ <a href="/halal-cert.html">ดูข้อมูลเอกสาร</a></aside></main>
+  <aside class="cert-record-notice container" role="note" style="font-size:.85rem;padding:1rem 10px;margin:1rem auto;color:var(--text-muted);border-top:1px solid var(--border)">หากงานของคุณต้องใช้เอกสารฮาลาล ทักมาคุยกับทีมงานก่อนจองได้ครับ (ข้อมูลใบรับรองฉบับเดิม เลขที่ 926/2568) <a href="/halal-cert.html">ดูข้อมูลเอกสาร</a></aside></main>
 
   <!-- BUSINESS-RULES:SERVICE-LINKS -->
 <nav class="service-discovery container" aria-label="เลือกบริการฮาลาล"><p>EED HALAL — ข้าวกล่องฮาลาลส่งออฟฟิศ และจัดเลี้ยงฮาลาลในกรุงเทพฯ</p><a href="/buffet.html">บุฟเฟต์ฮาลาล</a> · <a href="/corporate.html">ข้าวกล่องฮาลาล</a> · <a href="/food-only.html">Food Only — อาหารฮาลาลพร้อมส่ง</a> · <a href="/snack-box.html">Snack Box &amp; Coffee Break ฮาลาล</a></nav>

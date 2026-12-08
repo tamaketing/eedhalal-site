@@ -24,7 +24,7 @@ hero:'Makanan halal yang sedap untuk rombongan anda di Bangkok',
 lead:'Nikmati hidangan Thai dan India yang disediakan segar. Kami membantu merancang menu untuk keluarga dalam rombongan, pasukan sukan, hotel dan acara korporat di Bangkok, sama ada untuk satu hidangan atau beberapa hari.',
 cta:'Minta sebut harga',line:'Hubungi melalui LINE',photo:'Contoh hidangan yang disediakan oleh EED HALAL',
 who:'Makanan mengikut jadual anda', features:[['Pasukan sukan','Maklumkan kepada kami jadual latihan atau pertandingan, bilangan peserta dan pilihan makanan. Kami boleh mencadangkan hidangan yang sesuai, termasuk pilihan kurang pedas.'],['Hotel & rombongan pelancong','Rancang waktu sarapan, makan tengah hari atau makan malam mengikut jadual perjalanan dan lokasi penghantaran.'],['Rombongan korporat','Pesan makanan untuk mesyuarat dan acara yang telah menyediakan peralatan serta kakitangan penyajian.']],
-inc:'Food Only: apa yang termasuk?', included:'Makanan halal yang telah dimasak, dibungkus untuk penghantaran yang dipersetujui. Menu dan kuantiti dirancang mengikut keperluan rombongan.',
+inc:'Food Only: apa yang termasuk?', included:'Kami sediakan hidangan halal yang siap dihantar pada masa yang dipersetujui. Menu dan kuantiti dirancang mengikut keperluan rombongan.',
 excluded:'Peralatan bufet, pemanas makanan, pinggan mangkuk dan kakitangan penyajian di lokasi tidak termasuk. Harga makanan dan penghantaran dinyatakan dalam sebut harga. Lokasi di luar Bangkok tertakluk kepada semakan.',
 trust:'Rasa yang membuat pelanggan mahu kembali', review:'Pelanggan kami memuji rasa makanan, termasuk hidangan nasi goreng, dan ada pasukan yang menyatakan hasrat untuk membuat pesanan lagi. Lihat ulasan pelanggan sebenar di laman kami (bahasa Inggeris).',
 readReviews:'Baca ulasan pelanggan',cert:'Untuk dokumen pensijilan halal semasa, sila hubungi kami sebelum membuat tempahan.',certLink:'Maklumat dokumen halal (English)',
@@ -38,11 +38,11 @@ hero:'Makanan halal lezat untuk rombongan Anda di Bangkok',
 lead:'Nikmati hidangan Thailand dan India yang dimasak segar. Kami membantu merencanakan menu untuk rombongan wisata, tim olahraga, hotel, dan acara perusahaan di Bangkok, baik untuk satu kali makan maupun beberapa hari.',
 cta:'Minta penawaran harga',line:'Hubungi melalui LINE',photo:'Contoh hidangan EED HALAL',
 who:'Makanan sesuai jadwal Anda',features:[['Tim olahraga','Ceritakan jadwal latihan atau pertandingan, jumlah peserta, dan selera makanan. Kami dapat mengusulkan menu yang sesuai, termasuk pilihan tidak pedas atau kurang pedas.'],['Hotel & rombongan wisata','Rencanakan sarapan, makan siang, atau makan malam sesuai jadwal perjalanan dan tempat pengantaran.'],['Rombongan perusahaan','Pesan hidangan untuk rapat atau acara yang sudah memiliki peralatan dan staf penyajian.']],
-inc:'Food Only: apa saja yang termasuk?',included:'Makanan halal yang sudah dimasak, dikemas untuk pengantaran yang disepakati. Menu dan jumlah disesuaikan dengan kebutuhan rombongan.',
+inc:'Food Only: apa saja yang termasuk?',included:'Kami menyiapkan hidangan halal yang siap diantar pada waktu yang disepakati. Menu dan jumlah disesuaikan dengan kebutuhan rombongan.',
 excluded:'Tidak termasuk peralatan prasmanan, penghangat makanan, alat makan, dan staf penyajian di lokasi. Harga makanan dan pengantaran dikonfirmasi dalam penawaran. Lokasi di luar Bangkok diperiksa terlebih dahulu.',
 trust:'Rasa yang membuat pelanggan ingin memesan lagi',review:'Pelanggan kami memuji kelezatan makanan, termasuk nasi goreng. Ada tim yang menyatakan ingin memesan lagi. Lihat ulasan pelanggan asli di situs kami (bahasa Inggris).',
 readReviews:'Baca ulasan pelanggan',cert:'Untuk dokumen sertifikasi halal terkini, hubungi tim kami sebelum memesan.',certLink:'Informasi dokumen halal (English)',
-other:'Pilihan layanan lainnya',services:{buffet:'Prasmanan halal dengan layanan',mealBox:'Nasi kotak dan makanan kotak halal',foodOnly:'Food Only – makanan siap diantar',snackBox:'Snack box & coffee break halal'},
+other:'Pilihan layanan lainnya',services:{buffet:'Prasmanan halal dengan layanan',mealBox:'Nasi kotak halal',foodOnly:'Food Only – makanan siap diantar',snackBox:'Snack box & coffee break halal'},
 form:'Ceritakan kebutuhan rombongan Anda',formHelp:'Isi kolom bertanda *. Kami akan memeriksa ketersediaan dan menyiapkan penawaran.',fields:['Layanan','Jumlah orang / kotak','Tanggal pengantaran atau acara','Waktu (bila diketahui)','Anggaran (THB, opsional)','Hotel / lokasi / kawasan','Nama / organisasi (opsional)','Keterangan tambahan (opsional)'],note:'Contoh: beberapa tanggal, menu tidak pedas, kebutuhan diet',email:'Siapkan email',lineForm:'Siapkan pesan LINE',manual:'Periksa dan kirim pesan sendiri melalui email atau LINE. Ini bukan konfirmasi pemesanan. Judul dan nama layanan pesan disiapkan dalam bahasa Inggris. Tim kami berkomunikasi dalam bahasa Thailand atau Inggris.',privacy:'Kebijakan privasi (English)',footer:'EED HALAL · Bangkok, Thailand',contact:'Hubungi kami',nav:'Layanan',lang:'Bahasa',select:'Pilih layanan',
 },
 ar:{
@@ -64,9 +64,9 @@ const picker=(lang,label,page='food-only.html')=>'<nav class="v2-language-list" 
 const paths=Object.fromEntries(rules.positioning.servicePriority.map(id=>[id,'/en'+new URL(rules.urls[id==='mealBox'?'corporate':id]).pathname]));
 // Same header structure, classes and interaction as the Thai/English site.
 const navLabels={
-  ms:{menu:'Menu',home:'Laman utama',services:'Perkhidmatan',buffet:'Bufet halal',mealBox:'Makanan kotak',foodOnly:'Food Only',snackBox:'Kotak snek',foodMenu:'Menu makanan',reviews:'Ulasan',about:'Tentang kami',aboutEed:'Tentang EED HALAL',story:'Kisah kami',contact:'Hubungi kami',open:'Buka menu',close:'Tutup menu',announce:'Pengumuman',closeBanner:'Tutup',banner:'Merancang mesyuarat, perjalanan berkumpulan atau majlis? Beritahu kami tarikh, jumlah tetamu dan lokasi.',line:'Tanya melalui LINE'},
+  ms:{menu:'Menu',home:'Laman utama',services:'Perkhidmatan',buffet:'Bufet halal',mealBox:'Makanan dalam kotak',foodOnly:'Food Only',snackBox:'Kotak snek',foodMenu:'Menu makanan',reviews:'Ulasan',about:'Tentang kami',aboutEed:'Tentang EED HALAL',story:'Kisah kami',contact:'Hubungi kami',open:'Buka menu',close:'Tutup menu',announce:'Pengumuman',closeBanner:'Tutup',banner:'Merancang mesyuarat, perjalanan berkumpulan atau majlis? Beritahu kami tarikh, jumlah tetamu dan lokasi.',line:'Tanya melalui LINE'},
   id:{menu:'Menu',home:'Beranda',services:'Layanan',buffet:'Prasmanan halal',mealBox:'Nasi kotak',foodOnly:'Food Only',snackBox:'Snack box',foodMenu:'Menu nasi kotak',reviews:'Ulasan',about:'Tentang kami',aboutEed:'Tentang EED HALAL',story:'Kisah kami',contact:'Kontak',open:'Buka menu',close:'Tutup menu',announce:'Pengumuman',closeBanner:'Tutup',banner:'Merencanakan rapat, perjalanan rombongan atau acara? Beri tahu kami tanggal, jumlah tamu, dan lokasi.',line:'Tanya melalui LINE'},
-  ar:{menu:'القائمة',home:'الرئيسية',services:'الخدمات',buffet:'بوفيه حلال',mealBox:'وجبات معلبة',foodOnly:'توصيل الطعام',snackBox:'وجبات خفيفة',foodMenu:'قائمة الوجبات',reviews:'آراء العملاء',about:'من نحن',aboutEed:'عن EED HALAL',story:'قصتنا',contact:'اتصل بنا',open:'فتح القائمة',close:'إغلاق القائمة',announce:'إعلان',closeBanner:'إغلاق',banner:'هل تخططون لاجتماع أو رحلة جماعية أو مناسبة؟ شاركونا التاريخ وعدد الضيوف والمكان.',line:'استفسر عبر LINE'}
+  ar:{menu:'القائمة',home:'الرئيسية',services:'الخدمات',buffet:'بوفيه حلال',mealBox:'وجبات في علب',foodOnly:'توصيل الطعام',snackBox:'وجبات خفيفة',foodMenu:'قائمة الوجبات',reviews:'آراء العملاء',about:'من نحن',aboutEed:'عن EED HALAL',story:'قصتنا',contact:'اتصل بنا',open:'فتح القائمة',close:'إغلاق القائمة',announce:'إعلان',closeBanner:'إغلاق',banner:'هل تخططون لاجتماع أو رحلة جماعية أو مناسبة؟ شاركونا التاريخ وعدد الضيوف والمكان.',line:'استفسر عبر LINE'}
 };
 const chevron='<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>';
 const languageLinks=(lang,cls,page)=>Object.entries(pagePaths(page)).map(([code,url])=>'<a class="'+cls+'" href="'+url+'" lang="'+code+'" hreflang="'+code+'"'+(code===lang?' aria-current="page"':'')+'>'+esc(names[code])+'</a>').join('');
@@ -156,9 +156,9 @@ function extraPage(lang,d,page){
 const homeCopy={
   "ms": {
     "title": "Katering Halal & Makanan Kotak di Bangkok",
-    "desc": "Tempah hidangan halal untuk pejabat, mesyuarat, hotel, rombongan Muslim dan pasukan sukan di Bangkok. Pilih bufet, makanan kotak, Food Only atau kotak snek.",
+    "desc": "Tempah hidangan halal untuk pejabat, mesyuarat, hotel, rombongan Muslim dan pasukan sukan di Bangkok. Pilih bufet, makanan dalam kotak, hidangan siap dihantar atau kotak snek.",
     "intro": "Sedang merancang makan tengah hari di pejabat, majlis atau perjalanan ke Thailand? Kami menyediakan hidangan halal yang sedap dan membantu memilih menu mengikut jadual, jumlah tetamu dan bajet anda.",
-    "services": "Empat perkhidmatan, mengikut keperluan anda",
+    "services": "Pilih perkhidmatan yang sesuai dengan majlis anda",
     "details": {
       "buffet": "Hidangan bufet untuk majlis dan mesyuarat, bersama peralatan dan petugas penyajian.",
       "mealBox": "Makanan dalam kotak untuk pejabat, seminar, rombongan dan penghantaran berkumpulan.",
@@ -167,7 +167,7 @@ const homeCopy={
     },
     "localTitle": "Untuk pejabat & mesyuarat di Bangkok",
     "localText": "Pilih menu makanan kotak untuk pasukan anda. Beritahu kami bilangan kotak dan waktu penghantaran.",
-    "travelTitle": "Untuk tetamu Muslim yang melawat Thailand",
+    "travelTitle": "Untuk rombongan Muslim yang melawat Thailand",
     "travelText": "Kami membantu merancang makanan untuk rombongan, hotel dan pasukan sukan, termasuk pilihan kurang pedas.",
     "browse": "Lihat menu makanan kotak",
     "sports": "Lihat pengalaman katering pasukan sukan",
@@ -177,9 +177,9 @@ const homeCopy={
   },
   "id": {
     "title": "Katering Halal & Nasi Kotak di Bangkok",
-    "desc": "Pesan hidangan halal untuk kantor, rapat, hotel, rombongan Muslim dan tim olahraga di Bangkok. Pilih prasmanan, nasi kotak, Food Only atau snack box.",
+    "desc": "Pesan hidangan halal untuk kantor, rapat, hotel, rombongan Muslim dan tim olahraga di Bangkok. Pilih prasmanan, nasi kotak, hidangan siap diantar atau snack box.",
     "intro": "Sedang menyiapkan makan siang kantor, acara atau perjalanan ke Thailand? Kami menyediakan hidangan halal yang lezat dan membantu memilih menu sesuai jadwal, jumlah tamu, dan anggaran Anda.",
-    "services": "Empat layanan sesuai kebutuhan Anda",
+    "services": "Pilih layanan yang sesuai dengan acara Anda",
     "details": {
       "buffet": "Prasmanan untuk acara dan rapat, lengkap dengan peralatan dan petugas penyajian.",
       "mealBox": "Nasi kotak untuk kantor, seminar, rombongan, dan pengiriman dalam jumlah banyak.",
@@ -198,12 +198,12 @@ const homeCopy={
   },
   "ar": {
     "title": "ضيافة ووجبات حلال في بانكوك",
-    "desc": "اطلب وجبات حلال للمكاتب والاجتماعات والفنادق والمجموعات المسلمة والفرق الرياضية في بانكوك. بوفيه ووجبات معلبة وطعام جاهز وصناديق وجبات خفيفة.",
+    "desc": "اطلب وجبات حلال للمكاتب والاجتماعات والفنادق والمجموعات المسلمة والفرق الرياضية في بانكوك. بوفيه ووجبات في علب وطعام جاهز وصناديق وجبات خفيفة.",
     "intro": "هل تخطط لغداء في المكتب أو مناسبة أو رحلة إلى تايلاند؟ نقدم وجبات حلال شهية ونساعدك في اختيار القائمة المناسبة لجدولك وعدد الضيوف وميزانيتك.",
-    "services": "أربع خدمات تناسب احتياجاتك",
+    "services": "اختر الخدمة الأنسب لمناسبتك",
     "details": {
       "buffet": "بوفيه للمناسبات والاجتماعات مع معدات التقديم وفريق الخدمة.",
-      "mealBox": "وجبات فردية معلبة للمكاتب والندوات والمجموعات والطلبات الجماعية.",
+      "mealBox": "وجبات فردية في علب للمكاتب والندوات والمجموعات والطلبات الجماعية.",
       "foodOnly": "طعام مطهو وجاهز للتوصيل للفنادق والفرق الرياضية والمجموعات التي لديها معدات تقديم الطعام.",
       "snackBox": "صناديق وجبات خفيفة وضيافة استراحة القهوة للاجتماعات والندوات والمناسبات."
     },

@@ -333,3 +333,23 @@ test('all five homepages link reciprocal localized homepages, and international 
   }
  }
 });
+
+test('customer-facing copy avoids system language and obsolete service sales on sitemap pages',()=>{
+ const urls=[...read('sitemap.xml').matchAll(/<loc>(https:\/\/eedhalal\.com\/[^<]*)<\/loc>/g)].map(m=>new URL(m[1]).pathname);
+ assert.ok(urls.length>=107);
+ const forbidden=/ราคาแสดงบนเว็บ|รายการที่ active|ชุดที่ราคาถูกที่สุดในระดับ|ยังไม่มีรายการที่เปิดขาย|ข้อมูลถูกดึงจากฐานข้อมูล|คำถามที่พบบ่อย about|เมนูที่เปิดขายอยู่|Covering Every Corner|halal certificate you can look up|อาหารชุด \(Set Menu\)|รับรองด้วยสอบถาม|previous previous document/i;
+ for(const p of urls){
+  const html=read(p==='/'?'index.html':p.slice(1));
+  const text=html.replace(/<script\b[\s\S]*?<\/script>/gi,' ').replace(/<style\b[\s\S]*?<\/style>/gi,' ').replace(/<!--[\s\S]*?-->/g,' ').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ');
+  assert.doesNotMatch(text,forbidden,p);
+  if(p.startsWith('/ar/'))assert.doesNotMatch(text,/وجبات (?:فردية )?معلبة|الوجبات الحلال المعلبة/,p);
+ }
+ for(const lang of ['', 'en/'])for(const area of ['donmueang','huaykwang','ladprao','latkrabang','rama3','sukhumvit','sathorn','silom']){
+  const html=read(lang+area+'.html');
+  const h1=html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/)?.[1].replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();
+  assert.ok(h1&&h1.length<=95,lang+area+' readable headline');
+ }
+ assert.ok(read('js/main.js').includes('อาหารฮาลาลพร้อมส่ง</a>'));
+});
+
+test('both article indexes render the shared navigation and language menu',()=>{for(const f of ['blog/index.html','en/blog/index.html']){const h=read(f);assert.match(h,/<div id="nav"><\/div>/);assert.doesNotMatch(h,/<div id="header"><\/div>/);}});

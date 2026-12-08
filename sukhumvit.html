@@ -160,13 +160,13 @@
 
   <style>
     /* ─── Trust Bar ─── */
-    .trust-bar {
+   .trust-bar {
       background: var(--primary);
       color: var(--white);
       padding: 0.65rem 1rem;
       overflow: hidden;
     }
-    .trust-bar-inner {
+   .trust-bar-inner {
       display: flex;
       align-items: center;
       justify-content: center;
@@ -175,7 +175,7 @@
       max-width: 1280px;
       margin: 0 auto;
     }
-    .trust-item {
+   .trust-item {
       display: inline-flex;
       align-items: center;
       gap: 0.4rem;
@@ -185,27 +185,27 @@
       white-space: nowrap;
       opacity: 0.92;
     }
-    .trust-item .trust-dot {
+   .trust-item .trust-dot {
       width: 5px;
       height: 5px;
       border-radius: 50%;
       background: var(--accent);
       flex-shrink: 0;
     }
-    .trust-divider {
+   .trust-divider {
       color: rgba(255,255,255,0.25);
       font-size: 0.7rem;
     }
 
     /* ─── Local Hero ─── */
-    .local-hero {
+   .local-hero {
       padding: 5rem 0 4rem;
       background:
         radial-gradient(circle at top left, rgba(200,151,58,0.1), transparent 40%),
         radial-gradient(circle at bottom right, rgba(29,107,62,0.1), transparent 35%),
         linear-gradient(180deg, var(--bg) 0%, var(--white) 70%);
     }
-    .local-hero-inner {
+   .local-hero-inner {
       max-width: 1280px;
       margin: 0 auto;
       padding: 0 1rem;
@@ -215,32 +215,32 @@
       align-items: center;
     }
     @media (max-width: 768px) {
-      .local-hero-inner { grid-template-columns: 1fr; gap: 2rem; }
+     .local-hero-inner { grid-template-columns: 1fr; gap: 2rem; }
     }
-    .local-hero-images {
+   .local-hero-images {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 0.85rem;
     }
-    .local-hero-img {
+   .local-hero-img {
       border-radius: var(--radius-lg);
       overflow: hidden;
       height: 200px;
     }
-    .local-hero-img img {
+   .local-hero-img img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
     }
-    .local-hero-img.tall {
+   .local-hero-img.tall {
       height: 260px;
       grid-row: span 2;
       align-self: stretch;
     }
 
     /* ─── Why Cards ─── */
-    .why-card {
+   .why-card {
       display: flex;
       gap: 1.25rem;
       align-items: flex-start;
@@ -250,11 +250,11 @@
       padding: 1.75rem;
       transition: all var(--transition);
     }
-    .why-card:hover {
+   .why-card:hover {
       box-shadow: var(--shadow-sm);
       border-color: rgba(200,151,58,0.25);
     }
-    .why-icon {
+   .why-icon {
       display: flex;
       align-items: center;
       justify-content: center;
@@ -265,11 +265,11 @@
       color: var(--primary);
       flex-shrink: 0;
     }
-    .why-title { font-size: 1rem; font-weight: 800; color: var(--primary); }
-    .why-desc { font-size: 0.83rem; line-height: 1.7; color: var(--text-muted); margin-top: 0.35rem; }
+   .why-title { font-size: 1rem; font-weight: 800; color: var(--primary); }
+   .why-desc { font-size: 0.83rem; line-height: 1.7; color: var(--text-muted); margin-top: 0.35rem; }
 
     /* ─── Menu Cards ─── */
-    .menu-card {
+   .menu-card {
       background: var(--white);
       border-radius: var(--radius-xl);
       overflow: hidden;
@@ -277,14 +277,14 @@
       box-shadow: var(--shadow-xs);
       border: 1px solid var(--border-light);
     }
-    .menu-card:hover {
+   .menu-card:hover {
       transform: translateY(-6px);
       box-shadow: var(--shadow-lg);
       border-color: rgba(200, 151, 58, 0.2);
     }
-    .menu-card-img { width: 100%; height: 280px; object-fit: cover; object-position: center 70%; }
-    .menu-card-body { padding: 1.5rem; }
-    .menu-card-tag {
+   .menu-card-img { width: 100%; height: 280px; object-fit: cover; object-position: center 70%; }
+   .menu-card-body { padding: 1.5rem; }
+   .menu-card-tag {
       display: inline-block;
       font-size: 0.6rem; font-weight: 800;
       letter-spacing: 0.22em; text-transform: uppercase;
@@ -293,9 +293,9 @@
       padding: 0.25rem 0.75rem;
       border-radius: 100px;
     }
-    .menu-card-name { font-size: 1.15rem; font-weight: 800; color: var(--primary); margin-top: 0.75rem; letter-spacing: -0.02em; line-height: 1.3; }
-    .menu-card-desc { font-size: 0.82rem; line-height: 1.7; color: var(--text-secondary); margin-top: 0.5rem; }
-    .menu-card .card-link { margin-top: 1rem; }
+   .menu-card-name { font-size: 1.15rem; font-weight: 800; color: var(--primary); margin-top: 0.75rem; letter-spacing: -0.02em; line-height: 1.3; }
+   .menu-card-desc { font-size: 0.82rem; line-height: 1.7; color: var(--text-secondary); margin-top: 0.5rem; }
+   .menu-card .card-link { margin-top: 1rem; }
   </style>
 -->
   <script type="application/ld+json">
@@ -443,10 +443,10 @@
           </div>
           <div class="section-label" style="margin-bottom:1rem">สุขุมวิท</div>
           <h1 style="font-size:2.6rem;font-weight:800;line-height:1.15;letter-spacing:-0.02em;color:var(--primary)">
-            ข้าวกล่องฮาลาลย่านสุขุมวิท<br>ส่งถึงออฟฟิศพร้อมใบเสนอราคา
+            ข้าวกล่องฮาลาลส่งถึงออฟฟิศย่านสุขุมวิท
           </h1>
           <p style="margin-top:1.5rem;font-size:1rem;line-height:1.85;color:var(--text-muted);max-width:38rem">
-            มีประชุมที่สุขุมวิทแล้วไม่รู้จะสั่งข้าวที่ไหนดีใช่ไหมครับ EED ส่งข้าวกล่องฮาลาลถึงออฟฟิศทั่วสุขุมวิท อโศก ทองหล่อ เอกมัย และพระโขนง — รวมถึงอาคารภิรัชทาวเวอร์ เอ็มดิสทริค และตึกออฟฟิศย่านอโศก-ทองหล่อ เริ่ม 65 บาท/กล่อง สั่งขั้นต่ำ 10 กล่อง แจ้งวันและจำนวนทาง LINE ทีมงานเช็ครอบและออกใบเสนอราคาให้ภายใน 15 นาที (เวลาทำการ)
+            ประชุมที่สุขุมวิทหรือจัดอาหารให้ทีมในออฟฟิศอยู่ใช่ไหมครับ? เราส่งข้าวกล่องฮาลาลถึงสุขุมวิท อโศก ทองหล่อ เอกมัย และพระโขนง เริ่ม 65 บาท/กล่อง ขั้นต่ำ 10 กล่อง บอกงบ วัน และสถานที่มา เราช่วยเลือกเมนูให้เหมาะกับงานครับ
           </p>
 
           <!-- Stats Row -->
@@ -497,7 +497,7 @@
       <div class="container">
         <div style="max-width:48rem;margin-bottom:3rem">
           <div class="section-label">พื้นที่ให้บริการ</div>
-          <h2 style="font-size:2rem;font-weight:800;line-height:1.2;margin-top:1.25rem">ครอบคลุมทุกจุดในย่านสุขุมวิท</h2>
+          <h2 style="font-size:2rem;font-weight:800;line-height:1.2;margin-top:1.25rem">พื้นที่ที่เราจัดส่งในย่านสุขุมวิท</h2>
           <p style="margin-top:1rem;font-size:0.92rem;line-height:1.8;color:var(--text-muted)">บอกวัน จำนวน และซอยที่ส่งมาได้เลย ทีมงานช่วยเช็กรอบส่งให้เหมาะกับอโศก ทองหล่อ เอกมัย และพระโขนง พร้อมออกใบเสนอราคาให้ภายใน 15 นาทีหลังทัก LINE (เวลาทำการ)</p>
         </div>
         <div class="grid-3" style="gap:1.25rem">
@@ -531,7 +531,7 @@
         <div style="display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:1.5rem;margin-bottom:3rem">
           <div style="max-width:42rem">
             <div class="section-label">เมนูยอดนิยม</div>
-            <h2 style="font-size:2rem;font-weight:800;line-height:1.2;margin-top:1rem">เมนูฮาลาลที่องค์กรย่านสุขุมวิทเลือกบ่อย</h2>
+            <h2 style="font-size:2rem;font-weight:800;line-height:1.2;margin-top:1rem">เมนูแนะนำสำหรับทีมงานย่านสุขุมวิท</h2>
             <p style="margin-top:1rem;font-size:0.92rem;line-height:1.8;color:var(--text-muted)">เหมาะกับออฟฟิศ โรงแรม และทีมงานที่ต้องการเมนูคุมเวลา ถ้าอยากเทียบตัวเลือกก่อน สั่งชุดนี้เป็นจุดเริ่มต้นได้เลย</p>
           </div>
           <a href="popular-menu.html" class="btn btn-outline">ดูข้าวกล่องฮาลาลทั้งหมด</a>
@@ -656,9 +656,9 @@
             </div>
             <div style="font-size:0.6rem;font-weight:800;letter-spacing:0.2em;text-transform:uppercase;color:var(--accent)">ความน่าเชื่อถือ</div>
             <div style="font-size:1.1rem;font-weight:800;color:var(--primary);margin-top:0.5rem">ใบรับรองฮาลาล</div>
-            <p style="font-size:0.85rem;line-height:1.7;color:var(--text-muted);margin-top:0.75rem">ดูใบรับรองฮาลาลจริง พร้อมข้อมูลขั้นตอนการรับรองและมาตรฐานที่เราปฏิบัติตามอย่างเคร่งครัด</p>
+            <p style="font-size:0.85rem;line-height:1.7;color:var(--text-muted);margin-top:0.75rem">ดูข้อมูลเอกสารฮาลาล และสอบถามเอกสารปัจจุบันกับทีมงานก่อนจองครับ</p>
             <div style="display:flex;align-items:center;gap:0.35rem;font-size:0.85rem;font-weight:800;color:var(--primary);margin-top:1.25rem">
-              ดูใบรับรองฮาลาล
+              ดูข้อมูลเอกสารฮาลาล
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
             </div>
           </a>
@@ -728,7 +728,7 @@
       </div>
     </section>
 
-  <aside class="cert-record-notice container" role="note" style="font-size:.85rem;padding:1rem 10px;margin:1rem auto;color:var(--text-muted);border-top:1px solid var(--border)">ใบรับรองฮาลาลที่แสดงบนเว็บไซต์เป็นข้อมูลเอกสารฉบับเดิม ติดต่อทีมงานเพื่อตรวจสอบเอกสารปัจจุบันก่อนจองครับ <a href="/halal-cert.html">ดูข้อมูลเอกสาร</a></aside></main>
+  <aside class="cert-record-notice container" role="note" style="font-size:.85rem;padding:1rem 10px;margin:1rem auto;color:var(--text-muted);border-top:1px solid var(--border)">หากงานของคุณต้องใช้เอกสารฮาลาล ทักมาคุยกับทีมงานก่อนจองได้ครับ (ข้อมูลใบรับรองฉบับเดิม เลขที่ 926/2568) <a href="/halal-cert.html">ดูข้อมูลเอกสาร</a></aside></main>
 
   <!-- BUSINESS-RULES:SERVICE-LINKS -->
 <nav class="service-discovery container" aria-label="เลือกบริการฮาลาล"><p>EED HALAL — ข้าวกล่องฮาลาลส่งออฟฟิศ และจัดเลี้ยงฮาลาลในกรุงเทพฯ</p><a href="/buffet.html">บุฟเฟต์ฮาลาล</a> · <a href="/corporate.html">ข้าวกล่องฮาลาล</a> · <a href="/food-only.html">Food Only — อาหารฮาลาลพร้อมส่ง</a> · <a href="/snack-box.html">Snack Box &amp; Coffee Break ฮาลาล</a></nav>

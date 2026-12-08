@@ -445,13 +445,13 @@
 </script>
 
   <style>
-    .trust-bar {
+   .trust-bar {
       background: linear-gradient(135deg, var(--primary) 0%, #1a7a45 100%);
       color: var(--white);
       padding: 0.6rem 1.25rem;
       overflow: hidden;
     }
-    .trust-bar-inner {
+   .trust-bar-inner {
       display: flex;
       align-items: center;
       justify-content: center;
@@ -460,7 +460,7 @@
       max-width: 1200px;
       margin: 0 auto;
     }
-    .trust-item {
+   .trust-item {
       display: inline-flex;
       align-items: center;
       gap: 0.45rem;
@@ -470,19 +470,19 @@
       white-space: nowrap;
       opacity: 0.92;
     }
-    .trust-item .trust-dot {
+   .trust-item .trust-dot {
       width: 5px;
       height: 5px;
       border-radius: 50%;
       background: var(--accent);
       flex-shrink: 0;
     }
-    .trust-divider {
+   .trust-divider {
       color: rgba(255,255,255,0.25);
       font-size: 0.7rem;
     }
 
-    .hero-home {
+   .hero-home {
       padding-top: 2.5rem;
       background:
         radial-gradient(ellipse at 15% 10%, rgba(200,151,58,0.1), transparent 45%),
@@ -490,14 +490,14 @@
         linear-gradient(180deg, var(--bg) 0%, var(--white) 100%);
       overflow: hidden;
     }
-    .hero-home .hero-grid { padding-top: 0; }
-    .hero-kicker-row {
+   .hero-home .hero-grid { padding-top: 0; }
+   .hero-kicker-row {
       display: flex;
       align-items: center;
       gap: 0.85rem;
       margin-bottom: 0.25rem;
     }
-    .hero-kicker-img {
+   .hero-kicker-img {
       width: 68px;
       height: 68px;
       border-radius: 18px;
@@ -508,7 +508,7 @@
       background: var(--white);
     }
 
-    .service-card {
+   .service-card {
       position: relative;
       border: 1px solid var(--border);
       border-radius: var(--radius-xl);
@@ -517,19 +517,19 @@
       transition: all var(--transition);
       overflow: hidden;
     }
-    .service-card::before {
+   .service-card::before {
       content: '';
       position: absolute;
       inset: 0;
       background: linear-gradient(135deg, transparent 60%, rgba(200,151,58,0.04) 100%);
       pointer-events: none;
     }
-    .service-card:hover {
+   .service-card:hover {
       transform: translateY(-4px);
       box-shadow: var(--shadow-md);
       border-color: rgba(29,107,62,0.15);
     }
-    .service-icon {
+   .service-icon {
       display: flex;
       align-items: center;
       justify-content: center;
@@ -540,7 +540,7 @@
       color: var(--primary);
       margin-bottom: 1.25rem;
     }
-    .service-tag {
+   .service-tag {
       display: inline-block;
       font-size: 0.6rem;
       font-weight: 900;
@@ -549,26 +549,26 @@
       color: var(--accent);
       margin-bottom: 0.5rem;
     }
-    .service-title {
+   .service-title {
       font-size: 1.25rem;
       font-weight: 800;
       color: var(--primary);
       line-height: 1.25;
       letter-spacing: -0.01em;
     }
-    .service-desc {
+   .service-desc {
       font-size: 0.88rem;
       line-height: 1.75;
       color: var(--text-muted);
       margin-top: 0.75rem;
     }
-    .service-list {
+   .service-list {
       margin-top: 1.25rem;
       display: flex;
       flex-direction: column;
       gap: 0.45rem;
     }
-    .service-list li {
+   .service-list li {
       display: flex;
       align-items: flex-start;
       gap: 0.5rem;
@@ -576,14 +576,14 @@
       line-height: 1.5;
       color: var(--text-muted);
     }
-    .service-list li::before {
+   .service-list li::before {
       content: '✓';
       color: var(--primary);
       font-weight: 900;
       flex-shrink: 0;
       margin-top: 0.05em;
     }
-    .service-cta {
+   .service-cta {
       display: inline-flex;
       align-items: center;
       gap: 0.4rem;
@@ -593,9 +593,9 @@
       margin-top: 1.75rem;
       transition: all var(--transition-fast);
     }
-    .service-cta:hover { gap: 0.6rem; opacity: 0.8; }
+   .service-cta:hover { gap: 0.6rem; opacity: 0.8; }
 
-    .why-card {
+   .why-card {
       display: flex;
       gap: 1.25rem;
       align-items: flex-start;
@@ -605,11 +605,11 @@
       padding: 1.75rem;
       transition: all var(--transition);
     }
-    .why-card:hover {
+   .why-card:hover {
       box-shadow: var(--shadow-sm);
       border-color: rgba(29,107,62,0.12);
     }
-    .why-icon {
+   .why-icon {
       display: flex;
       align-items: center;
       justify-content: center;
@@ -620,19 +620,19 @@
       color: var(--primary);
       flex-shrink: 0;
     }
-    .why-title {
+   .why-title {
       font-size: 1rem;
       font-weight: 800;
       color: var(--primary);
     }
-    .why-desc {
+   .why-desc {
       font-size: 0.83rem;
       line-height: 1.7;
       color: var(--text-muted);
       margin-top: 0.35rem;
     }
 
-    .menu-card {
+   .menu-card {
       background: var(--white);
       border-radius: var(--radius-xl);
       overflow: hidden;
@@ -640,21 +640,21 @@
       box-shadow: var(--shadow-xs);
       border: 1px solid var(--border-light);
     }
-    .menu-card:hover {
+   .menu-card:hover {
       transform: translateY(-6px);
       box-shadow: var(--shadow-lg);
       border-color: rgba(200, 151, 58, 0.2);
     }
-    .menu-card-img {
+   .menu-card-img {
       width: 100%;
       height: 280px;
       object-fit: cover;
       object-position: center 70%;
     }
-    .menu-card-body {
+   .menu-card-body {
       padding: 1.5rem;
     }
-    .menu-card-tag {
+   .menu-card-tag {
       display: inline-block;
       font-size: 0.6rem;
       font-weight: 800;
@@ -665,7 +665,7 @@
       padding: 0.25rem 0.75rem;
       border-radius: 100px;
     }
-    .menu-card-name {
+   .menu-card-name {
       font-size: 1.15rem;
       font-weight: 800;
       color: var(--primary);
@@ -673,45 +673,45 @@
       letter-spacing: -0.02em;
       line-height: 1.3;
     }
-    .menu-card-desc {
+   .menu-card-desc {
       font-size: 0.82rem;
       line-height: 1.7;
       color: var(--text-secondary);
       margin-top: 0.5rem;
     }
-    .menu-card .card-link {
+   .menu-card .card-link {
       margin-top: 1rem;
     }
 
-    .review-card {
+   .review-card {
       border: 1px solid var(--border);
       border-radius: var(--radius-xl);
       background: var(--white);
       padding: 1.75rem;
       transition: all var(--transition);
     }
-    .review-card:hover {
+   .review-card:hover {
       border-color: rgba(29,107,62,0.12);
       box-shadow: var(--shadow-xs);
     }
-    .review-stars {
+   .review-stars {
       color: var(--accent);
       font-size: 0.9rem;
       letter-spacing: 0.1em;
     }
-    .review-text {
+   .review-text {
       font-size: 0.9rem;
       line-height: 1.75;
       color: var(--text-muted);
       margin-top: 0.75rem;
     }
-    .review-author {
+   .review-author {
       margin-top: 1.25rem;
       font-size: 0.78rem;
       font-weight: 800;
       color: var(--primary);
     }
-    .review-role {
+   .review-role {
       font-size: 0.72rem;
       color: var(--text-muted);
       font-weight: 600;
@@ -736,7 +736,7 @@
 
   <main id="main-content">
     <section class="hm-hero hm-v2-hero" aria-label="บริการอาหารและจัดเลี้ยงฮาลาล"><div class="hm-wrap hm-hero-grid"><div class="hm-hero-copy"><p class="hm-eyebrow">EED HALAL · BANGKOK</p><h1>ข้าวกล่องและจัดเลี้ยงฮาลาล<br>ในกรุงเทพฯ</h1><p class="hm-intro">ข้าวกล่องฮาลาลส่งออฟฟิศ ประชุม สัมมนา และอาหารพนักงาน พร้อมบริการจัดเลี้ยงสำหรับองค์กร ทีมกีฬา และกรุ๊ปเดินทางมุสลิมจากต่างประเทศ 4 รูปแบบบริการ ดูแลครบตามจำนวนและงบของคุณ</p><div class="hm-actions"><a class="hm-btn hm-btn-green" href="#services">เลือกบริการทั้ง 4 กลุ่ม <span aria-hidden="true">→</span></a><a class="hm-btn hm-btn-outline" href="catering-brief.html">ขอใบเสนอราคา</a></div><p class="hm-note">จัดส่งทั่วกรุงเทพฯ · ออกใบเสนอราคาและใบเสร็จรับเงินได้</p><a class="hm-link" href="popular-menu.html">ดูเมนูข้าวกล่อง เริ่ม 65 บาท</a> <span aria-hidden="true">·</span> <a class="hm-link" href="tel:+66988715179" data-track-event="lead_phone_click" data-track-section="hm_hero">โทร 098-871-5179</a></div><figure class="hm-figure hm-hero-figure"><img src="/img/buffet-hero-setup.jpg" alt="ไลน์อาหารบุฟเฟต์ฮาลาล EED HALAL สำหรับงานจัดเลี้ยงในกรุงเทพฯ" width="640" height="960" loading="eager" fetchpriority="high"><figcaption>ตัวอย่างไลน์อาหารบุฟเฟต์ของเรา · EED HALAL</figcaption></figure></div></section>
-<p class="hm-wrap" style="font-size:.85rem"><a href="/halal-cert.html">ตรวจสอบข้อมูลใบรับรองฮาลาล เลขที่ 926/2568</a></p>
+<p class="hm-wrap" style="font-size:.85rem"><a href="/halal-cert.html">ข้อมูลเอกสารฮาลาลสำหรับลูกค้า</a></p>
 <section class="hm-v2-audiences" aria-label="เลือกบริการตามกลุ่มลูกค้า"><div class="hm-wrap hm-audience-grid"><article class="hm-audience-card"><p class="hm-eyebrow">สำหรับลูกค้าในไทย</p><h2>ข้าวกล่องสำหรับออฟฟิศและประชุม</h2><p>อาหารพนักงาน สัมมนา และงานองค์กร เริ่ม 65 บาท/กล่อง ขั้นต่ำ 10 กล่อง สั่งสำหรับทีมได้ตามวันและสถานที่</p><a class="hm-btn hm-btn-green" href="/popular-menu.html">ดูเมนูข้าวกล่อง <span aria-hidden="true">→</span></a> <a class="hm-link" href="/corporate.html">ข้อมูลสำหรับองค์กร</a></article><article class="hm-audience-card"><p class="hm-eyebrow">สำหรับกรุ๊ปต่างประเทศ</p><h2>กรุ๊ปมุสลิมและทีมกีฬาที่มาไทย</h2><p>วางแผนอาหารฮาลาลสำหรับโรงแรม โปรแกรมเดินทางหลายวัน และการแข่งขันกีฬา ขอราคาตามเมนูและรอบส่ง</p><a class="hm-btn hm-btn-green" href="/food-only.html">ดูบริการอาหารพร้อมส่ง <span aria-hidden="true">→</span></a> <a class="hm-link" href="/catering-brief.html">ขอใบเสนอราคา</a><p><a class="hm-link" href="/sports-team-catering.html">ดูงานจริง: วางแผนอาหาร 14 วันให้ทีมฟุตบอลเยาวชนจากสิงคโปร์ →</a></p></article></div></section>
 <section class="section v2-int-home"><div class="container"><h2>ลูกค้าต่างชาติ อ่านบริการอาหารพร้อมส่งในภาษาของคุณ</h2><nav class="v2-language-list" aria-label="Food Only languages"><a href="/food-only.html" lang="th" hreflang="th">ไทย</a><a href="/en/food-only.html" lang="en" hreflang="en">English</a><a href="/ms/food-only.html" lang="ms" hreflang="ms">Bahasa Melayu</a><a href="/id/food-only.html" lang="id" hreflang="id">Bahasa Indonesia</a><a href="/ar/food-only.html" lang="ar" hreflang="ar">العربية</a></nav></div></section>
 <!-- BUSINESS-RULES:CATERING -->

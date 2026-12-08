@@ -301,13 +301,13 @@
 
   <style>
     /* ─── Hero Stats Strip ─── */
-    .faq-stat-strip {
+   .faq-stat-strip {
       display: flex;
       flex-wrap: wrap;
       gap: 0.75rem 2rem;
       margin-top: 2rem;
     }
-    .faq-stat-item {
+   .faq-stat-item {
       display: flex;
       align-items: center;
       gap: 0.55rem;
@@ -315,7 +315,7 @@
       font-weight: 800;
       color: var(--text-secondary);
     }
-    .faq-stat-item .dot {
+   .faq-stat-item .dot {
       width: 7px;
       height: 7px;
       border-radius: 50%;
@@ -324,7 +324,7 @@
     }
 
     /* ─── FAQ List ─── */
-    .faq-list {
+   .faq-list {
       display: flex;
       flex-direction: column;
       gap: 0;
@@ -332,14 +332,14 @@
       border-radius: var(--radius-xl);
       overflow: hidden;
     }
-    .faq-item {
+   .faq-item {
       border-bottom: 1px solid var(--border);
       transition: background var(--transition);
     }
-    .faq-item:last-child {
+   .faq-item:last-child {
       border-bottom: none;
     }
-    .faq-question {
+   .faq-question {
       width: 100%;
       text-align: left;
       background: var(--white);
@@ -356,18 +356,18 @@
       transition: background var(--transition);
       line-height: 1.4;
     }
-    .faq-question:hover {
+   .faq-question:hover {
       background: var(--bg);
     }
-    .faq-item.open .faq-question {
+   .faq-item.open .faq-question {
       background: var(--primary-soft);
     }
-    .faq-question .faq-q-left {
+   .faq-question .faq-q-left {
       display: flex;
       align-items: flex-start;
       gap: 1rem;
     }
-    .faq-q-num {
+   .faq-q-num {
       font-size: 0.65rem;
       font-weight: 800;
       letter-spacing: 0.15em;
@@ -379,31 +379,31 @@
       flex-shrink: 0;
       margin-top: 0.1em;
     }
-    .arrow {
+   .arrow {
       font-size: 0.75rem;
       opacity: 0.45;
       transition: transform var(--transition);
       flex-shrink: 0;
     }
-    .faq-item.open .arrow {
+   .faq-item.open .arrow {
       transform: rotate(180deg);
       opacity: 0.7;
     }
-    .faq-answer {
+   .faq-answer {
       display: none;
       padding: 0 2rem 1.75rem 2rem;
       background: var(--primary-soft);
     }
-    .faq-item.open .faq-answer {
+   .faq-item.open .faq-answer {
       display: block;
     }
-    .faq-answer p {
+   .faq-answer p {
       font-size: 0.95rem;
       line-height: 1.9;
       color: var(--text-muted);
       padding-left: 2.65rem;
     }
-    .faq-answer .answer-tag {
+   .faq-answer .answer-tag {
       display: inline-block;
       font-size: 0.7rem;
       font-weight: 800;
@@ -416,7 +416,7 @@
       margin-bottom: 0.65rem;
       margin-left: 2.65rem;
     }
-    .faq-answer .cta-inline {
+   .faq-answer .cta-inline {
       display: inline-flex;
       align-items: center;
       gap: 0.4rem;
@@ -428,10 +428,10 @@
       text-decoration: none;
       transition: all var(--transition);
     }
-    .faq-answer .cta-inline:hover { opacity: 0.65; }
+   .faq-answer .cta-inline:hover { opacity: 0.65; }
 
     /* ─── Highlight box ─── */
-    .faq-highlight {
+   .faq-highlight {
       display: flex;
       align-items: flex-start;
       gap: 0.85rem;
@@ -442,7 +442,7 @@
       margin-top: 1rem;
       margin-left: 2.65rem;
     }
-    .faq-highlight-icon {
+   .faq-highlight-icon {
       width: 32px;
       height: 32px;
       background: var(--primary);
@@ -452,13 +452,13 @@
       justify-content: center;
       flex-shrink: 0;
     }
-    .faq-highlight-text {
+   .faq-highlight-text {
       font-size: 0.85rem;
       font-weight: 800;
       color: var(--primary);
       line-height: 1.55;
     }
-    .faq-highlight-sub {
+   .faq-highlight-sub {
       font-size: 0.78rem;
       color: var(--text-muted);
       font-weight: 500;
@@ -467,14 +467,14 @@
     }
 
     /* ─── Image Gallery Inside Answer ─── */
-    .faq-img-row {
+   .faq-img-row {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 0.75rem;
       margin-top: 1.25rem;
       margin-left: 2.65rem;
     }
-    .faq-img-row img {
+   .faq-img-row img {
       width: 100%;
       border-radius: var(--radius-lg);
       aspect-ratio: 4/3;
@@ -483,7 +483,7 @@
     }
 
     /* ─── Trust Banner ─── */
-    .faq-cert-banner {
+   .faq-cert-banner {
       display: flex;
       flex-wrap: wrap;
       gap: 1rem;
@@ -494,12 +494,12 @@
       padding: 1.75rem 2rem;
       margin-bottom: 3.5rem;
     }
-    .faq-cert-banner-left {
+   .faq-cert-banner-left {
       display: flex;
       align-items: center;
       gap: 1.25rem;
     }
-    .faq-cert-icon {
+   .faq-cert-icon {
       width: 52px;
       height: 52px;
       border-radius: 50%;
@@ -510,30 +510,30 @@
       justify-content: center;
       flex-shrink: 0;
     }
-    .faq-cert-label {
+   .faq-cert-label {
       font-size: 0.65rem;
       font-weight: 800;
       letter-spacing: 0.2em;
       text-transform: uppercase;
       color: var(--accent);
     }
-    .faq-cert-num {
+   .faq-cert-num {
       font-size: 1.3rem;
       font-weight: 800;
       color: var(--white);
       margin-top: 0.2rem;
     }
-    .faq-cert-sub {
+   .faq-cert-sub {
       font-size: 0.78rem;
       color: rgba(255,255,255,0.65);
       margin-top: 0.15rem;
     }
-    .faq-cert-tags {
+   .faq-cert-tags {
       display: flex;
       flex-wrap: wrap;
       gap: 0.5rem;
     }
-    .faq-cert-tag {
+   .faq-cert-tag {
       display: inline-flex;
       align-items: center;
       gap: 0.4rem;
@@ -545,7 +545,7 @@
       border-radius: 999px;
       padding: 0.35rem 0.85rem;
     }
-    .faq-cert-tag-dot {
+   .faq-cert-tag-dot {
       width: 5px;
       height: 5px;
       border-radius: 50%;
@@ -553,23 +553,23 @@
     }
 
     /* ─── Sidebar quick links ─── */
-    .faq-layout {
+   .faq-layout {
       display: grid;
       grid-template-columns: 1fr 300px;
       gap: 3rem;
       align-items: flex-start;
     }
-    .faq-sidebar {
+   .faq-sidebar {
       position: sticky;
       top: 88px;
     }
-    .faq-sidebar-card {
+   .faq-sidebar-card {
       border: 1px solid var(--border);
       border-radius: var(--radius-xl);
       background: var(--white);
       overflow: hidden;
     }
-    .faq-sidebar-header {
+   .faq-sidebar-header {
       background: var(--primary);
       padding: 1.25rem 1.5rem;
       font-size: 0.75rem;
@@ -578,10 +578,10 @@
       text-transform: uppercase;
       color: var(--accent);
     }
-    .faq-sidebar-links {
+   .faq-sidebar-links {
       padding: 1rem 0;
     }
-    .faq-sidebar-link {
+   .faq-sidebar-link {
       display: flex;
       align-items: flex-start;
       gap: 0.65rem;
@@ -593,10 +593,10 @@
       transition: background var(--transition);
       line-height: 1.4;
     }
-    .faq-sidebar-link:hover {
+   .faq-sidebar-link:hover {
       background: var(--bg);
     }
-    .faq-sidebar-link .link-num {
+   .faq-sidebar-link .link-num {
       font-size: 0.62rem;
       font-weight: 800;
       color: var(--accent);
@@ -607,18 +607,18 @@
       flex-shrink: 0;
       margin-top: 0.1em;
     }
-    .faq-sidebar-cta {
+   .faq-sidebar-cta {
       padding: 1.25rem 1.5rem;
       border-top: 1px solid var(--border);
     }
 
     /* ─── Related Section ─── */
-    .related-grid {
+   .related-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 1.25rem;
     }
-    .related-card {
+   .related-card {
       border: 1px solid var(--border);
       border-radius: var(--radius-xl);
       background: var(--white);
@@ -629,12 +629,12 @@
       gap: 1rem;
       transition: all var(--transition);
     }
-    .related-card:hover {
+   .related-card:hover {
       box-shadow: var(--shadow-sm);
       border-color: rgba(200,151,58,0.35);
       transform: translateY(-3px);
     }
-    .related-card-icon {
+   .related-card-icon {
       width: 44px;
       height: 44px;
       background: var(--primary-soft);
@@ -644,27 +644,27 @@
       justify-content: center;
       color: var(--primary);
     }
-    .related-card-tag {
+   .related-card-tag {
       font-size: 0.62rem;
       font-weight: 800;
       letter-spacing: 0.18em;
       text-transform: uppercase;
       color: var(--accent);
     }
-    .related-card-title {
+   .related-card-title {
       font-size: 1rem;
       font-weight: 800;
       color: var(--primary);
       line-height: 1.3;
       margin-top: 0.35rem;
     }
-    .related-card-desc {
+   .related-card-desc {
       font-size: 0.82rem;
       line-height: 1.7;
       color: var(--text-muted);
       margin-top: 0.4rem;
     }
-    .related-card-cta {
+   .related-card-cta {
       display: inline-flex;
       align-items: center;
       gap: 0.35rem;
@@ -675,19 +675,19 @@
     }
 
     @media (max-width: 900px) {
-      .faq-layout { grid-template-columns: 1fr; }
-      .faq-sidebar { position: static; }
+     .faq-layout { grid-template-columns: 1fr; }
+     .faq-sidebar { position: static; }
     }
     @media (max-width: 640px) {
-      .faq-question { padding: 1.25rem 1.25rem; font-size: 0.95rem; }
-      .faq-answer { padding: 0 1.25rem 1.5rem; }
-      .faq-answer p { padding-left: 0; }
-      .faq-answer .answer-tag { margin-left: 0; }
-      .faq-answer .cta-inline { margin-left: 0; }
-      .faq-highlight { margin-left: 0; }
-      .faq-img-row { margin-left: 0; grid-template-columns: repeat(2, 1fr); }
-      .faq-cert-banner { flex-direction: column; }
-      .related-grid { grid-template-columns: 1fr; }
+     .faq-question { padding: 1.25rem 1.25rem; font-size: 0.95rem; }
+     .faq-answer { padding: 0 1.25rem 1.5rem; }
+     .faq-answer p { padding-left: 0; }
+     .faq-answer .answer-tag { margin-left: 0; }
+     .faq-answer .cta-inline { margin-left: 0; }
+     .faq-highlight { margin-left: 0; }
+     .faq-img-row { margin-left: 0; grid-template-columns: repeat(2, 1fr); }
+     .faq-cert-banner { flex-direction: column; }
+     .related-grid { grid-template-columns: 1fr; }
     }
   </style>
 <link rel="alternate" hreflang="th" href="https://eedhalal.com/faq.html">
@@ -809,7 +809,7 @@
                       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
                     </div>
                     <div>
-                      <div class="faq-highlight-text">Get a free copy of the halal certificate instantly</div>
+                      <div class="faq-highlight-text">Ask us about current halal documentation</div>
                       <div class="faq-highlight-sub">Message us on LINE to receive a copy for your company documents — no charge</div>
                     </div>
                   </div>
@@ -818,7 +818,7 @@
                     <img src="../img/HALAL.jpg" alt="Halal logo" width="300" height="225" loading="lazy">
                   </div>
                   <a href="halal-cert.html" class="cta-inline">
-                    View halal certificate details
+                    View halal document information details
                     <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
                   </a>
                 </div>
@@ -1373,7 +1373,7 @@ Please contact our team for a delivery quote with your delivery location and ord
                   <div style="font-size:1rem;font-weight:800;color:var(--primary)">926/2568</div>
                 </div>
               </div>
-              <p style="font-size:0.78rem;line-height:1.65;color:var(--text-muted)">Verifiable at every step. Free certificate copy for your corporate documentation.</p>
+              <p style="font-size:0.78rem;line-height:1.65;color:var(--text-muted)">Ask our team about current halal documentation before booking.</p>
               <a href="contact.html" style="display:inline-flex;align-items:center;gap:0.35rem;font-size:0.8rem;font-weight:800;color:var(--primary);margin-top:0.85rem;text-decoration:none;transition:all var(--transition)" onmouseover="this.style.opacity=0.65" onmouseout="this.style.opacity=1">
                 Request certificate copy
                 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
@@ -1574,7 +1574,7 @@ Please contact our team for a delivery quote with your delivery location and ord
       </div>
     </section>
 
-  <aside class="cert-record-notice container" role="note" style="font-size:.85rem;padding:1rem 10px;margin:1rem auto;color:var(--text-muted);border-top:1px solid var(--border)">The halal certificate shown on this site is a previous document. Please contact us to confirm current documentation before booking. <a href="/en/halal-cert.html">Certificate information</a></aside></main>
+  <aside class="cert-record-notice container" role="note" style="font-size:.85rem;padding:1rem 10px;margin:1rem auto;color:var(--text-muted);border-top:1px solid var(--border)">Need halal documentation for your event? Ask our team before you book. The certificate shown here is the previous document, no. 926/2568. <a href="/en/halal-cert.html">Certificate information</a></aside></main>
 
   <!-- BUSINESS-RULES:SERVICE-LINKS -->
 <nav class="service-discovery container" aria-label="Explore halal services"><p>Halal catering and office meal-box delivery in Bangkok for local businesses and international groups</p><a href="/en/buffet.html">Halal Buffet</a> · <a href="/en/corporate.html">Halal Meal Boxes</a> · <a href="/en/food-only.html">Halal Food Only</a> · <a href="/en/snack-box.html">Halal Snack Box &amp; Coffee Break</a></nav>

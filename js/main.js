@@ -852,7 +852,7 @@
         <div class="nav-dropdown-menu">\
           <a href="' + BUFFET_PATH + '" class="nav-dropdown-item">\u0e1a\u0e38\u0e1f\u0e40\u0e1f\u0e48\u0e15\u0e4c</a>\
           <a href="' + CORPORATE_PATH + '" class="nav-dropdown-item">ข้าวกล่องฮาลาล</a>\
-          <a href="' + FOOD_ONLY_PATH + '" class="nav-dropdown-item">Food Only</a>\
+          <a href="' + FOOD_ONLY_PATH + '" class="nav-dropdown-item">อาหารฮาลาลพร้อมส่ง</a>\
           <a href="' + SNACK_BOX_PATH + '" class="nav-dropdown-item">Snack Box</a>\
         </div>\
       </div>\
@@ -890,7 +890,7 @@
         <div class="mobile-dropdown-menu" id="mobileServicesMenu">\
           <a href="' + BUFFET_PATH + '" class="mobile-dropdown-item">\u0e1a\u0e38\u0e1f\u0e40\u0e1f\u0e48\u0e15\u0e4c</a>\
           <a href="' + CORPORATE_PATH + '" class="mobile-dropdown-item">ข้าวกล่องฮาลาล</a>\
-          <a href="' + FOOD_ONLY_PATH + '" class="mobile-dropdown-item">Food Only</a>\
+          <a href="' + FOOD_ONLY_PATH + '" class="mobile-dropdown-item">อาหารฮาลาลพร้อมส่ง</a>\
           <a href="' + SNACK_BOX_PATH + '" class="mobile-dropdown-item">Snack Box</a>\
         </div>\
       </div>\
@@ -1004,7 +1004,7 @@
         </div>\
       </a>\
       <a href="' + PHONE_HREF + '" class="footer-phone" style="margin-top:0.75rem" data-track-event="lead_phone_click" data-track-section="footer" data-track-source="site_footer">' + PHONE_DISPLAY + '</a>\
-      <p class="footer-cert-text">\u0e2e\u0e32\u0e25\u0e32\u0e25\u0e40\u0e0b\u0e2d\u0e23\u0e4c\u0e15 | \u0e2d\u0e2d\u0e01\u0e43\u0e1a\u0e40\u0e2a\u0e23\u0e47\u0e08\u0e23\u0e31\u0e1a\u0e40\u0e07\u0e34\u0e19\u0e44\u0e14\u0e49</p>\
+      <p class="footer-cert-text">อาหารฮาลาล | \u0e2d\u0e2d\u0e01\u0e43\u0e1a\u0e40\u0e2a\u0e23\u0e47\u0e08\u0e23\u0e31\u0e1a\u0e40\u0e07\u0e34\u0e19\u0e44\u0e14\u0e49</p>\
     </div>\
     <div>\
       <div class="footer-heading">\u0e2b\u0e19\u0e49\u0e32\u0e40\u0e27\u0e47\u0e1a</div>\
@@ -1018,7 +1018,7 @@
         <a href="' + SNACK_BOX_PATH + '">\u0e02\u0e2d\u0e07\u0e27\u0e48\u0e32\u0e07 Snack Box</a>\
         <a href="' + CATERING_PATH + '">\u0e1a\u0e23\u0e34\u0e01\u0e32\u0e23\u0e08\u0e31\u0e14\u0e40\u0e25\u0e35\u0e49\u0e22\u0e07</a>\
         <a href="' + BUFFET_PATH + '">\u0e1a\u0e38\u0e1f\u0e40\u0e1f\u0e15\u0e4c\u0e2e\u0e32\u0e25\u0e32\u0e25</a>\
-      <a href="' + FOOD_ONLY_PATH + '">Food Only</a>\
+      <a href="' + FOOD_ONLY_PATH + '">อาหารฮาลาลพร้อมส่ง</a>\
         <a href="' + LIVE_COOKING_PATH + '">Live Cooking Station</a>\
         <a href="' + CORPORATE_PATH + '">\u0e2d\u0e2d\u0e40\u0e14\u0e2d\u0e23\u0e4c\u0e2d\u0e07\u0e04\u0e4c\u0e01\u0e23</a>\
         <a href="' + CONTACT_PATH + '">\u0e15\u0e34\u0e14\u0e15\u0e48\u0e2d</a>\
@@ -1062,9 +1062,9 @@
     </div>\
   </div>\
   <div class="footer-bottom">\
-    <p class="footer-copy">&copy; 2024 EED HALAL. \u0e2e\u0e32\u0e25\u0e32\u0e25\u0e40\u0e0b\u0e2d\u0e23\u0e4c\u0e15</p>\
+    <p class="footer-copy">&copy; 2024 EED HALAL. อาหารฮาลาล</p>\
     <div class="footer-tags">\
-      <span>Halal certificate record: 926/2568</span>\
+      <span>ข้อมูลใบรับรองฉบับเดิม: 926/2568</span>\
       <span>\u0e22\u0e2d\u0e14\u0e19\u0e34\u0e22\u0e21</span>\
       <span>Grilled</span>\
     </div>\

@@ -123,7 +123,7 @@ export const caseCopy={
     "menuNote": "Ini beberapa contoh daripada pelan menu pasukan ini. Beritahu kami apa yang disukai pasukan anda atau apa yang ingin anda ubah.",
     "planTitle": "Anda juga akan membawa pasukan ke Thailand?",
     "plan": "Tak perlu fikirkan setiap hidangan sendiri. Beritahu kami bilangan peserta, tarikh, lokasi dan waktu penghantaran, tahap kepedasan serta keperluan pemakanan. Kami akan membantu merancang menu dan menyediakan sebut harga.",
-    "scope": "Sudah ada tempat dan peralatan sendiri? Pilih Food Only. Kami sediakan makanan seperti yang dipersetujui tanpa peralatan bufet atau petugas hidangan di lokasi.",
+    "scope": "Sudah ada tempat dan peralatan sendiri? Pilih Food Only. Kami sediakan hidangan mengikut pesanan anda, tanpa peralatan bufet atau petugas penyajian di lokasi.",
     "cta": "Dapatkan sebut harga untuk pasukan anda",
     "food": "Lihat perkhidmatan penghantaran makanan",
     "menuLink": "Lihat menu nasi kotak halal",
