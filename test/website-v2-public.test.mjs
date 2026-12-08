@@ -224,3 +224,48 @@ test('analytics sanitizes URL payloads and enables tracking for international he
   assert.match(src,/initInternationalHeader\(\);\s*initTracking\(\);/);
   assert.match(src,/emitTrackingEvent\('quote_form_open'/);
 });
+test('GA4 blocks collection until consent and removes direct personal metadata',()=>{
+  const src=read('js/main.js');
+  const code=src.slice(src.indexOf('  function emitTrackingEvent('),src.indexOf('  function initMetaPixel('))+
+    src.slice(src.indexOf('  function initGoogleTag()'),src.indexOf('  function initTracking()'));
+  const calls=[],loaded=[],layers=[],stored=new Map();
+  const window={location:{protocol:'https:',hostname:'eedhalal.com'},localStorage:{getItem:k=>stored.get(k),setItem:(k,v)=>stored.set(k,v)},gtag:(...args)=>calls.push(args)};
+  const scope={window,document:{documentElement:{lang:'ar'},cookie:''},TRACKING_CONFIG:{ga4MeasurementId:'G-MDKMDGSRZ8'},TRACKING_STATE:{analyticsAllowed:false,ga4Started:false,pageViewSent:false},
+    buildTrackingParams:x=>({...x,page_location:'https://eedhalal.com/ar/food-only.html'}),safePageLocation:()=> 'https://eedhalal.com/ar/food-only.html',
+    safePageReferrer:()=> 'https://example.com',loadScriptOnce:(...args)=>loaded.push(args), pushDataLayer:(...args)=>layers.push(args)};
+  vm.runInNewContext(code,scope);
+  scope.initGoogleTag();
+  scope.trackQuoteEvent('quote_form_start','mealBox','ar','line');
+  assert.equal(loaded.length,0); assert.equal(calls.length,0);
+  scope.setAnalyticsChoice('denied',true);
+  assert.equal(window['ga-disable-G-MDKMDGSRZ8'],true);
+  assert.equal(loaded.length,0); assert.equal(calls.length,0);
+  scope.setAnalyticsChoice('granted',true);
+  assert.equal(window['ga-disable-G-MDKMDGSRZ8'],false);
+  assert.equal(loaded.length,1); assert.match(loaded[0][0],/gtag\/js\?id=G-MDKMDGSRZ8$/);
+  assert.equal(calls[0][0],'consent'); assert.equal(calls[0][1],'default'); assert.equal(calls[0][2].analytics_storage,'denied');
+  assert.equal(calls[1][2].analytics_storage,'granted'); assert.equal(calls[1][2].ad_storage,'denied');
+  assert.equal(calls.find(x=>x[0]==='config')[2].send_page_view,false);
+  scope.trackQuoteEvent('quote_form_submit_intent','private customer','private name','private channel');
+  const q=calls.find(x=>x[1]==='quote_form_submit_intent')[2];
+  assert.equal(q.service_group,'unspecified');assert.equal(q.contact_channel,'unspecified');assert.equal(q.site_language,'ar');
+  scope.emitTrackingEvent('lead_line_click',{link_text:'private message',cta_text:'private name',link_url:'line'});
+  const lead=calls.find(x=>x[1]==='lead_line_click')[2];
+  assert.equal(lead.link_text,undefined);assert.equal(lead.cta_text,undefined);assert.equal(lead.send_to,'G-MDKMDGSRZ8');
+  scope.setAnalyticsChoice('denied',true);
+  const count=calls.length;scope.trackQuoteEvent('quote_form_submit_intent','mealBox','ar','line');
+  assert.equal(calls.length,count);
+  scope.setAnalyticsChoice('granted',true);
+  assert.equal(loaded.length,1);
+  assert.equal(calls.filter(x=>x[1]==='page_view').length,1);
+  assert.equal(stored.get('eedhalal_analytics_consent_v1'),'granted');
+  assert.doesNotMatch(JSON.stringify(calls),/private name|private customer|private channel|private message/);
+});
+test('GA4 config and privacy notice are present, including localized consent copy',()=>{
+  assert.match(read('js/tracking-config.js'),/ga4MeasurementId: 'G-MDKMDGSRZ8'/);
+  for(const locale of ['th','en','ms','id','ar']) assert.match(read('js/main.js'),new RegExp('    '+locale+': \\{ message:'));
+  for(const p of ['privacy.html','en/privacy.html']) {
+    assert.match(read(p),/id="analytics"/);
+    assert.match(read(p),/https:\/\/policies.google.com\/technologies\/partner-sites/);
+  }
+});

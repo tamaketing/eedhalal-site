@@ -174,7 +174,10 @@
   var TRACKING_CONFIG = getTrackingConfig();
   var TRACKING_STATE = {
     initialized: false,
-    clickListenerAttached: false
+    clickListenerAttached: false,
+    analyticsAllowed: false,
+    ga4Started: false,
+    pageViewSent: false
   };
 
   function getTrackingConfig() {
@@ -294,6 +297,7 @@
       page_path: window.location.pathname,
       page_category: getPageCategory(),
       site_name: 'EED HALAL',
+      site_language: analyticsLanguage(),
       lp_slug: landingPage.lp_slug,
       lp_audience: landingPage.lp_audience,
       lp_intent: landingPage.lp_intent
@@ -331,38 +335,15 @@
   }
 
   function emitTrackingEvent(eventName, extra) {
+    if (!TRACKING_STATE.analyticsAllowed || !TRACKING_STATE.ga4Started || typeof window.gtag !== 'function') return;
+    if (!/^[a-z][a-z0-9_]{0,39}$/.test(eventName)) return;
     var params = buildTrackingParams(extra);
-    var metaEventName = getMetaEventName(eventName);
-    var googleAdsSendTo = hasValue(TRACKING_CONFIG.googleAdsConversionId) && hasValue(TRACKING_CONFIG.googleAdsConversionLabel) ? TRACKING_CONFIG.googleAdsConversionId + '/' + TRACKING_CONFIG.googleAdsConversionLabel : '';
-
+    // Never forward free-form link text, entered values, full URLs or message contents.
+    delete params.link_text;
+    delete params.cta_text;
+    params.send_to = TRACKING_CONFIG.ga4MeasurementId;
     pushDataLayer(eventName, params);
-
-    if (typeof window.gtag === 'function') {
-      window.gtag('event', eventName, params);
-      if (isLeadEvent(eventName) && hasValue(googleAdsSendTo)) {
-        window.gtag('event', 'conversion', {
-          send_to: googleAdsSendTo,
-          value: 1,
-          currency: 'THB',
-          event_category: 'lead',
-          event_label: eventName,
-          page_location: params.page_location,
-          page_path: params.page_path
-        });
-      }
-    }
-
-    if (typeof window.fbq === 'function') {
-      if (metaEventName) {
-        if (metaEventName === 'PageView') {
-          window.fbq('track', metaEventName);
-        } else {
-          window.fbq('track', metaEventName, params);
-        }
-      } else {
-        window.fbq('trackCustom', eventName, params);
-      }
-    }
+    window.gtag('event', eventName, params);
   }
 
   function initMetaPixel() {
@@ -390,36 +371,183 @@
   }
 
   function initGoogleTag() {
-    var googleId = TRACKING_CONFIG.ga4MeasurementId || TRACKING_CONFIG.googleAdsConversionId;
+    var googleId = TRACKING_CONFIG.ga4MeasurementId;
+    if (!TRACKING_STATE.analyticsAllowed || !analyticsProduction() || !/^G-[A-Z0-9]+$/.test(googleId)) return;
 
-    if (!hasValue(googleId)) return;
-
+    if (TRACKING_STATE.ga4Started) {
+      window.gtag('consent', 'update', analyticsConsentParams(true));
+      return;
+    }
+    window.dataLayer = window.dataLayer || [];
     if (typeof window.gtag !== 'function') {
-      window.dataLayer = window.dataLayer || [];
-      window.gtag = function() {
-        window.dataLayer.push(arguments);
-      };
+      window.gtag = function() { window.dataLayer.push(arguments); };
     }
-
-    if (!document.getElementById('eedhalal-gtag-js')) {
-      loadScriptOnce('https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(googleId), 'eedhalal-gtag-js');
-    }
-
+    // Basic consent: queue consent commands before the Google script is requested.
+    window.gtag('consent', 'default', analyticsConsentParams(false));
+    window.gtag('consent', 'update', analyticsConsentParams(true));
     window.gtag('js', new Date());
+    window.gtag('config', googleId, {
+      send_page_view: false,
+      page_location: safePageLocation(),
+      page_referrer: safePageReferrer(),
+      allow_google_signals: false,
+      allow_ad_personalization_signals: false
+    });
+    TRACKING_STATE.ga4Started = true;
+    loadScriptOnce('https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(googleId), 'eedhalal-gtag-js');
+  }
 
-    if (hasValue(TRACKING_CONFIG.ga4MeasurementId)) {
-      window.gtag('config', TRACKING_CONFIG.ga4MeasurementId, {
-        send_page_view: false,
-        page_location: safePageLocation(),
-        page_referrer: safePageReferrer(),
-        allow_google_signals: false,
-        allow_ad_personalization_signals: false
-      });
-    }
+  var ANALYTICS_CONSENT_KEY = 'eedhalal_analytics_consent_v1';
+  var ANALYTICS_COPY = {
+    th: { message: 'อนุญาตให้เราใช้ Google Analytics เพื่อวัดการเข้าชมและการกดติดต่อร้านไหม? เราไม่ส่งข้อมูลที่คุณกรอกในฟอร์มให้ Analytics', yes: 'อนุญาต', no: 'ไม่อนุญาต', privacy: 'ความเป็นส่วนตัว', settings: 'ตั้งค่าการวัดผลเว็บไซต์', title: 'การวัดผลเว็บไซต์' },
+    en: { message: 'Allow Google Analytics to help us understand visits and contact clicks? We do not send your form details to Analytics.', yes: 'Allow', no: 'Decline', privacy: 'Privacy', settings: 'Analytics preferences', title: 'Website analytics' },
+    ms: { message: 'Benarkan Google Analytics untuk membantu kami memahami lawatan dan klik untuk menghubungi kami? Kami tidak menghantar butiran borang anda ke Analytics.', yes: 'Benarkan', no: 'Tolak', privacy: 'Privasi', settings: 'Tetapan analitik', title: 'Analitik laman web' },
+    id: { message: 'Izinkan Google Analytics untuk membantu kami memahami kunjungan dan klik kontak? Kami tidak mengirimkan isi formulir Anda ke Analytics.', yes: 'Izinkan', no: 'Tolak', privacy: 'Privasi', settings: 'Pengaturan analitik', title: 'Analitik situs' },
+    ar: { message: 'هل تسمح باستخدام Google Analytics لفهم زيارات الموقع والنقرات على وسائل التواصل؟ لا نرسل بيانات نماذجك إلى Analytics.', yes: 'سماح', no: 'رفض', privacy: 'الخصوصية', settings: 'تفضيلات التحليلات', title: 'تحليلات الموقع' }
+  };
 
-    if (hasValue(TRACKING_CONFIG.googleAdsConversionId)) {
-      window.gtag('config', TRACKING_CONFIG.googleAdsConversionId);
+  function analyticsLanguage() {
+    var language = (document.documentElement.lang || 'th').toLowerCase().split('-')[0];
+    return Object.prototype.hasOwnProperty.call(ANALYTICS_COPY, language) ? language : 'th';
+  }
+
+  function analyticsProduction() {
+    return window.location.protocol === 'https:' && /^(www\.)?eedhalal\.com$/i.test(window.location.hostname);
+  }
+
+  function analyticsChoice() {
+    try { return window.localStorage.getItem(ANALYTICS_CONSENT_KEY); } catch(e) { return null; }
+  }
+
+  function analyticsConsentParams(allowed) {
+    return { analytics_storage: allowed ? 'granted' : 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' };
+  }
+
+  function clearAnalyticsCookies() {
+    document.cookie.split(';').forEach(function(cookie) {
+      var name = cookie.split('=')[0].trim();
+      if (name !== '_ga' && name !== '_ga_' + TRACKING_CONFIG.ga4MeasurementId.slice(2)) return;
+      document.cookie = name + '=; Max-Age=0; Path=/; SameSite=Lax; Secure';
+      document.cookie = name + '=; Max-Age=0; Path=/; Domain=.eedhalal.com; SameSite=Lax; Secure';
+    });
+  }
+
+  function setAnalyticsChoice(choice, remember) {
+    if (choice !== 'granted' && choice !== 'denied') return;
+    if (remember) {
+      try { window.localStorage.setItem(ANALYTICS_CONSENT_KEY, choice); } catch(e) {}
     }
+    TRACKING_STATE.analyticsAllowed = choice === 'granted';
+    var id = TRACKING_CONFIG.ga4MeasurementId;
+    if (!analyticsProduction() || !/^G-[A-Z0-9]+$/.test(id)) return;
+    window['ga-disable-' + id] = !TRACKING_STATE.analyticsAllowed;
+    if (TRACKING_STATE.analyticsAllowed) {
+      initGoogleTag();
+      if (!TRACKING_STATE.pageViewSent && TRACKING_STATE.ga4Started) {
+        TRACKING_STATE.pageViewSent = true;
+        emitTrackingEvent('page_view', {event_source: 'site'});
+      }
+    } else {
+      if (TRACKING_STATE.ga4Started && typeof window.gtag === 'function') {
+        window.gtag('consent', 'update', analyticsConsentParams(false));
+      }
+      clearAnalyticsCookies();
+    }
+  }
+
+  function initAnalyticsConsent() {
+    if (!/^G-[A-Z0-9]+$/.test(TRACKING_CONFIG.ga4MeasurementId)) return;
+    var locale = analyticsLanguage();
+    var copy = ANALYTICS_COPY[locale];
+    var panel = document.createElement('aside');
+    var title = document.createElement('strong');
+    var message = document.createElement('p');
+    var link = document.createElement('a');
+    var actions = document.createElement('div');
+    var yes = document.createElement('button');
+    var no = document.createElement('button');
+    var settings = document.createElement('button');
+    panel.className = 'eed-analytics-consent';
+    panel.id = 'eed-analytics-consent';
+    panel.setAttribute('aria-label', copy.title);
+    panel.setAttribute('lang', locale);
+    panel.dir = locale === 'ar' ? 'rtl' : 'ltr';
+    title.textContent = copy.title;
+    message.textContent = copy.message;
+    link.textContent = copy.privacy;
+    link.href = locale === 'th' ? '/privacy.html#analytics' : '/en/privacy.html#analytics';
+    actions.className = 'eed-analytics-actions';
+    yes.type = no.type = settings.type = 'button';
+    yes.textContent = copy.yes;
+    no.textContent = copy.no;
+    settings.textContent = copy.settings;
+    settings.className = 'eed-analytics-settings';
+    settings.setAttribute('aria-controls', panel.id);
+    function show(open) {
+      panel.hidden = !open;
+      settings.setAttribute('aria-expanded', String(open));
+    }
+    function pick(choice) {
+      setAnalyticsChoice(choice, true);
+      show(false);
+    }
+    yes.addEventListener('click', function() { pick('granted'); });
+    no.addEventListener('click', function() { pick('denied'); });
+    settings.addEventListener('click', function() {
+      show(panel.hidden);
+      if (!panel.hidden) yes.focus();
+    });
+    actions.appendChild(yes);
+    actions.appendChild(no);
+    panel.appendChild(title);
+    panel.appendChild(message);
+    panel.appendChild(link);
+    panel.appendChild(actions);
+    var footer = document.querySelector('footer') || document.getElementById('footer') || document.body;
+    footer.appendChild(settings);
+    document.body.appendChild(panel);
+    var choice = analyticsChoice();
+    show(choice !== 'granted' && choice !== 'denied');
+    if (choice === 'granted' || choice === 'denied') setAnalyticsChoice(choice, false);
+    window.addEventListener('storage', function(event) {
+      if (event.key !== ANALYTICS_CONSENT_KEY) return;
+      if (event.newValue === 'granted' || event.newValue === 'denied') {
+        setAnalyticsChoice(event.newValue, false);
+        show(false);
+      } else {
+        setAnalyticsChoice('denied', false);
+        show(true);
+      }
+    });
+  }
+
+  function loadAnalyticsConfig() {
+    if (IS_FILE) return;
+    if (window.EEDHALAL_TRACKING) {
+      TRACKING_CONFIG = getTrackingConfig();
+      initAnalyticsConsent();
+      return;
+    }
+    var config = document.createElement('script');
+    config.async = true;
+    config.src = '/js/tracking-config.js';
+    config.id = 'eedhalal-tracking-config-js';
+    config.onload = function() {
+      TRACKING_CONFIG = getTrackingConfig();
+      initAnalyticsConsent();
+    };
+    (document.head || document.documentElement).appendChild(config);
+  }
+
+  // Only whitelisted, non-personal form metadata can cross the form bridge.
+  function trackQuoteEvent(name, service, language, channel) {
+    if (['quote_form_start', 'quote_form_submit_intent'].indexOf(name) === -1) return;
+    emitTrackingEvent(name, {
+      service_group: ['buffet', 'mealBox', 'foodOnly', 'snackBox'].indexOf(service) !== -1 ? service : 'unspecified',
+      site_language: ['th', 'en', 'ms', 'id', 'ar'].indexOf(language) !== -1 ? language : analyticsLanguage(),
+      form_id: 'catering_brief',
+      contact_channel: ['line', 'email'].indexOf(channel) !== -1 ? channel : 'unspecified'
+    });
   }
 
   function initTracking() {
@@ -427,8 +555,8 @@
       if (TRACKING_STATE.initialized) return;
       TRACKING_STATE.initialized = true;
 
-      initMetaPixel();
-      initGoogleTag();
+      window.EEDHalalAnalytics = { trackQuoteEvent: trackQuoteEvent };
+      loadAnalyticsConfig();
 
       if (!TRACKING_STATE.clickListenerAttached) {
         document.addEventListener('click', function(event) {
@@ -442,7 +570,7 @@
             var shouldDelayNavigation;
             var destination;
 
-            if (!target) return;
+            if (!target || !TRACKING_STATE.analyticsAllowed || !TRACKING_STATE.ga4Started) return;
 
             explicitEvent = target.getAttribute('data-track-event');
             href = target.getAttribute('href') || '';
@@ -471,7 +599,7 @@
             }
 
             // Opening the quote form is an interaction, not a submitted enquiry.
-            if (/^\/(?:en\/|ms\/|id\/|ar\/)?catering-brief\.html$/.test(destination)) {
+            if (/^\/(?:en\/|ms\/|id\/|ar\/)?catering-brief\.html$/.test(destination) || (/^\/(?:en\/|ms\/|id\/|ar\/)?food-only\.html$/.test(destination) && /#brief$/.test(href))) {
               emitTrackingEvent('quote_form_open', {cta_destination: destination, cta_section: context, link_type: 'internal'});
               return;
             }
@@ -508,10 +636,6 @@
         TRACKING_STATE.clickListenerAttached = true;
       }
 
-      emitTrackingEvent('page_view', {
-        event_source: 'site',
-        page_category: getPageCategory()
-      });
     } catch(e) {}
   }
 

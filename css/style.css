@@ -3308,3 +3308,44 @@ html[dir="rtl"] .v2-international .logo-title{letter-spacing:-.02em}
 /* Keep the language chooser below the fixed navigation, even after dismissing the banner. */
 main.pm-easy,main.v2-contact-easy{padding-top:70px}
 main.pm-easy>.urgency-banner,main.v2-contact-easy>.urgency-banner{margin-top:0}
+
+/* Optional analytics, non-modal and clear of the mobile ordering bar. */
+.eed-analytics-consent {
+  position: fixed;
+  inset-inline-end: 1rem;
+  bottom: calc(5rem + env(safe-area-inset-bottom));
+  width: min(23rem, calc(100vw - 2rem));
+  box-sizing: border-box;
+  max-height: calc(100dvh - 7rem);
+  overflow: auto;
+  padding: 1rem;
+  border: 1px solid #d4dfd5;
+  border-radius: 12px;
+  color: #234433;
+  background: #fff;
+  box-shadow: 0 6px 26px rgba(22, 59, 39, .16);
+  z-index: 1000;
+  font-size: .875rem;
+  line-height: 1.5;
+}
+.eed-analytics-consent[hidden] { display: none !important; }
+.eed-analytics-consent strong { font-size: 1rem; }
+.eed-analytics-consent p { margin: .4rem 0; font-size: inherit; }
+.eed-analytics-consent a { color: #245b3c; text-decoration: underline; }
+.eed-analytics-actions { display: flex; gap: .5rem; margin-top: .6rem; }
+.eed-analytics-actions button {
+  flex: 1; min-height: 44px; padding: .4rem .65rem;
+  color: #245b3c; background: #f1f7f1; border: 1px solid #477f5a;
+  border-radius: 6px; font: inherit; font-weight: 700; cursor: pointer;
+}
+.eed-analytics-settings {
+  display: block; margin: .75rem auto; padding: .5rem;
+  border: 0; background: transparent; color: inherit;
+  text-decoration: underline; font: inherit; font-size: .875rem; cursor: pointer;
+}
+.eed-analytics-actions button:focus-visible, .eed-analytics-settings:focus-visible {
+  outline: 3px solid #c8973a; outline-offset: 3px;
+}
+@media (max-width: 900px) {
+  .eed-analytics-consent { bottom: calc(5rem + env(safe-area-inset-bottom)); }
+}

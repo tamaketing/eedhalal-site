@@ -18,6 +18,11 @@
   var today = date.getFullYear() + '-' + String(date.getMonth()+1).padStart(2,'0') + '-' + String(date.getDate()).padStart(2,'0');
   form.elements.date.min=today;
   function event(name, channel) {
+    if (window.EEDHalalAnalytics && typeof window.EEDHalalAnalytics.trackQuoteEvent === 'function') {
+      window.EEDHalalAnalytics.trackQuoteEvent(name, service.value, locale, channel);
+      return;
+    }
+    // Standalone preview and backwards-compatible local instrumentation.
     window.dataLayer = window.dataLayer || [];
     window.dataLayer.push({ event: name, service_group: valid.indexOf(service.value)!==-1?service.value:'unspecified', language:locale, form_id:'catering_brief', contact_channel:channel||'unspecified' });
   }
