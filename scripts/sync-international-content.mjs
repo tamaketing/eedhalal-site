@@ -1,6 +1,7 @@
 import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
+import {patchFoodOnlyPricing} from './food-only-pricing.mjs';
 import {loadCatalogue} from './popular-menu-page.mjs';
 import {words,renderMenu,menuName} from './international-menu-content.mjs';
 import {CASE_PAGE,CASE_DATE,CASE_IMAGE,caseCopy,casePath,quotePath,renderCaseBody,renderCaseTeaser} from './sports-case-study-content.mjs';
@@ -292,12 +293,12 @@ function patchCaseTeaser(html,lang){
 let changed=0;
 function plan(p,s){let old;try{old=read(p)}catch{old=''};const norm=x=>x.replaceAll('\r\n','\n');if(norm(old)===norm(s))return;changed++;if(process.argv.includes('--write')){mkdirSync(path.dirname(path.join(root,p)),{recursive:true});writeFileSync(path.join(root,p),s,'utf8');console.log('Updated '+p)}else console.log('Drift '+p)}
 for(const [lang,d] of Object.entries(copy)){
-  plan(langs[lang].slice(1),patchFoodOnlyImage(output(lang,d),lang));
+  plan(langs[lang].slice(1),patchFoodOnlyPricing(patchFoodOnlyImage(output(lang,d),lang),lang,esc));
   for(const page of ['popular-menu.html','contact.html'])plan(pagePaths(page)[lang].slice(1),extraPage(lang,d,page));
   plan(lang+'/index.html',homePage(lang,d));
 }
 for(const home of ['index.html','en/index.html'])plan(home,patchHomeAlternates(read(home).replaceAll('\r\n','\n')));
-for(const lang of ['th','en'])plan(langs[lang].slice(1),patchFoodOnlyImage(patchCaseTeaser(read(langs[lang].slice(1)).replaceAll('\r\n','\n'),lang),lang));
+for(const lang of ['th','en'])plan(langs[lang].slice(1),patchFoodOnlyPricing(patchFoodOnlyImage(patchCaseTeaser(read(langs[lang].slice(1)).replaceAll('\r\n','\n'),lang),lang),lang,esc));
 for(const lang of Object.keys(langs))plan(casePath(lang).slice(1),casePage(lang));
 if(changed&&!process.argv.includes('--write'))process.exitCode=1;
 console.log('International pages '+(changed?'changed/drift '+changed:'verified'));
