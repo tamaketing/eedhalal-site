@@ -796,6 +796,46 @@
         "privacy.html",
         "story.html"
       ]
+    },
+    {
+      "id": "halal-issuer-th",
+      "description": "Historical certificate issuer (Thai)",
+      "source": "business.halalCertificateIssuerTh",
+      "variants": [
+        "{{business.halalCertificateIssuerTh}}"
+      ],
+      "files": [
+        "halal-cert.html",
+        "llms.txt",
+        "llms-full.md"
+      ]
+    },
+    {
+      "id": "halal-issuer-en",
+      "description": "Historical certificate issuer (English)",
+      "source": "business.halalCertificateIssuerEn",
+      "variants": [
+        "{{business.halalCertificateIssuerEn}}"
+      ],
+      "files": [
+        "en/halal-cert.html",
+        "llms.txt",
+        "llms-full.md"
+      ]
+    },
+    {
+      "id": "halal-standards-body-en",
+      "description": "National standards body name",
+      "source": "business.halalStandardsBodyEn",
+      "variants": [
+        "{{business.halalStandardsBodyEn}}"
+      ],
+      "files": [
+        "blog/cicot-explained.html",
+        "en/blog/cicot-explained.html",
+        "llms.txt",
+        "llms-full.md"
+      ]
     }
   ],
   "forbidden": [

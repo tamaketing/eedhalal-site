@@ -52,6 +52,11 @@ export const CHECKS = [
     args: [],
   },
   {
+    name: 'content-consistency',
+    script: 'scripts/check-content-consistency.mjs',
+    args: [],
+  },
+  {
     name: 'sync-business-content',
     script: 'scripts/sync-business-content.mjs',
     args: ['--check'],

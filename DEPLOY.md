@@ -45,6 +45,7 @@ node scripts/popular-menu-page.mjs --check
 node scripts/check-starting-price.mjs
 node scripts/check-business-sync.mjs --check
 node scripts/check-public-site.mjs
+node scripts/check-content-consistency.mjs
 node scripts/check-search-discovery.mjs
 node --test --test-concurrency=1 "test/*.test.mjs" "tools/**/*.test.mjs"
 ```

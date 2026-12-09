@@ -31,6 +31,9 @@ jobs:
           node scripts/popular-menu-page.mjs --check
           node scripts/check-starting-price.mjs
           node scripts/check-public-site.mjs
+          node scripts/sync-international-content.mjs --check
+          node scripts/check-business-sync.mjs --check
+          node scripts/check-content-consistency.mjs
 
       - name: Run business rule tests
         run: node --test --test-concurrency=1 "test/*.test.mjs" "tools/**/*.test.mjs"

@@ -16,7 +16,11 @@
     "operatingDays": "จันทร์-เสาร์",
     "operatingHours": "08:00-18:00",
     "halalCertificate": "926/2568",
-    "halalCertificateRecordStatus": "previous_document_current_status_unverified"
+    "halalCertificateRecordStatus": "previous_document_current_status_unverified",
+    "halalCertificateIssuerTh": "สำนักงานคณะกรรมการอิสลามประจำกรุงเทพมหานคร",
+    "halalCertificateIssuerEn": "Office of Islamic Committee of Bangkok",
+    "halalStandardsBodyTh": "คณะกรรมการกลางอิสลามแห่งประเทศไทย",
+    "halalStandardsBodyEn": "The Central Islamic Committee of Thailand"
   },
   "services": {
     "mealBox": {
@@ -129,9 +133,100 @@
       "nameEn": "Halal Live Cooking Station"
     },
     "foodOnly": {
-      "pricingModel": "quotation",
-      "descriptionTh": "อาหารปรุงสำเร็จพร้อมจัดส่งสำหรับโรงแรม งานองค์กร กรุ๊ปทัวร์ และทีมกีฬา ไม่รวมชุดอุ่นอาหาร อุปกรณ์จัดเลี้ยง หรือพนักงานบริการหน้างาน ขอราคาตามเมนู จำนวน และรอบส่ง",
-      "descriptionEn": "Freshly prepared halal food delivered to hotels, corporate events, tour groups and sports teams. No buffet equipment or on-site serving staff included; request a custom quotation by menu, quantity and delivery schedule."
+      "pricingModel": "wholesaleByRawProteinKg",
+      "descriptionTh": "อาหารฮาลาลพร้อมส่งสำหรับงานเลี้ยง โรงแรม ร้านอาหาร กรุ๊ปทัวร์ และทีมกีฬา สั่งไปเสิร์ฟหรือจำหน่ายต่อได้ ราคาขายส่งเดียวกัน คิดจากค่าปรุงและค่าเนื้อสัตว์ต่อกิโลกรัมก่อนปรุง ไม่รวมค่าขนส่ง อุปกรณ์จัดเลี้ยง และพนักงานบริการ",
+      "descriptionEn": "Ready-to-serve halal food for events, hotels, restaurants, tour groups and sports teams, including orders for resale. The same wholesale rates apply to everyone: cooking plus protein charges per kg of raw protein. Delivery, catering equipment and serving staff are not included.",
+      "rates": {
+        "currency": "THB",
+        "weightBasis": "rawProteinKg",
+        "sameRateAllCustomers": true,
+        "cookingKeys": [
+          "friedGrilled",
+          "internationalFriedGrilled",
+          "nonCoconutCurrySoup",
+          "stirFried",
+          "thaiCoconutCurrySoup",
+          "internationalCurrySoup",
+          "biryani"
+        ],
+        "cooking": [
+          200,
+          260,
+          290,
+          350,
+          400,
+          650,
+          800
+        ],
+        "proteinKeys": [
+          "chicken",
+          "beef",
+          "dory",
+          "seaBass",
+          "shrimp",
+          "squid",
+          "featherbackFishBalls"
+        ],
+        "protein": [
+          100,
+          250,
+          200,
+          400,
+          400,
+          350,
+          140
+        ],
+        "exampleKeys": [
+          "friedChicken",
+          "beefMeatballs",
+          "beefHamburger",
+          "friedSeaBass",
+          "blackPepperBeef",
+          "chickenGreenCurry",
+          "beefMassaman"
+        ],
+        "examples": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            4,
+            0
+          ],
+          [
+            5,
+            1
+          ]
+        ],
+        "exampleQuantityKg": 5,
+        "includes": [
+          "seasonings",
+          "vegetables",
+          "recipeIngredients"
+        ],
+        "excludes": [
+          "delivery",
+          "cateringEquipment",
+          "serviceStaff"
+        ]
+      }
     }
   },
   "documents": {

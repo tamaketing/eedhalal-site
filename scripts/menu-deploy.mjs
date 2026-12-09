@@ -261,6 +261,7 @@ export const WEBSITE_VERIFY_COMMANDS = [
   { cmd: 'scripts/check-starting-price.mjs', args: [] },
   { cmd: 'scripts/check-business-sync.mjs', args: ['--check'] },
   { cmd: 'scripts/check-public-site.mjs', args: [] },
+  { cmd: 'scripts/check-content-consistency.mjs', args: [] },
   { cmd: '--test', args: ['--test-concurrency=1', 'test/menu-central-publish.test.mjs', 'test/menu-deploy.test.mjs', 'test/menu-backups.test.mjs', 'test/admin-menu-ui.test.mjs', 'test/admin-runtime-clean.test.mjs'] },
 ];
 

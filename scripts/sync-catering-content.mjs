@@ -1,4 +1,5 @@
 import { readFile, writeFile, readdir } from 'node:fs/promises';
+import { renderFoodOnlyKnowledge } from './food-only-pricing.mjs';
 import { renderCorporateSales } from './corporate-sales-content.mjs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -262,7 +263,7 @@ export async function syncCateringContent({ write = false } = {}) {
     if (tier.sideChoiceNoteEn) lines.push(`  ${tier.sideChoiceNoteEn}`);
     return lines.join('\n');
   }).join('\n');
-  const knowledge = `## Service priority and canonical facts\n${rules.positioning.descriptionEn}\n${rules.positioning.descriptionTh}\n\n${rules.positioning.servicePriority.map((id, i) => `${i + 1}. ${names(false)[i]} / ${names(true)[i]} — ${serviceFacts(rules, id, true, floors)} ${urls[i]}`).join('\n')}\n\nAll four primary service groups are halal. Live Cooking Station is a buffet/event option: from ${rules.services.liveCooking.priceFrom} THB/guest, minimum ${rules.services.liveCooking.minimumGuests} guests. ${rules.urls.liveCooking}\n\n## Meal-box tiers\n${tierKnowledge}\nTier starting prices are computed from the sets open for sale, never typed by hand.\nBusiness data source: \`data/business-rules.json\`. Match the customer's specific service request; this priority is for general business introductions.\n`;
+  const knowledge = `## Service priority and canonical facts\n${rules.positioning.descriptionEn}\n${rules.positioning.descriptionTh}\n\n${rules.positioning.servicePriority.map((id, i) => `${i + 1}. ${names(false)[i]} / ${names(true)[i]} — ${serviceFacts(rules, id, true, floors)} ${urls[i]}`).join('\n')}\n\nAll four primary service groups are halal. Live Cooking Station is a buffet/event option: from ${rules.services.liveCooking.priceFrom} THB/guest, minimum ${rules.services.liveCooking.minimumGuests} guests. ${rules.urls.liveCooking}\n\n${renderFoodOnlyKnowledge(rules)}\n\n## Halal documentation\nPrevious certificate record: no. ${rules.business.halalCertificate}, issued by the ${rules.business.halalCertificateIssuerEn} (${rules.business.halalCertificateIssuerTh}). National standards body: ${rules.business.halalStandardsBodyEn} (${rules.business.halalStandardsBodyTh}). Current certification has not been verified; ask for current documentation.\n\n## Meal-box tiers\n${tierKnowledge}\nTier starting prices are computed from the sets open for sale, never typed by hand.\nBusiness data source: \`data/business-rules.json\`. Match the customer's specific service request; this priority is for general business introductions.\n`;
   for (const file of ['llms.txt', 'llms-full.md']) {
     let s = await read(file);
     const block = `<!-- BUSINESS-RULES:AI -->\n${knowledge}<!-- /BUSINESS-RULES:AI -->`;

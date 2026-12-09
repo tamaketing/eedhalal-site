@@ -18,6 +18,8 @@
 
 | ข้อมูล | ต้นทางที่ต้องแก้ |
 |---|---|
+| Food Only: selling-rate model, cooking/protein charges, example formulas, pricing basis and inclusions | `data/business-rules.json` → `services.foodOnly.rates`; localized labels in `scripts/food-only-pricing.mjs` |
+| Halal document identity, issuer, standards body and status | `data/business-rules.json` → `business.halalCertificate*`, `business.halalStandardsBody*` |
 | ตัวตน ที่อยู่ ติดต่อ เวลาทำการ และเลขรับรองฮาลาล | [data/business-rules.json](data/business-rules.json) → `business`, `urls` |
 | กฎบริการ ขั้นต่ำ เอกสาร VAT ระยะเวลาสั่ง การชำระเงิน และเวลาปิดรับ | `data/business-rules.json` → `services`, `documents`, `leadTimes`, `paymentTerms`, `cutoff` |
 | นโยบายค่าส่งและพื้นที่บริการ | `data/business-rules.json` → `delivery` |

@@ -15,13 +15,19 @@
 - [tools/admin/README.md](tools/admin/README.md) owns local admin setup, operation, backup, restore, and migration instructions.
 - `llms.txt` and `llms-full.md` are public business references for external AI readers. Keep customer facts and citation guidance there; keep internal editing/deployment instructions in the documents above.
 
-## Required Synchronization
+## Required Synchronization — Mandatory Consistency Gate
 
-- Never change business data in only one location.
-- Before making a business-data change, search the entire repository for all related values, terms, identifiers, calculations, claims, and translations.
-- Synchronize every affected representation so it remains consistent with `data/business-rules.json` and the published menu catalogue.
+- Never change business data in only one location. A single confirmed business fact must have the same meaning everywhere; contextual wording may differ, but its value, unit, scope, conditions and exceptions must not.
+- Before editing, inventory all public and internal consumers of the affected fact. Search the entire repository for current and retired values, synonyms, translations, formulas, identifiers, and claims, including generated content and shared templates.
+- Update the canonical source first; render or synchronize every affected representation. Do not create new hard-coded price tables, minimums, conditions, or certification records in a page or translation. Any existing duplicated business facts must be migrated to the canonical source in a separately verified change.
+- Apply this rule to all supported languages (currently Thai, English, Malay, Indonesian and Arabic), and to every new language added later. Localize expressions, not facts; a translation or language fallback must never silently change a price, unit, minimum, service scope or condition.
+- Audit the complete public page inventory, including sitemap URLs, non-sitemap public pages, shared headers/footers, metadata, JSON-LD, FAQs, calculators, linked assets containing claims, public AI references and other connected customer channels. Exclude private drafts, historical audit snapshots and customer-authored messages from current-claim enforcement; label genuine dated examples as such.
+- Treat prices, minimum orders (distinguish per order, per menu, per person and per kilogram), delivery, payment terms, included/excluded services, availability, and certification identity/status as high-risk facts. Never infer a new policy or normalize an example quantity into a minimum.
+- For Food Only, use the owner-approved selling rates from the business source of truth, a common wholesale price for all customer categories, and the raw-protein weight basis. Keep cooking charge, protein charge, calculated total, included ingredients and excluded delivery/equipment/staff consistent. Never expose internal supplier costs.
+- For halal documentation, distinguish the actual issuing authority, the national standards body, certificate number, scope and verified current status. Use the approved official organization name consistently in each language. A previous certificate is historical evidence only; a number, logo, old image or previous certificate cannot establish current certification. Do not publish current-certification claims in badges, text, metadata, schema, AI references or ads without verified current evidence for the relevant scope. If status is unverified, say so accurately or invite customers to check current documentation; do not invent or imply renewal. Keep historical documents accurately identified.
+- If the canonical source is missing, contradictory, or unsupported by evidence, do not guess or select a convenient value. Preserve verified facts, flag the unresolved item, and obtain the owner-approved correction or documentary evidence before publishing a changed claim.
 - This requirement includes, but is not limited to:
-  - Thai and English website content
+  - All supported website languages, visible and machine-readable content
   - JSON-LD structured data
   - SEO metadata and sitemaps
   - FAQs
@@ -31,12 +37,17 @@
   - LINE Official Account messages, keyword replies, and rich menu (`data/rich-menu.json`)
   - All other data files, generated content, integrations, and channel-specific copies
 
-## Change Process
+## Change Process — Stop on Inconsistency
 
 - Before editing, assess the impact of the change and identify every affected file, feature, channel, language, and integration.
 - For business-data changes, look up `data/sync-manifest.json` first: it lists every file each fact must appear in, and `node scripts/check-business-sync.mjs --check` fails until ALL of them are updated (no `--write` by design: prose must be edited by hand to preserve SEO/tone).
-- After editing, run all relevant existing tests, validation commands, builds, and/or linters available in the project.
-- In the final summary, explicitly list every file changed and state which verification commands were run and their results.
+- Before editing business data, record the canonical fact, its unit/scope and its affected representations; update the synchronization manifest and applicable generators/checkers as part of the same fact change.
+- Before release, run the relevant existing validations, tests, builds and linters described in DEPLOY.md. Also perform a whole-public-site consistency audit for the affected facts and a contextual reading of the changed copy across languages. Passing a limited manifest check or finding the correct value once on a page is not proof that conflicting values are absent.
+- Required automated enforcement: detect contradictory current claims, missing required facts, obsolete names/values, price-formula or unit mismatches, and unsupported certification claims across the public inventory and shared generation sources. Add positive and negative regression tests for each new critical fact or defect; prove that an intentionally conflicting fixture fails, without changing real customer data.
+- Release gate: any unresolved conflicting fact, unsupported material claim, failed required check, or missing verification coverage for a changed high-risk fact blocks publication. Do not weaken, skip or bypass checks to obtain a green result. Do not treat this document alone as implementation of an automated gate; report missing automation explicitly and add it before relying on it.
+- Preserve unrelated work; do not change prices, policies, evidence, or scope without owner approval. Separate rule changes, enforcement changes and customer-content fixes into reviewable steps when requested.
+- After a permitted release, verify the deployed files and affected customer journeys against the tested version. A commit, push, build success, or HTTP 200 alone is not evidence that the requested content is live.
+- In the final summary, list changed files, canonical sources, affected languages/channels, verification commands/results, remaining limitations and actual release status. Distinguish edited, tested, pushed and verified live; do not claim completion for unchecked work.
 
 ## Content Preservation and SEO Evolution
 
@@ -51,7 +62,7 @@ EED HALAL — HUMAN SALES PAGE RULES
 
 เป้าหมาย: หน้าเว็บทุกหน้าต้องอ่านเหมือน “พนักงาน EED ที่เข้าใจลูกค้ากำลังแนะนำบริการ” ไม่ใช่ฐานข้อมูล คู่มือ หรือข้อความที่ AI สร้างเพื่อ SEO
 
-These rules govern every customer-facing string in Thai and English: hero copy, section copy, tier/menu descriptions, CTAs, FAQ answers, page titles and meta descriptions, and any LINE Official Account or ad copy a customer reads. They never change business facts — `data/business-rules.json` and the menu central remain the source of truth, and rule 13 governs how database values reach the page.
+These rules govern every customer-facing string in all supported languages (currently Thai, English, Malay, Indonesian and Arabic): hero copy, section copy, tier/menu descriptions, CTAs, FAQ answers, page titles and meta descriptions, and any LINE Official Account or ad copy a customer reads. They never change business facts — `data/business-rules.json` and the menu central remain the source of truth, and rule 13 governs how database values reach the page.
 
 ### 1. Customer First
 
@@ -184,8 +195,12 @@ Need → Solution → Why EED → Options → Proof → How it works → Objecti
 
 ### Verifying Copy Changes
 
+- State the useful point directly. Avoid repetitive artificial contrast formulas such as "ไม่ใช่…แต่…", "not just… but…", "not because… it is because…", and isolated sentence fragments such as "Directly." Use a contrast only when it is needed for factual clarity (for example, the raw-weight pricing basis versus cooked weight).
+- Remove redundant qualifiers such as "อย่างเดียว" and "เพียงอย่างเดียว"; in an article, aim for no more than one or two necessary uses, without deleting meaningful service exclusions or conditions. Rewrite whole sentences in context rather than applying blind global replacement.
+- Read each language as customer-facing sales or educational copy. Use natural local phrasing, short complete sentences and accurate terms; preserve meaning and proof. Do not represent machine-assisted translation as native-speaker-reviewed. Flag unresolved language quality or factual uncertainty before release.
+
 - Before delivering any customer-facing text change, run the naturalness test (rule 12) over every sentence you wrote or rewrote, and check the copy against rule 2's banned system phrasing.
-- Keep Thai and English versions of the same message equivalent in meaning and tone, not word-for-word literal.
+- Keep every language version of the same message equivalent in meaning, scope, and tone, not word-for-word literal. SEO/AEO/GEO, metadata and structured data must never introduce a different claim from the customer-facing page.
 - State in the final summary which page and which section changed, what the customer gain is, and how the copy was verified.
 
 ## Core Agent Skills
@@ -230,5 +245,5 @@ Need → Solution → Why EED → Options → Proof → How it works → Objecti
 - When following the SEO / AEO / GEO rules, the Human Sales Page Rules above, human-sounding writing, and decision-help guidance requires a new page or an update to an existing one, go ahead and do it without asking for confirmation again on work inside this scope. This includes page content, page structure, navigation menus, internal links, and data prepared for Google/AI.
 - Every change must give a clear benefit to customers, use real data from the central source (`data/business-rules.json` / menu central), and keep the EED HALAL tone of voice.
 - Never create duplicate pages just to capture more keywords, never invent prices, menus, reviews, or endorsements, and never change business conditions on your own.
-- Before delivering, verify correctness, mobile usability, links, and Thai–English consistency, using the existing preview and publish steps (see `DEPLOY.md` and `tools/admin/README.md`).
+- Before delivering, verify correctness, mobile usability, links, and consistency across all supported languages, using the existing preview and publish steps (see `DEPLOY.md` and `tools/admin/README.md`).
 - In the final summary, state what was added or changed, why, and what was verified.

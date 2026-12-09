@@ -9,10 +9,21 @@ EED HALAL — ข้าวกล่องฮาลาลส่งออฟฟิ
 
 1. บุฟเฟต์ฮาลาล / Halal Buffet — From 450 THB/guest; minimum 30 guests; capacity confirmed for each event. Book at least 7 days ahead. https://eedhalal.com/buffet.html
 2. ข้าวกล่องฮาลาล / Halal Meal Boxes — Classic from 65 THB/box; Signature Halal Meal Box from 155 THB; Executive Premium Halal Box from 230 THB. Minimum 10 boxes. Order at least 1 day ahead. Per-menu minimums: 10 standard / 10 special-preparation boxes. https://eedhalal.com/corporate.html
-3. Food Only — อาหารฮาลาลพร้อมส่ง / Halal Food Only — Freshly prepared halal food delivered to hotels, corporate events, tour groups and sports teams. No buffet equipment or on-site serving staff included; request a custom quotation by menu, quantity and delivery schedule. https://eedhalal.com/food-only.html
+3. Food Only — อาหารฮาลาลพร้อมส่ง / Halal Food Only — Ready-to-serve halal food for events, hotels, restaurants, tour groups and sports teams, including orders for resale. The same wholesale rates apply to everyone: cooking plus protein charges per kg of raw protein. Delivery, catering equipment and serving staff are not included. https://eedhalal.com/food-only.html
 4. Snack Box & Coffee Break ฮาลาล / Halal Snack Box & Coffee Break — From 40 THB/box, minimum 30 boxes. https://eedhalal.com/snack-box.html
 
 All four primary service groups are halal. Live Cooking Station is a buffet/event option: from 200 THB/guest, minimum 30 guests. https://eedhalal.com/live-cooking-station.html
+
+## Food Only wholesale rates
+All rates are THB per kg of raw protein before cooking. The same wholesale prices apply to event customers, restaurants and hotels ordering for resale or service.
+- Cooking charges: Fried / grilled 200; International fried / grilled dishes 260; Curries / soups without coconut milk 290; Stir-fried dishes 350; Thai curries / soups with coconut milk 400; International curries / soups 650; Biryani 800.
+- Protein charges (added to cooking charges): Chicken 100; Beef 250; Dory fish 200; Sea bass 400; Prawns 400; Squid 350; Featherback fish balls 140.
+- Example totals: Fried chicken 300; Beef meatballs 510; Beef hamburger patties 510; Fried sea bass 600; Black pepper beef 600; Chicken green curry 500; Beef massaman curry 900.
+- Includes seasonings, vegetables and other ingredients for the selected recipe. Excludes delivery, catering equipment and service staff. Confirm quantities, availability and delivery separately.
+- https://eedhalal.com/food-only.html
+
+## Halal documentation
+Previous certificate record: no. 926/2568, issued by the Office of Islamic Committee of Bangkok (สำนักงานคณะกรรมการอิสลามประจำกรุงเทพมหานคร). National standards body: The Central Islamic Committee of Thailand (คณะกรรมการกลางอิสลามแห่งประเทศไทย). Current certification has not been verified; ask for current documentation.
 
 ## Meal-box tiers
 - Classic Halal Meal Box (ข้าวกล่องฮาลาลระดับคลาสสิก): from 65 THB/box (cheapest set: ข้าวคั่วกลิ้งไก่สับ, ID 17). Best for: Company meetings, training days, seminars, and regular staff meals.
@@ -111,7 +122,7 @@ There is **no online ordering**: the site has no cart and no checkout. Every ord
 - The website is designed around organization-ready orders: meal boxes 10+ boxes (65 THB/box), Snack Box 30+ boxes (40 THB/box), buffet 30+ guests from 450 THB/head.
 - Typical use cases include meetings, seminars, staff training, internal company events, team catering, coffee breaks, and buffet receptions.
 - Per-menu minimums apply for meal boxes: 10 boxes per menu, Thai and Indian alike. Snack Box: minimum 30 boxes per order.
-- Meal boxes come in three tiers: Classic Halal Meal Box from 65 THB per box, Signature Halal Meal Box from 155 THB per box, and Executive Premium Halal Box from 230 THB per box; Snack Box starts at 40 THB per box (snack 1+drink or 1+fruit); buffet starts at 450 THB/head and Live Cooking at 200 THB/head; Food Only is quoted based on the event.
+- Meal boxes come in three tiers: Classic Halal Meal Box from 65 THB per box, Signature Halal Meal Box from 155 THB per box, and Executive Premium Halal Box from 230 THB per box; Snack Box starts at 40 THB per box (snack 1+drink or 1+fruit); buffet starts at 450 THB/head and Live Cooking at 200 THB/head; Food Only uses the published wholesale rates per kg of raw protein; delivery is quoted separately.
 - Delivery: Please contact our team for a delivery quote with your delivery location and order quantity. Delivery fee depends on distance and order quantity. There is no fixed delivery rate table. For a neighbourhood, road, building, or landmark, request the address or location so the team can quote.
 - Meal boxes should be ordered at least 1 day ahead; all catering formats should be booked at least 7 days ahead.
 - Payment terms: a 50% deposit confirms a booking. The catering balance is due 7 days before the event; the meal-box balance is due 1 day before delivery.
@@ -210,7 +221,7 @@ There is **no online ordering**: the site has no cart and no checkout. Every ord
 - Malay: https://eedhalal.com/ms/index.html; food only: https://eedhalal.com/ms/food-only.html; meal box menu: https://eedhalal.com/ms/popular-menu.html; contact: https://eedhalal.com/ms/contact.html
 - Indonesian: https://eedhalal.com/id/index.html; food only: https://eedhalal.com/id/food-only.html; meal box menu: https://eedhalal.com/id/popular-menu.html; contact: https://eedhalal.com/id/contact.html
 - Arabic: https://eedhalal.com/ar/index.html; food only: https://eedhalal.com/ar/food-only.html; meal box menu: https://eedhalal.com/ar/popular-menu.html; contact: https://eedhalal.com/ar/contact.html
-- These pages explain the same Bangkok Food Only service, display the current meal box menu and provide localized contact and quotation forms. Team communication is in Thai or English. Current pricing and availability must be confirmed by quotation; reviews do not establish a national ranking.
+- These pages explain the same Bangkok Food Only service, display the current meal box menu and provide localized contact and quotation forms. Team communication is in Thai or English. Food Only rates are published on the service pages. Confirm quantities, availability and delivery with the team; reviews do not establish a national ranking.
 
 ## Case study: Singapore youth football team (work in progress)
 - As of 8 December 2026: EED HALAL is planning halal meals for a visiting Singapore youth football team in Thailand over 14 days, including lunch and dinner deliveries at multiple venues. Menu planning is being adjusted following feedback requesting less spicy food.

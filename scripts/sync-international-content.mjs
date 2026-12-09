@@ -20,13 +20,13 @@ const gtmBody=read('en/food-only.html').match(/<!-- Google Tag Manager \(noscrip
 const copy={
 ms:{
 title:'Katering Halal Bangkok untuk Rombongan & Pasukan Sukan | EED HALAL',
-desc:'Makanan halal yang baru disediakan dan dihantar ke hotel, rombongan pelancong, pasukan sukan serta acara korporat di Bangkok.',
+desc:"Makanan halal siap dihidangkan untuk majlis, hotel, restoran, rombongan dan pasukan sukan di Bangkok. Harga borong per kg berat protein mentah.",
 hero:'Makanan halal yang sedap untuk rombongan anda di Bangkok',
-lead:'Nikmati hidangan Thai dan India yang disediakan segar. Kami membantu merancang menu untuk keluarga dalam rombongan, pasukan sukan, hotel dan acara korporat di Bangkok, sama ada untuk satu hidangan atau beberapa hari.',
+lead:"Pilih hidangan Thai dan India untuk majlis, hotel, restoran, rombongan atau pasukan sukan anda. Pesan untuk dihidangkan atau dijual semula pada harga borong yang sama.",
 cta:'Minta sebut harga',line:'Hubungi melalui LINE',photo:'Contoh hidangan yang disediakan oleh EED HALAL',
 who:'Makanan mengikut jadual anda', features:[['Pasukan sukan','Maklumkan kepada kami jadual latihan atau pertandingan, bilangan peserta dan pilihan makanan. Kami boleh mencadangkan hidangan yang sesuai, termasuk pilihan kurang pedas.'],['Hotel & rombongan pelancong','Rancang waktu sarapan, makan tengah hari atau makan malam mengikut jadual perjalanan dan lokasi penghantaran.'],['Rombongan korporat','Pesan makanan untuk mesyuarat dan acara yang telah menyediakan peralatan serta kakitangan penyajian.']],
 inc:'Food Only: apa yang termasuk?', included:'Kami sediakan hidangan halal yang siap dihantar pada masa yang dipersetujui. Menu dan kuantiti dirancang mengikut keperluan rombongan.',
-excluded:'Peralatan bufet, pemanas makanan, pinggan mangkuk dan kakitangan penyajian di lokasi tidak termasuk. Harga makanan dan penghantaran dinyatakan dalam sebut harga. Lokasi di luar Bangkok tertakluk kepada semakan.',
+excluded:"Caj penghantaran, peralatan bufet, pemanas makanan, pinggan mangkuk dan kakitangan penyajian di lokasi tidak termasuk. Harga makanan mengikut jadual harga borong; caj penghantaran disahkan berasingan. Lokasi di luar Bangkok tertakluk kepada semakan.",
 trust:'Rasa yang membuat pelanggan mahu kembali', review:'Pelanggan kami memuji rasa makanan, termasuk hidangan nasi goreng, dan ada pasukan yang menyatakan hasrat untuk membuat pesanan lagi. Lihat ulasan pelanggan sebenar di laman kami (bahasa Inggeris).',
 readReviews:'Baca ulasan pelanggan',cert:'Untuk dokumen pensijilan halal semasa, sila hubungi kami sebelum membuat tempahan.',certLink:'Maklumat dokumen halal (English)',
 other:'Pilihan perkhidmatan lain',services:{buffet:'Bufet halal dengan perkhidmatan',mealBox:'Makanan halal dalam kotak',foodOnly:'Food Only – makanan siap dihantar',snackBox:'Kotak snek & rehat kopi halal'},
@@ -34,13 +34,13 @@ form:'Beritahu kami keperluan rombongan anda',formHelp:'Isi maklumat bertanda *.
 },
 id:{
 title:'Katering Halal Bangkok untuk Rombongan & Tim Olahraga | EED HALAL',
-desc:'Pengantaran makanan halal yang dimasak segar untuk hotel, rombongan wisata, tim olahraga, dan acara perusahaan di Bangkok.',
+desc:"Makanan halal siap saji untuk acara, hotel, restoran, rombongan dan tim olahraga di Bangkok. Harga grosir per kg berat protein mentah.",
 hero:'Makanan halal lezat untuk rombongan Anda di Bangkok',
-lead:'Nikmati hidangan Thailand dan India yang dimasak segar. Kami membantu merencanakan menu untuk rombongan wisata, tim olahraga, hotel, dan acara perusahaan di Bangkok, baik untuk satu kali makan maupun beberapa hari.',
+lead:"Pilih hidangan Thailand dan India untuk acara, hotel, restoran, rombongan wisata atau tim olahraga Anda. Pesan untuk disajikan atau dijual kembali dengan harga grosir yang sama.",
 cta:'Minta penawaran harga',line:'Hubungi melalui LINE',photo:'Contoh hidangan EED HALAL',
 who:'Makanan sesuai jadwal Anda',features:[['Tim olahraga','Ceritakan jadwal latihan atau pertandingan, jumlah peserta, dan selera makanan. Kami dapat mengusulkan menu yang sesuai, termasuk pilihan tidak pedas atau kurang pedas.'],['Hotel & rombongan wisata','Rencanakan sarapan, makan siang, atau makan malam sesuai jadwal perjalanan dan tempat pengantaran.'],['Rombongan perusahaan','Pesan hidangan untuk rapat atau acara yang sudah memiliki peralatan dan staf penyajian.']],
 inc:'Food Only: apa saja yang termasuk?',included:'Kami menyiapkan hidangan halal yang siap diantar pada waktu yang disepakati. Menu dan jumlah disesuaikan dengan kebutuhan rombongan.',
-excluded:'Tidak termasuk peralatan prasmanan, penghangat makanan, alat makan, dan staf penyajian di lokasi. Harga makanan dan pengantaran dikonfirmasi dalam penawaran. Lokasi di luar Bangkok diperiksa terlebih dahulu.',
+excluded:"Biaya pengantaran, peralatan prasmanan, penghangat makanan, alat makan, dan staf penyajian di lokasi tidak termasuk. Harga makanan mengikuti daftar harga grosir; biaya pengantaran dikonfirmasi terpisah. Lokasi di luar Bangkok diperiksa terlebih dahulu.",
 trust:'Rasa yang membuat pelanggan ingin memesan lagi',review:'Pelanggan kami memuji kelezatan makanan, termasuk nasi goreng. Ada tim yang menyatakan ingin memesan lagi. Lihat ulasan pelanggan asli di situs kami (bahasa Inggris).',
 readReviews:'Baca ulasan pelanggan',cert:'Untuk dokumen sertifikasi halal terkini, hubungi tim kami sebelum memesan.',certLink:'Informasi dokumen halal (English)',
 other:'Pilihan layanan lainnya',services:{buffet:'Prasmanan halal dengan layanan',mealBox:'Nasi kotak halal',foodOnly:'Food Only – makanan siap diantar',snackBox:'Snack box & coffee break halal'},
@@ -48,13 +48,13 @@ form:'Ceritakan kebutuhan rombongan Anda',formHelp:'Isi kolom bertanda *. Kami a
 },
 ar:{
 title:'توصيل طعام حلال في بانكوك للمجموعات والفرق الرياضية | EED HALAL',
-desc:'وجبات حلال طازجة مع التوصيل إلى الفنادق والمجموعات السياحية والفرق الرياضية ومناسبات الشركات في بانكوك.',
+desc:"وجبات حلال جاهزة للتقديم للمناسبات والفنادق والمطاعم والمجموعات والفرق الرياضية في بانكوك، بأسعار الجملة لكل كيلوغرام من البروتين قبل الطهي.",
 hero:'طعام حلال شهي لمجموعتكم في بانكوك',
-lead:'استمتعوا بأطباق تايلاندية وهندية طازجة التحضير. نساعدكم على تخطيط وجبات المجموعات السياحية والفرق الرياضية والفنادق ومناسبات الشركات في بانكوك، سواء لوجبة واحدة أو لعدة أيام.',
+lead:"اختر أطباقاً تايلاندية وهندية لمناسبتك أو فندقك أو مطعمك أو مجموعتك أو فريقك الرياضي. اطلب الطعام للتقديم أو لإعادة البيع بأسعار الجملة نفسها.",
 cta:'اطلب عرض سعر',line:'تواصل عبر LINE',photo:'مثال على أطباق EED HALAL',
 who:'وجبات تناسب جدولكم',features:[['الفرق الرياضية','أخبرونا بجدول التدريب أو المباريات وعدد المشاركين وتفضيلاتهم الغذائية. يمكننا اقتراح وجبات مناسبة، بما فيها خيارات غير حارة أو قليلة التوابل.'],['الفنادق والمجموعات السياحية','خططوا لمواعيد الإفطار والغداء والعشاء وفق برنامج الرحلة ومكان التوصيل.'],['مجموعات الشركات','اطلبوا وجبات للاجتماعات والمناسبات التي يتوفر فيها بالفعل طاقم تقديم الطعام والمعدات.']],
 inc:'ماذا تشمل خدمة الطعام فقط؟',included:'طعام حلال مطهو ومعبأ للتوصيل المتفق عليه. نخطط للقائمة والكميات وفق احتياجات المجموعة.',
-excluded:'لا تشمل الخدمة تجهيز البوفيه أو معدات تسخين الطعام أو أدوات المائدة أو طاقم التقديم في الموقع. تُحدد تكلفة الطعام والتوصيل في عرض السعر. ويخضع التوصيل خارج بانكوك للمراجعة.',
+excluded:"لا تشمل الأسعار رسوم التوصيل أو معدات البوفيه أو أجهزة تسخين الطعام أو أدوات المائدة أو طاقم الخدمة في الموقع. تُحسب أسعار الطعام وفق قائمة أسعار الجملة، وتُحدد رسوم التوصيل بشكل منفصل. يُرجى الاستفسار عن التوصيل خارج بانكوك.",
 trust:'نكهات تدفع عملاءنا إلى تكرار الطلب',review:'أشاد عملاؤنا بمذاق الطعام، بما في ذلك أطباق الأرز المقلي، وأعرب بعضهم عن رغبتهم في الطلب مجدداً. اطّلعوا على آراء العملاء الحقيقية على موقعنا باللغة الإنجليزية.',
 readReviews:'اطّلع على آراء العملاء',cert:'للتأكد من وثائق شهادة الحلال الحالية، يرجى التواصل مع فريقنا قبل الحجز.',certLink:'معلومات وثائق الحلال (بالإنجليزية)',
 other:'خدمات أخرى',services:{buffet:'بوفيه حلال مع خدمة التقديم',mealBox:'وجبات حلال معبأة في علب',foodOnly:'طعام جاهز للتوصيل فقط',snackBox:'علب وجبات خفيفة واستراحات القهوة الحلال'},
@@ -293,12 +293,12 @@ function patchCaseTeaser(html,lang){
 let changed=0;
 function plan(p,s){let old;try{old=read(p)}catch{old=''};const norm=x=>x.replaceAll('\r\n','\n');if(norm(old)===norm(s))return;changed++;if(process.argv.includes('--write')){mkdirSync(path.dirname(path.join(root,p)),{recursive:true});writeFileSync(path.join(root,p),s,'utf8');console.log('Updated '+p)}else console.log('Drift '+p)}
 for(const [lang,d] of Object.entries(copy)){
-  plan(langs[lang].slice(1),patchFoodOnlyPricing(patchFoodOnlyImage(output(lang,d),lang),lang,esc));
+  plan(langs[lang].slice(1),patchFoodOnlyPricing(patchFoodOnlyImage(output(lang,d),lang),lang,esc,rules));
   for(const page of ['popular-menu.html','contact.html'])plan(pagePaths(page)[lang].slice(1),extraPage(lang,d,page));
   plan(lang+'/index.html',homePage(lang,d));
 }
 for(const home of ['index.html','en/index.html'])plan(home,patchHomeAlternates(read(home).replaceAll('\r\n','\n')));
-for(const lang of ['th','en'])plan(langs[lang].slice(1),patchFoodOnlyPricing(patchFoodOnlyImage(patchCaseTeaser(read(langs[lang].slice(1)).replaceAll('\r\n','\n'),lang),lang),lang,esc));
+for(const lang of ['th','en'])plan(langs[lang].slice(1),patchFoodOnlyPricing(patchFoodOnlyImage(patchCaseTeaser(read(langs[lang].slice(1)).replaceAll('\r\n','\n'),lang),lang),lang,esc,rules));
 for(const lang of Object.keys(langs))plan(casePath(lang).slice(1),casePage(lang));
 if(changed&&!process.argv.includes('--write'))process.exitCode=1;
 console.log('International pages '+(changed?'changed/drift '+changed:'verified'));
