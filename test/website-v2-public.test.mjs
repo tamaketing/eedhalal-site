@@ -377,3 +377,26 @@ test('Food Only uses the owner-provided crispy dory image in all five service pa
    assert.ok(!read(lang+page).includes(img),lang+page+' keep unrelated image');
  }
 });
+
+test('Buffet service uses the original guest-serving photo and preserves the people in its crop',()=>{
+ const img='/img/buffet-guests-serving.webp';
+ const binary=readFileSync(new URL(img.slice(1),root));
+ assert.equal(binary.slice(0,4).toString(),'RIFF');
+ assert.equal(binary.slice(8,12).toString(),'WEBP');
+ assert.equal(binary.length,171418);
+ for(const lang of ['', 'en/']){
+  const page=read(lang+'buffet.html');
+  const hero=page.match(/<div class="catering-hero-image buffet-guests-hero">[\s\S]*?<\/div>/)?.[0];
+  assert.ok(hero?.includes('img/buffet-guests-serving.webp'),lang);
+  assert.match(hero,/width="1024" height="1536"/);
+  assert.ok(page.includes('property="og:image" content="https://eedhalal.com'+img+'"'),lang);
+  for(const f of ['index.html','catering.html']){
+   const html=read(lang+f);
+   const card=html.match(/<article class="catering-fact-card" data-service="buffet">[\s\S]*?<\/article>/)?.[0];
+   assert.ok(card?.includes('src="'+img+'"'),lang+f);
+   assert.match(card,/width="1024" height="1536"/);
+   assert.ok(html.includes('/img/food-only-crispy-dory.webp'),lang+f);
+  }
+ }
+ assert.ok(read('css/style.css').includes('.catering-fact-card[data-service="buffet"] .service-card-image img,.buffet-guests-hero img{object-position:center 20%;}'));
+});
