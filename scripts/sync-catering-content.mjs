@@ -87,7 +87,7 @@ export function renderCatalog(rules, en, detailId, floors = null, visual = false
   const url = (id) => new URL(rules.urls[id === 'mealBox' ? 'corporate' : id]).pathname.replace(/^\//, en ? '/en/' : '/');
   const cards = ids.map((id) => {
     const name = names[rules.positioning.servicePriority.indexOf(id)] || rules.services[id][en ? 'nameEn' : 'nameTh'];
-    const images = {buffet:'buffet-hero-setup.jpg',mealBox:'premium-set.jpg',foodOnly:'buffet-menu-pad.jpg',snackBox:'snackbox/set50-2-1.jpg'};
+    const images = {buffet:'buffet-hero-setup.jpg',mealBox:'premium-set.jpg',foodOnly:'food-only-crispy-dory.webp',snackBox:'snackbox/set50-2-1.jpg'};
     const labels = {buffet: en?'Full-service buffet':'จัดไลน์พร้อมทีมบริการ',mealBox: en?'Meetings and corporate meals':'ประชุมและอาหารพนักงาน',foodOnly: en?'Hotels, tour groups and sports teams':'โรงแรม กรุ๊ปทัวร์ และทีมกีฬา',snackBox: en?'Meeting breaks':'พักเบรกประชุม'};
     const photo = visual && images[id] ? '<a class="service-card-image" href="'+url(id)+'"><img src="/img/'+images[id]+'" alt="'+escape(name)+'" width="440" height="260" loading="lazy" decoding="async"></a>' : '';
     const label = visual && labels[id] ? '<span class="service-card-label">'+escape(labels[id])+'</span>' : '';

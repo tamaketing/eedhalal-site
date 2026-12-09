@@ -353,3 +353,27 @@ test('customer-facing copy avoids system language and obsolete service sales on 
 });
 
 test('both article indexes render the shared navigation and language menu',()=>{for(const f of ['blog/index.html','en/blog/index.html']){const h=read(f);assert.match(h,/<div id="nav"><\/div>/);assert.doesNotMatch(h,/<div id="header"><\/div>/);}});
+
+test('Food Only uses the owner-provided crispy dory image in all five service pages and shared service cards',()=>{
+ const img='/img/food-only-crispy-dory.webp';
+ const binary=readFileSync(new URL(img.slice(1),root));
+ assert.equal(binary.slice(0,4).toString(),'RIFF');
+ assert.equal(binary.slice(8,12).toString(),'WEBP');
+ assert.equal(binary.length,225432);
+ for(const lang of ['', 'en/', 'ms/', 'id/', 'ar/']){
+   const html=read(lang+'food-only.html');
+   const fig=html.match(/<figure class="v2-food-photo">[\s\S]*?<\/figure>/)?.[0];
+   assert.ok(fig?.includes('src="'+img+'"'),lang);
+   assert.match(fig,/width="1254" height="1254"/);
+   assert.match(fig,/alt="[^"]+"/);
+   assert.ok(html.includes('property="og:image" content="https://eedhalal.com'+img+'"'),lang);
+   assert.ok(html.includes('property="og:image:alt"'),lang);
+ }
+ for(const lang of ['', 'en/'])for(const page of ['index.html','catering.html']){
+   const card=read(lang+page).match(/<article class="catering-fact-card" data-service="foodOnly">[\s\S]*?<\/article>/)?.[0];
+   assert.ok(card?.includes('src="'+img+'"'),lang+page);
+ }
+ for(const lang of ['ms/','id/','ar/'])for(const page of ['index.html','popular-menu.html','contact.html']){
+   assert.ok(!read(lang+page).includes(img),lang+page+' keep unrelated image');
+ }
+});

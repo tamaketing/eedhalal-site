@@ -261,6 +261,26 @@ function casePage(lang){
  const footer=local?'<footer class="v2-int-footer"><div class="container"><p>'+esc(copy[lang].footer)+'</p>'+picker(lang,c.lang,CASE_PAGE)+'<a href="/'+lang+'/contact.html">'+esc(navLabels[lang].contact)+'</a></div></footer>':read(langs[lang].slice(1)).match(/<!-- BUSINESS-RULES:SERVICE-LINKS -->[\s\S]*?<!-- \/BUSINESS-RULES:SERVICE-LINKS -->/)[0]+'\n<div id="footer"></div>';
  return '<!DOCTYPE html>\n<html lang="'+lang+'"'+(lang==='ar'?' dir="rtl"':'')+'>\n<head>\n'+gtm+'\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>'+esc(c.title)+'</title>\n<meta name="description" content="'+esc(c.desc)+'">\n<meta name="robots" content="index,follow,max-image-preview:large">\n<link rel="canonical" href="'+url+'">\n'+alternates(CASE_PAGE)+'\n<link rel="stylesheet" href="/css/style.css">\n<link rel="icon" type="image/jpeg" href="/img/logo.jpg">\n<link rel="llms.txt" href="/llms.txt">\n<meta property="og:type" content="article">\n<meta property="og:title" content="'+esc(c.title)+'">\n<meta property="og:description" content="'+esc(c.desc)+'">\n<meta property="og:url" content="'+url+'">\n<meta property="og:image" content="'+origin+CASE_IMAGE+'">\n<meta property="og:image:alt" content="'+esc(c.photoAlt)+'">\n<script type="application/ld+json">\n'+JSON.stringify(graph,null,2)+'\n</script>\n</head>\n<body class="website-v2'+(local?' v2-international':'')+'">\n'+gtmBody+'\n'+header+'\n<main id="main-content"'+(local?' data-urgency="active"':'')+'>\n'+(local?urgencyBanner(lang)+'\n':'')+switcher+'\n'+main+'\n</main>\n'+footer+'\n<script src="/js/business-data.js"></script>\n<script src="/js/main.js" defer></script>\n</body>\n</html>\n';
 }
+// The user-supplied Food Only photo is shared across the five service pages only.
+const foodOnlyImage='/img/food-only-crispy-dory.webp';
+const foodOnlyPhotoCopy={
+  th:['ปลาดอรี่ทอดกรอบสีทองในถาดสแตนเลส','ปลาดอรี่ทอดกรอบ — ตัวอย่างเมนูอาหารพร้อมส่งของเรา'],
+  en:['Golden crispy breaded dory in a stainless steel tray','Crispy breaded dory — an example of our Food Only menu'],
+  ms:['Ikan dori goreng rangup dalam dulang keluli tahan karat','Ikan dori goreng rangup — contoh hidangan kami yang siap dihantar'],
+  id:['Ikan dori goreng tepung renyah dalam nampan baja tahan karat','Ikan dori goreng tepung — contoh hidangan siap antar kami'],
+  ar:['سمك دوري مقلي بتغليفة ذهبية مقرمشة في صينية من الفولاذ المقاوم للصدأ','سمك دوري مقرمش — مثال على أطباقنا الجاهزة للتوصيل']
+};
+function patchFoodOnlyImage(html,lang){
+ const [alt,caption]=foodOnlyPhotoCopy[lang];
+ const figure=/<figure class="v2-food-photo">[\s\S]*?<\/figure>/;
+ if(!figure.test(html))throw Error('Missing Food Only hero figure: '+lang);
+ const og=/<meta property="og:image" content="[^"]+">/;
+ if(!og.test(html))throw Error('Missing Food Only share image: '+lang);
+ return html.replace(figure,'<figure class="v2-food-photo"><img src="'+foodOnlyImage+'" alt="'+esc(alt)+'" width="1254" height="1254" loading="eager" fetchpriority="high"><figcaption>'+esc(caption)+'</figcaption></figure>')
+   .replace(/<meta property="og:image:alt" content="[^"]*">\r?\n?/g,'')
+   .replace(og,'<meta property="og:image" content="'+origin+foodOnlyImage+'">\n<meta property="og:image:alt" content="'+esc(alt)+'">');
+}
+
 function patchCaseTeaser(html,lang){
  const block=renderCaseTeaser(lang,esc),re=/<!-- CASE:SPORTS:START -->[\s\S]*?<!-- CASE:SPORTS:END -->/;
  if(re.test(html))return html.replace(re,()=>block);
@@ -272,12 +292,12 @@ function patchCaseTeaser(html,lang){
 let changed=0;
 function plan(p,s){let old;try{old=read(p)}catch{old=''};const norm=x=>x.replaceAll('\r\n','\n');if(norm(old)===norm(s))return;changed++;if(process.argv.includes('--write')){mkdirSync(path.dirname(path.join(root,p)),{recursive:true});writeFileSync(path.join(root,p),s,'utf8');console.log('Updated '+p)}else console.log('Drift '+p)}
 for(const [lang,d] of Object.entries(copy)){
-  plan(langs[lang].slice(1),output(lang,d));
+  plan(langs[lang].slice(1),patchFoodOnlyImage(output(lang,d),lang));
   for(const page of ['popular-menu.html','contact.html'])plan(pagePaths(page)[lang].slice(1),extraPage(lang,d,page));
   plan(lang+'/index.html',homePage(lang,d));
 }
 for(const home of ['index.html','en/index.html'])plan(home,patchHomeAlternates(read(home).replaceAll('\r\n','\n')));
-for(const lang of ['th','en'])plan(langs[lang].slice(1),patchCaseTeaser(read(langs[lang].slice(1)).replaceAll('\r\n','\n'),lang));
+for(const lang of ['th','en'])plan(langs[lang].slice(1),patchFoodOnlyImage(patchCaseTeaser(read(langs[lang].slice(1)).replaceAll('\r\n','\n'),lang),lang));
 for(const lang of Object.keys(langs))plan(casePath(lang).slice(1),casePage(lang));
 if(changed&&!process.argv.includes('--write'))process.exitCode=1;
 console.log('International pages '+(changed?'changed/drift '+changed:'verified'));
