@@ -113,3 +113,17 @@ test('Food Only discovery copy and resale FAQ are consistent across all five lan
  assert.deepEqual(inspectFoodPricing(file,html,lang,rules),[],file);
  }
 });
+
+test('English catering and buffet pages distinguish purchase intent and match canonical facts',()=>{
+ const r=JSON.parse(read('data/business-rules.json')),b=r.services.buffet;
+ for(const file of ['en/catering.html','en/buffet.html']){
+  const h=read(file),title=/<title>([^<]*)<\/title>/.exec(h)[1],desc=/<meta name="description" content="([^"]*)">/.exec(h)[1];
+  assert.ok(h.includes('<meta property="og:title" content="'+title+'">'));
+  assert.ok(h.includes('<meta property="og:description" content="'+desc+'">'));
+  const g=[...h.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].flatMap(m=>JSON.parse(m[1])['@graph']||[]);
+  const page=g.find(n=>n['@type']==='WebPage');assert.equal(page.name,title);assert.equal(page.description,desc);
+  assert.ok(!/We compare 6 services|Hub for 2 halal catering formats/.test(h));
+  if(file.includes('buffet')){assert.ok(title.includes('From '+b.priceFrom+' THB/guest'));assert.ok(desc.includes('minimum '+b.minimumGuests+' guests'));assert.ok(!/href="\.\.\/(catering|halal-cert)\.html"/.test(h));}
+  else {assert.ok(title.includes('Halal Catering Bangkok'));assert.equal(g.find(n=>n['@type']==='CollectionPage').mainEntity.itemListElement.length,r.positioning.servicePriority.length);assert.ok(!/<h1[^>]*>[^<]*30\+ Guests/.test(h));}
+ }
+});

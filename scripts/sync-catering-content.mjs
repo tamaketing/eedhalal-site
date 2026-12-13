@@ -136,6 +136,7 @@ export async function syncCateringContent({ write = false } = {}) {
     if (/<meta\b[^>]*name=["']robots["'][^>]*content=["'][^"']*noindex/i.test(html)) continue;
     const en = file.startsWith('en/');
     const base = en ? file.slice(3) : file;
+    if (en) html = patchEnglishCateringDiscovery(html,base,rules);
     if (base === 'corporate.html') {
       const previous = /<!-- CORPORATE-SALES:START -->[\s\S]*?<!-- CORPORATE-SALES:END -->|<!-- Page Header -->[\s\S]*?(?=<!-- Key Features -->)/;
       if (!previous.test(html)) throw new Error('Missing corporate sales block: ' + file);
@@ -227,6 +228,18 @@ export async function syncCateringContent({ write = false } = {}) {
           const next = { name: en ? 'Halal Catering Bangkok | EED HALAL' : 'รับจัดเลี้ยงฮาลาล กรุงเทพ | EED HALAL', description: summary, offers: catalog.itemListElement };
           for (const [key, value] of Object.entries(next)) if (JSON.stringify(node[key]) !== JSON.stringify(value)) { node[key] = value; changed = true; }
         }
+        if (en && base === 'catering.html' && node['@type'] === 'CollectionPage') {
+          const next={name:'Halal Catering Bangkok | EED HALAL',description:'Compare four halal catering services in Bangkok: buffet, meal boxes, Food Only and snack boxes.',mainEntity:{'@type':'ItemList',name:'Halal Catering Services',itemListElement:catalog.itemListElement.map((offer,i)=>({'@type':'ListItem',position:i+1,item:offer.itemOffered}))}};
+          for(const [key,value] of Object.entries(next))if(JSON.stringify(node[key])!==JSON.stringify(value)){node[key]=value;changed=true;}
+        }
+        if (en && base === 'catering.html' && node['@type'] === 'HowTo') {
+          const next={description:'Choose the halal catering service that fits your event, then confirm your quotation.',step:[
+            {'@type':'HowToStep',position:1,name:'Share your event details',text:'Tell us the event type, guest count, date, time, venue and budget.'},
+            {'@type':'HowToStep',position:2,name:'Get a quotation',text:'Choose buffet, meal boxes, Food Only or snack boxes. Confirm the menu, quantity, delivery and service scope with our team.'},
+            {'@type':'HowToStep',position:3,name:'Confirm your booking',text:'Confirm the agreed menu, quantity and quotation before the event.'}]};
+          for(const [key,value] of Object.entries(next))if(JSON.stringify(node[key])!==JSON.stringify(value)){node[key]=value;changed=true;}
+          if(node.totalTime){delete node.totalTime;changed=true;}
+        }
         if (node['@type'] === 'WebPage') {
           const title = /<title>([^<]*)<\/title>/.exec(html)?.[1];
           const description = /<meta\b[^>]*name="description"[^>]*content="([^"]*)"/.exec(html)?.[1];
@@ -279,4 +292,29 @@ export async function syncCateringContent({ write = false } = {}) {
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   if (process.argv.length !== 3 || !['--check', '--write'].includes(process.argv[2])) throw new Error('Use --check or --write');
   await syncCateringContent({ write: process.argv[2] === '--write' });
+}
+
+// English landing pages target different purchase intents; pricing always comes from the business rules.
+export function patchEnglishCateringDiscovery(html,base,rules){
+  const b=rules.services.buffet;
+  const buffet=base==='buffet.html';
+  if(!buffet&&base!=='catering.html')return html;
+  const title=buffet?'Halal Buffet Bangkok | From '+b.priceFrom+' THB/guest | EED HALAL':'Halal Catering Bangkok | Corporate Events & Buffets | EED HALAL';
+  const description=buffet?'Book a halal buffet in Bangkok from '+b.priceFrom+' THB/guest, minimum '+b.minimumGuests+' guests. Choose your menu; includes setup, refills and '+b.serviceHours+'-hour on-site service.':'Plan your Bangkok event with halal buffet catering, office meal boxes, prepared food or snack boxes. Buffet from '+b.priceFrom+' THB/guest. Request a quote.';
+  const replace=(re,v)=>{if(!re.test(html))throw Error('Missing English catering discovery element: '+base+' '+re);html=html.replace(re,v);};
+  replace(/<title>[^<]*<\/title>/,()=>'<title>'+escape(title)+'</title>');
+  for(const [key,value] of [['name="description"',description],['property="og:title"',title],['property="og:description"',description],['name="twitter:title"',title],['name="twitter:description"',description]])replace(new RegExp('(<meta '+key+' content=")[^"]*(">)'),(_,a,z)=>a+escape(value)+z);
+  const heading=buffet?'Halal Buffet Catering in Bangkok<br>Choose your menu, we handle the service':'Halal Catering in Bangkok<br>For corporate events, meetings and private functions';
+  const intro=buffet?'Choose a halal buffet for your Bangkok event from '+b.priceFrom+' THB per guest, with a minimum of '+b.minimumGuests+' guests. Our team sets up the buffet, refills dishes and provides '+b.serviceHours+' hours of on-site service. For current <a href="halal-cert.html" style="color:var(--primary);text-decoration:underline;text-underline-offset:3px">halal documentation</a>, contact our team before booking.':'Plan a corporate meeting, company dinner or private event in Bangkok with EED HALAL. Choose a full-service <a href="buffet.html">halal buffet</a>, office meal boxes, prepared food or snack boxes to suit your venue. Buffet starts at '+b.priceFrom+' THB per guest for '+b.minimumGuests+' guests or more; meal boxes start at '+rules.services.mealBox.minimumOrder+' boxes per order. Ask our team about current <a href="halal-cert.html">halal documentation</a> before booking.';
+  replace(/(<h1\b[^>]*>)[\s\S]*?(<\/h1>\s*<p\b[^>]*>)[\s\S]*?(<\/p>)/,(_,a,c,z)=>a+heading+c+intro+z);
+  if(buffet){
+    html=html.replace(/href="\.\.\/(index|catering|halal-cert)\.html"/g,'href="$1.html"');
+    html=html.replace(/Pick from all \d+ categories yourself/g,'Pick from all '+b.serviceCategories+' categories yourself');
+  }else{
+    html=html.replace(/Catering for Events of \d+\+ Guests<br>Buffet, Meal Boxes, Food Only and Snack Boxes: Pick What Fits Your Event/,'Choose the Right Halal Catering Service<br>Buffet, Meal Boxes, Food Only and Snack Boxes');
+    html=html.replace(/<div><strong>\d+\+ guests<\/strong><span>For events of many sizes<\/span><\/div>/,'<div><strong>'+b.minimumGuests+'+ guests</strong><span>Full-service buffet</span></div>');
+    html=html.replace('Bulk serving (1 pot serves 30–40 people)','Buffet service with menu choices');
+    html=html.replace('Events from 30+ guests, with buffet or buffet depending on your company\'s setup','Full-service buffet for company dinners; meal boxes or Food Only for other setups');
+  }
+  return html;
 }
