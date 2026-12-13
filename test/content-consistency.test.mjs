@@ -101,3 +101,15 @@ test('legacy per-menu claims cannot hide behind alternate wording',()=>{
  }
  assert.deepEqual(inspectClaims('en/blog/halal-box.html','Thai menus at a minimum of 10 boxes per menu and Indian menus at a minimum of 10 boxes per menu.',r),[]);
 });
+
+test('Food Only discovery copy and resale FAQ are consistent across all five languages',()=>{
+ const rules=JSON.parse(read('data/business-rules.json'));
+ for(const lang of LANGS){const file=(lang==='th'?'':lang+'/')+'food-only.html',html=read(file);
+ const title=/<title>([^<]*)<\/title>/.exec(html)[1];const description=/<meta name="description" content="([^"]*)">/.exec(html)[1];
+ assert.match(title,lang==='th'?/ขายส่ง/:lang==='en'?/Wholesale/:lang==='ms'?/Borong/:lang==='id'?/Grosir/:/بالجملة/);
+ assert.ok(html.includes('<meta property="og:title" content="'+title+'">'));assert.ok(html.includes('<meta property="og:description" content="'+description+'">'));
+ const faq=/<section id="food-only-faq"[\s\S]*?<\/section>/.exec(html)?.[0];assert.ok(faq,file);assert.equal((faq.match(/<h3>/g)||[]).length,5);
+ const graph=[...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].flatMap(m=>JSON.parse(m[1])['@graph']||[]);const page=graph.find(n=>n['@type']==='WebPage');assert.equal(page.name,title);assert.equal(page.description,description);
+ assert.deepEqual(inspectFoodPricing(file,html,lang,rules),[],file);
+ }
+});

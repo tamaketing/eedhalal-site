@@ -310,7 +310,7 @@ export function patchFoodOnlyPricing(html,lang,esc,rules){
  const list=items=>'<ul class="v2-bullets">'+items.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>';
  const table=(heading,names,prices)=>'<article class="food-price-card"><h3>'+esc(heading)+'</h3><table aria-label="'+esc(heading)+'"><tbody>'+names.map((name,i)=>'<tr><th scope="row">'+esc(name)+'</th><td><bdi>'+prices[i]+'</bdi> <small>'+esc(unit)+'</small></td></tr>').join('')+'</tbody></table></article>';
  const quote=lang==='th'?'/catering-brief.html?service=foodOnly':lang==='en'?'/en/catering-brief.html?service=foodOnly':'#brief';
- const block='<!-- FOOD-ONLY-PRICING:START -->\n<section id="food-only-pricing" class="section v2-section v2-sand"><div class="container"><h2>'+esc(title)+'</h2><p>'+esc(intro)+'</p><p class="food-price-formula">'+esc(formula)+'</p><div class="food-price-grid">'+table(heads[0],cook,cooking)+table(heads[1],meat,protein)+table(heads[2],dish,pairs.map(([a,b])=>cooking[a]+protein[b]))+'</div><p class="food-price-formula">'+esc(example.replace('{qty}',String(exampleQuantityKg)).replace('{price}',format(examplePrice)).replace('{total}',format(exampleQuantityKg*examplePrice)))+'</p><h3>'+esc(terms)+'</h3>'+list(notes)+'<a class="btn btn-primary" href="'+quote+'">'+esc(cta)+'</a></div></section>\n<section class="section v2-section"><div class="container food-price-audiences"><article><h2>'+esc(events)+'</h2>'+list(eventList)+'</article><article><h2>'+esc(b2b)+'</h2><p>'+esc(b2bText)+'</p><a class="btn btn-outline" href="'+quote+'">'+esc(cta)+'</a></article></div></section>\n<!-- FOOD-ONLY-PRICING:END -->';
+ const block='<!-- FOOD-ONLY-PRICING:START -->\n<section id="food-only-pricing" class="section v2-section v2-sand"><div class="container"><h2>'+esc(title)+'</h2><p>'+esc(intro)+'</p><p class="food-price-formula">'+esc(formula)+'</p><div class="food-price-grid">'+table(heads[0],cook,cooking)+table(heads[1],meat,protein)+table(heads[2],dish,pairs.map(([a,b])=>cooking[a]+protein[b]))+'</div><p class="food-price-formula">'+esc(example.replace('{qty}',String(exampleQuantityKg)).replace('{price}',format(examplePrice)).replace('{total}',format(exampleQuantityKg*examplePrice)))+'</p><h3>'+esc(terms)+'</h3>'+list(notes)+'<a class="btn btn-primary" href="'+quote+'">'+esc(cta)+'</a></div></section>\n<section class="section v2-section"><div class="container food-price-audiences"><article><h2>'+esc(events)+'</h2>'+list(eventList)+'</article><article><h2>'+esc(b2b)+'</h2><p>'+esc(b2bText)+'</p><a class="btn btn-outline" href="'+quote+'">'+esc(cta)+'</a></article></div></section>\n'+renderFoodOnlyFaq(lang,esc)+'\n<!-- FOOD-ONLY-PRICING:END -->';
  const start=html.indexOf('<!-- FOOD-ONLY-PRICING:START -->'), endMarker='<!-- FOOD-ONLY-PRICING:END -->';
  if(start>=0){const end=html.indexOf(endMarker,start);if(end<0)throw Error('Missing end');return html.slice(0,start)+block+html.slice(end+endMarker.length);}
  const hero=html.indexOf('<section class="v2-service-hero">'), end=html.indexOf('</section>',hero);
@@ -323,4 +323,108 @@ export function renderFoodOnlyKnowledge(rules){
  const c=copy.en[5],p=copy.en[6],d=copy.en[7];
  const fmt=(names,values)=>names.map((n,i)=>n+" "+values[i]).join("; ");
  return ["## Food Only wholesale rates","All rates are THB per kg of raw protein before cooking. The same wholesale prices apply to event customers, restaurants and hotels ordering for resale or service.","- Cooking charges: "+fmt(c,r.cooking)+".","- Protein charges (added to cooking charges): "+fmt(p,r.protein)+".","- Example totals: "+fmt(d,r.examples.map(([a,b])=>r.cooking[a]+r.protein[b]))+".","- Includes seasonings, vegetables and other ingredients for the selected recipe. Excludes delivery, catering equipment and service staff. Confirm quantities, availability and delivery separately.","- "+rules.urls.foodOnly].join("\n");
+}
+
+// Localized discovery copy, shared by the public pages and their metadata.
+const discovery={
+  "th": {
+    "title": "อาหารฮาลาลขายส่ง กรุงเทพฯ | เหมากิโล Food Only | EED HALAL",
+    "h1": "อาหารฮาลาลพร้อมส่ง ราคาขายส่ง คิดเป็นกิโลกรัม",
+    "desc": "อาหารฮาลาลปรุงพร้อมเสิร์ฟในกรุงเทพฯ สำหรับร้านอาหาร โรงแรม งานเลี้ยง และทีมกีฬา ราคาขายส่งเดียวกัน คิดจากน้ำหนักเนื้อสัตว์ก่อนปรุง",
+    "lead": "เลือกเมนูอาหารฮาลาลปรุงพร้อมรับประทานสำหรับงานเลี้ยง โรงแรม ร้านอาหาร กรุ๊ปทัวร์ และทีมกีฬา จะนำไปเสิร์ฟหรือจำหน่ายต่อก็ใช้ราคาขายส่งเดียวกัน คิดราคาตามน้ำหนักเนื้อสัตว์ก่อนปรุง",
+    "note": "ดูราคาค่าปรุงและค่าเนื้อสัตว์ได้ด้านล่าง ค่าขนส่งคิดแยก",
+    "faq": "คำถามที่พบบ่อยเกี่ยวกับอาหารฮาลาลขายส่ง",
+    "qs": [
+      "ร้านอาหารหรือโรงแรมสั่งไปขายต่อได้ไหม?",
+      "ราคาขายส่งคิดอย่างไร?",
+      "น้ำหนัก 1 กิโลกรัมหมายถึงอะไร?",
+      "ราคานี้รวมอะไรบ้าง?",
+      "สั่งอาหารสำหรับหลายมื้อหรือหลายวันได้ไหม?"
+    ],
+    "formula": "คิดจากค่าปรุงบวกค่าเนื้อสัตว์ตามประเภทเมนู ใช้ราคาขายส่งเดียวกันทุกกลุ่มลูกค้า",
+    "schedule": "ได้ แจ้งเมนู จำนวนผู้รับประทาน วันที่ เวลา และสถานที่จัดส่งให้ทีมงานตรวจคิวและวางแผนปริมาณอาหาร"
+  },
+  "en": {
+    "title": "Wholesale Halal Food Bangkok | Bulk Prepared Meals | EED HALAL",
+    "h1": "Ready-to-serve halal food at wholesale prices in Bangkok",
+    "desc": "Order halal prepared food for restaurants, hotels, events and sports teams in Bangkok. Same wholesale rates for everyone, based on raw protein weight.",
+    "lead": "Choose freshly prepared halal dishes for restaurants, hotels, events, tour groups and sports teams. Order for resale or serve your guests at the same wholesale rates, calculated per kg of raw protein before cooking.",
+    "note": "See cooking and protein charges below. Delivery is quoted separately.",
+    "faq": "Frequently asked questions about wholesale halal food",
+    "qs": [
+      "Can restaurants and hotels order food for resale?",
+      "How are wholesale prices calculated?",
+      "What does one kilogram mean?",
+      "What is included in the price?",
+      "Can I order meals for several days?"
+    ],
+    "formula": "Add the cooking charge and protein charge for your chosen dish. The same wholesale rates apply to every customer.",
+    "schedule": "Yes. Tell us your menu, guest count, delivery dates, times and locations so our team can check availability and plan quantities."
+  },
+  "ms": {
+    "title": "Makanan Halal Borong di Bangkok | Pesanan per Kg | EED HALAL",
+    "h1": "Makanan halal siap dihidangkan pada harga borong di Bangkok",
+    "desc": "Pesan makanan halal untuk restoran, hotel, majlis dan pasukan sukan di Bangkok. Harga borong yang sama untuk semua, mengikut berat protein mentah.",
+    "lead": "Pilih hidangan halal untuk restoran, hotel, majlis, rombongan pelancong dan pasukan sukan. Pesan untuk dijual semula atau dihidangkan kepada tetamu pada harga borong yang sama, mengikut berat protein sebelum dimasak.",
+    "note": "Lihat caj memasak dan harga protein di bawah. Caj penghantaran dikira berasingan.",
+    "faq": "Soalan lazim tentang makanan halal borong",
+    "qs": [
+      "Bolehkah restoran dan hotel membuat pesanan untuk dijual semula?",
+      "Bagaimana harga borong dikira?",
+      "Apakah maksud satu kilogram?",
+      "Apakah yang termasuk dalam harga?",
+      "Bolehkah saya memesan makanan untuk beberapa hari?"
+    ],
+    "formula": "Tambahkan caj memasak dan harga protein untuk hidangan pilihan anda. Harga borong yang sama dikenakan kepada semua pelanggan.",
+    "schedule": "Boleh. Beritahu kami menu, bilangan tetamu, tarikh, waktu dan lokasi penghantaran supaya pasukan kami boleh menyemak ketersediaan dan merancang kuantiti."
+  },
+  "id": {
+    "title": "Makanan Halal Grosir Bangkok | Pesanan per Kg | EED HALAL",
+    "h1": "Makanan halal siap saji dengan harga grosir di Bangkok",
+    "desc": "Pesan makanan halal untuk restoran, hotel, acara dan tim olahraga di Bangkok. Harga grosir yang sama untuk semua berdasarkan berat protein mentah.",
+    "lead": "Pilih hidangan halal untuk restoran, hotel, acara, rombongan wisata dan tim olahraga. Pesan untuk dijual kembali atau disajikan kepada tamu dengan harga grosir yang sama, berdasarkan berat protein sebelum dimasak.",
+    "note": "Lihat biaya memasak dan harga protein di bawah. Biaya pengantaran dihitung terpisah.",
+    "faq": "Pertanyaan umum tentang makanan halal grosir",
+    "qs": [
+      "Apakah restoran dan hotel bisa memesan makanan untuk dijual kembali?",
+      "Bagaimana harga grosir dihitung?",
+      "Apa yang dimaksud dengan satu kilogram?",
+      "Apa saja yang termasuk dalam harga?",
+      "Bisakah saya memesan makanan untuk beberapa hari?"
+    ],
+    "formula": "Jumlahkan biaya memasak dan harga protein sesuai hidangan pilihan Anda. Harga grosir yang sama berlaku untuk semua pelanggan.",
+    "schedule": "Bisa. Beri tahu kami menu, jumlah tamu, tanggal, waktu dan lokasi pengantaran agar tim kami dapat memeriksa ketersediaan dan merencanakan jumlah makanan."
+  },
+  "ar": {
+    "title": "طعام حلال بالجملة في بانكوك | الطلب بالكيلوغرام | EED HALAL",
+    "h1": "طعام حلال جاهز للتقديم بأسعار الجملة في بانكوك",
+    "desc": "اطلب طعاماً حلالاً للمطاعم والفنادق والمناسبات والفرق الرياضية في بانكوك. أسعار الجملة نفسها للجميع حسب وزن البروتين قبل الطهي.",
+    "lead": "اختر أطباقاً حلالاً للمطاعم والفنادق والمناسبات والمجموعات السياحية والفرق الرياضية. اطلب الطعام لإعادة بيعه أو تقديمه لضيوفك بأسعار الجملة نفسها، حسب وزن البروتين قبل الطهي.",
+    "note": "اطلع على تكلفة الطهي وأسعار البروتين أدناه. تُحسب رسوم التوصيل بشكل منفصل.",
+    "faq": "أسئلة شائعة عن الطعام الحلال بالجملة",
+    "qs": [
+      "هل يمكن للمطاعم والفنادق طلب الطعام لإعادة بيعه؟",
+      "كيف تُحسب أسعار الجملة؟",
+      "ما المقصود بكيلوغرام واحد؟",
+      "ماذا يشمل السعر؟",
+      "هل يمكن طلب الطعام لعدة أيام؟"
+    ],
+    "formula": "تُجمع تكلفة الطهي وسعر البروتين للطبق الذي تختاره. تسري أسعار الجملة نفسها على جميع العملاء.",
+    "schedule": "نعم. أخبرنا بالأطباق المطلوبة وعدد الضيوف وتواريخ وأوقات وأماكن التوصيل ليتحقق فريقنا من إمكانية التنفيذ ويخطط للكميات."
+  }
+};
+export function patchFoodOnlyDiscovery(html,lang,esc,rules){
+ validateFoodOnlyContract(rules);
+ const d=discovery[lang];
+ const replace=(re,value)=>{if(!re.test(html))throw Error('Missing Food Only discovery element '+lang+': '+re);html=html.replace(re,value);};
+ replace(/<title>[^<]*<\/title>/,()=>'<title>'+esc(d.title)+'</title>');
+ for(const [key,value] of [['name="description"',d.desc],['property="og:title"',d.title],['property="og:description"',d.desc]])replace(new RegExp('(<meta '+key+' content=")[^"]*(">)'),(_,a,b)=>a+esc(value)+b);
+ for(const [key,value] of [['name="twitter:title"',d.title],['name="twitter:description"',d.desc]])html=html.replace(new RegExp('(<meta '+key+' content=")[^"]*(">)'),(_,a,b)=>a+esc(value)+b);
+ replace(/<section class="v2-service-hero">[\s\S]*?<\/section>/,hero=>hero.replace(/<h1>[^<]*<\/h1>/,()=>'<h1>'+esc(d.h1)+'</h1>').replace(/<p class="v2-lead">[^<]*<\/p>/,()=>'<p class="v2-lead">'+esc(d.lead)+'</p>').replace(/<p class="v2-small">[^<]*<\/p>/,()=>'<p class="v2-small">'+esc(d.note)+'</p>'));
+ html=html.replace(/(<script type="application\/ld\+json">)([\s\S]*?)(<\/script>)/g,(all,open,body,close)=>{const graph=JSON.parse(body);let touched=false;for(const node of graph['@graph']||[]){if(node['@type']==='WebPage'){node.name=d.title;node.description=d.desc;touched=true;}}return touched?open+'\n'+JSON.stringify(graph,null,2)+'\n'+close:all;});
+ return html;
+}
+function renderFoodOnlyFaq(lang,esc){
+ const d=discovery[lang],notes=copy[lang][9],answers=[copy[lang][13],d.formula,notes[0],notes[1]+' '+notes[2],d.schedule];
+ return '<section id="food-only-faq" class="section v2-section v2-sand"><div class="container"><h2>'+esc(d.faq)+'</h2><div class="v2-feature-grid">'+d.qs.map((q,i)=>'<article><h3>'+esc(q)+'</h3><p>'+esc(answers[i])+'</p></article>').join('')+'</div></div></section>';
 }
