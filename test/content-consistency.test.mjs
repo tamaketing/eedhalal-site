@@ -123,7 +123,25 @@ test('English catering and buffet pages distinguish purchase intent and match ca
   const g=[...h.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].flatMap(m=>JSON.parse(m[1])['@graph']||[]);
   const page=g.find(n=>n['@type']==='WebPage');assert.equal(page.name,title);assert.equal(page.description,desc);
   assert.ok(!/We compare 6 services|Hub for 2 halal catering formats/.test(h));
-  if(file.includes('buffet')){assert.ok(title.includes('From '+b.priceFrom+' THB/guest'));assert.ok(desc.includes('minimum '+b.minimumGuests+' guests'));assert.ok(!/href="\.\.\/(catering|halal-cert)\.html"/.test(h));}
+  if(file.includes('buffet')){assert.ok(title.includes('Halal Buffet Catering in Bangkok'));assert.ok(title.includes(b.minimumGuests+'–'+b.priceTiers.at(-1).minGuests+' Guests'));assert.ok(desc.includes((b.minimumGuests*b.priceFrom).toLocaleString('en-US')+' for '+b.minimumGuests+' guests'));assert.ok(!/href="\.\.\/(catering|halal-cert)\.html"/.test(h));}
   else {assert.ok(title.includes('Halal Catering Bangkok'));assert.equal(g.find(n=>n['@type']==='CollectionPage').mainEntity.itemListElement.length,r.positioning.servicePriority.length);assert.ok(!/<h1[^>]*>[^<]*30\+ Guests/.test(h));}
+ }
+});
+
+test('buffet pages show the canonical exact-count estimates and do not promise menu selection',()=>{
+ const rules=JSON.parse(read('data/business-rules.json')),b=rules.services.buffet;
+ assert.equal(b.pricingModel,'example-by-exact-guest-count');
+ assert.equal(b.priceFrom,b.priceTiers[0].pricePerGuest);
+ assert.equal(b.minimumGuests,b.priceTiers[0].minGuests);
+ for(const file of ['buffet.html','en/buffet.html']){
+  const h=read(file),en=file.startsWith('en/'),u=en?' THB':' บาท',g=en?' guests':' ท่าน';
+  const block=/<!-- BUSINESS-RULES:BUFFET-ESTIMATES -->([\s\S]*?)<!-- \/BUSINESS-RULES:BUFFET-ESTIMATES -->/.exec(h)?.[1];
+  assert.ok(block,file);
+  assert.equal((block.match(/scope="row"/g)||[]).length,b.priceTiers.length,file);
+  for(const {minGuests:n,pricePerGuest:p} of b.priceTiers){
+   assert.ok(block.includes('<th scope="row">'+n+g+'</th><td>'+p.toLocaleString('en-US')+u+'</td><td>'+(n*p).toLocaleString('en-US')+u+'</td>'),file+' '+n);
+  }
+  assert.ok(h.includes('catering-brief.html?service=buffet'),file);
+  assert.doesNotMatch(h, /buffet-menu-[a-z]+\.jpg|choose from 9 categories|เลือกได้ 9 หมวด/i,file);
  }
 });
