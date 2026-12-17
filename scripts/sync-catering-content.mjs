@@ -71,6 +71,9 @@ export function serviceFacts(rules, id, en, floors = null) {
   const s = rules.services[id];
   if (id === 'foodOnly') return s[en ? 'descriptionEn' : 'descriptionTh'];
   if (id === 'snackBox') return en ? `From ${s.priceFrom} THB/box, minimum ${s.minimumOrder} boxes.` : `เริ่ม ${s.priceFrom} บาท/กล่อง ขั้นต่ำ ${s.minimumOrder} กล่อง`;
+  if (id === 'buffet') return en
+    ? `Example for ${s.minimumGuests} guests: about ${s.priceFrom} THB/guest. Minimum ${s.minimumGuests} guests; capacity confirmed for each event. Book at least ${s.leadTimeDays} days ahead.`
+    : `ตัวอย่าง ${s.minimumGuests} ท่าน ประมาณ ${s.priceFrom} บาท/ท่าน ขั้นต่ำ ${s.minimumGuests} คน จำนวนที่รองรับให้ทีมยืนยันตามงาน จองล่วงหน้าอย่างน้อย ${s.leadTimeDays} วัน`;
   if (id === 'mealBox') {
     const price = floors ? tierPriceLine(rules, floors, en) : (en ? 'See the meal-box tier table for each starting price.' : 'ดูราคาเริ่มต้นของแต่ละระดับได้ที่ตารางระดับข้าวกล่อง');
     return en
@@ -80,6 +83,12 @@ export function serviceFacts(rules, id, en, floors = null) {
   return en
     ? `From ${s.priceFrom} THB/guest; minimum ${s.minimumGuests} guests${s.maximumGuests ? `; maximum ${s.maximumGuests} guests` : '; capacity confirmed for each event'}. Book at least ${s.leadTimeDays} days ahead.`
     : `เริ่ม ${s.priceFrom} บาท/ท่าน ขั้นต่ำ ${s.minimumGuests} คน${s.maximumGuests ? ` สูงสุด ${s.maximumGuests} คน` : ' จำนวนที่รองรับให้ทีมยืนยันตามงาน'} จองล่วงหน้าอย่างน้อย ${s.leadTimeDays} วัน`;
+}
+
+function panel(r,en){
+ const a=r.services.buffet,labels=en?["Guests","Per guest","Total"]:["จำนวนแขก","ต่อท่าน","รวมทั้งงาน"],u=en?" THB":" บาท",g=en?" guests":" ท่าน";
+ const body=a.priceTiers.map(({minGuests:n,pricePerGuest:p})=>`<tr><th scope="row">${n}${g}</th><td>${p.toLocaleString('en-US')}${u}</td><td>${(n*p).toLocaleString('en-US')}${u}</td></tr>`).join("");
+ return `<!-- BUSINESS-RULES:BUFFET-ESTIMATES -->\n<div class="step-card" style="background:var(--white);margin-top:1.5rem;overflow-x:auto"><h3>${en?'Buffet package estimates':'ตารางราคาประเมินบุฟเฟ่ต์'}</h3><table style="width:100%;text-align:left"><thead><tr>${labels.map(x=>`<th scope="col">${x}</th>`).join("")}</tr></thead><tbody>${body}</tbody></table><p class="card-desc">${a[en?'pricingNoteEn':'pricingNoteTh']}</p></div>\n<!-- /BUSINESS-RULES:BUFFET-ESTIMATES -->`;
 }
 
 export function renderCatalog(rules, en, detailId, floors = null, visual = false) {
@@ -99,7 +108,7 @@ export function renderCatalog(rules, en, detailId, floors = null, visual = false
   const policy = en
     ? `All listed services are halal. Final menus, equipment, staffing, capacity and transport costs are confirmed in your quotation. Locations outside Bangkok are quoted case by case. Deposit ${rules.paymentTerms.bookingDepositPercent}%; catering balance due ${rules.paymentTerms.cateringBalanceDaysBeforeEvent} days before the event, meal-box balance ${rules.paymentTerms.mealBoxBalanceDaysBeforeDelivery} day before delivery.`
     : `บริการทั้งหมดเป็นฮาลาล เมนู อุปกรณ์ ทีมบริการ จำนวนที่รองรับ และค่าขนส่งให้ทีมยืนยันในใบเสนอราคาของแต่ละงาน พื้นที่นอกกรุงเทพฯ สอบถามเป็นรายกรณี มัดจำ ${rules.paymentTerms.bookingDepositPercent}% งานจัดเลี้ยงชำระส่วนที่เหลือก่อนวันงาน ${rules.paymentTerms.cateringBalanceDaysBeforeEvent} วัน ข้าวกล่องก่อนส่ง ${rules.paymentTerms.mealBoxBalanceDaysBeforeDelivery} วัน`;
-  return `<!-- BUSINESS-RULES:CATERING -->\n<section ${visual ? 'id="services" class="section catering-facts service-catalog-v2"' : 'class="section catering-facts"'} aria-label="${en ? 'Halal catering services' : 'บริการจัดเลี้ยงฮาลาล'}"><div class="container"><h2>${detailId ? (en ? 'Service details and booking' : 'รายละเอียดบริการและการจอง') : escape(summary)}</h2><div class="catering-facts-grid">${cards}</div><p>${escape(policy)}</p>${detailId === 'buffet' || detailId === 'liveCooking' ? `<p><a href="${en ? '/en' : ''}/snack-box.html">${en ? 'Snack Box &amp; Coffee Break' : 'Snack Box &amp; Coffee Break ฮาลาล'}</a> — ${escape(serviceFacts(rules, 'snackBox', en, floors))}</p>` : ''}<p>${en ? 'Live Cooking Station is available as an option for events: ' : 'ซุ้มอาหารปรุงสดเป็นตัวเลือกเสริมสำหรับงานจัดเลี้ยง: '}<a href="${en ? '/en' : ''}/live-cooking-station.html">${en ? 'Live Cooking Station' : 'ดู Live Station'}</a>.</p><a class="btn btn-primary" href="${en ? '/en' : ''}/catering-brief.html">${en ? 'Request an event quotation' : 'ขอใบเสนอราคาจัดเลี้ยง'}</a> <a class="btn btn-outline" href="${en ? '/en' : ''}/popular-menu.html">${en ? 'Browse meal-box menus' : 'ดูรายการข้าวกล่อง'}</a></div></section>\n<!-- /BUSINESS-RULES:CATERING -->`;
+  return `<!-- BUSINESS-RULES:CATERING -->\n<section ${visual ? 'id="services" class="section catering-facts service-catalog-v2"' : 'class="section catering-facts"'} aria-label="${en ? 'Halal catering services' : 'บริการจัดเลี้ยงฮาลาล'}"><div class="container"><h2>${detailId ? (en ? 'Service details and booking' : 'รายละเอียดบริการและการจอง') : escape(summary)}</h2><div class="catering-facts-grid">${cards}</div><p>${escape(policy)}</p>${detailId === 'buffet' || detailId === 'liveCooking' ? `<p><a href="${en ? '/en' : ''}/snack-box.html">${en ? 'Snack Box &amp; Coffee Break' : 'Snack Box &amp; Coffee Break ฮาลาล'}</a> — ${escape(serviceFacts(rules, 'snackBox', en, floors))}</p>` : ''}<p>${en ? 'Live Cooking Station is available as an option for events: ' : 'ซุ้มอาหารปรุงสดเป็นตัวเลือกเสริมสำหรับงานจัดเลี้ยง: '}<a href="${en ? '/en' : ''}/live-cooking-station.html">${en ? 'Live Cooking Station' : 'ดู Live Station'}</a>.</p><a class="btn btn-primary" href="${en ? '/en' : ''}/catering-brief.html${detailId === 'buffet' ? '?service=buffet' : ''}">${en ? (detailId === 'buffet' ? 'Check availability and request a buffet quote' : 'Request an event quotation') : (detailId === 'buffet' ? 'เช็กคิวและขอราคาบุฟเฟ่ต์' : 'ขอใบเสนอราคาจัดเลี้ยง')}</a> <a class="btn btn-outline" href="${en ? '/en' : ''}/popular-menu.html">${en ? 'Browse meal-box menus' : 'ดูรายการข้าวกล่อง'}</a></div></section>\n<!-- /BUSINESS-RULES:CATERING -->`;
 }
 
 export async function syncCateringContent({ write = false } = {}) {
@@ -157,6 +166,11 @@ export async function syncCateringContent({ write = false } = {}) {
         if (h1 < 0 || end < '</section>'.length) throw new Error(`${file}: missing hero section`);
         html = html.slice(0, end) + '\n' + block + html.slice(end);
       }
+    }
+    if (base === 'buffet.html') {
+      const estimates = /<!-- BUSINESS-RULES:BUFFET-ESTIMATES -->[\s\S]*?<!-- \/BUSINESS-RULES:BUFFET-ESTIMATES -->/;
+      if (!estimates.test(html)) throw new Error('Missing buffet estimates: ' + file);
+      html = html.replace(estimates, () => panel(rules, en));
     }
     if (tierTablePages.includes(base)) {
       const block = renderTierTable({ rules, sets, overrides: planner, en });

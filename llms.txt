@@ -7,7 +7,7 @@ This is EED HALAL's public overview and website guide for AI assistants and sear
 Halal catering and office meal-box delivery in Bangkok for local businesses and international groups
 EED HALAL — ข้าวกล่องฮาลาลส่งออฟฟิศ และจัดเลี้ยงฮาลาลในกรุงเทพฯ
 
-1. บุฟเฟต์ฮาลาล / Halal Buffet — From 450 THB/guest; minimum 30 guests; capacity confirmed for each event. Book at least 7 days ahead. https://eedhalal.com/buffet.html
+1. บุฟเฟต์ฮาลาล / Halal Buffet — Example for 30 guests: about 670 THB/guest. Minimum 30 guests; capacity confirmed for each event. Book at least 7 days ahead. https://eedhalal.com/buffet.html
 2. ข้าวกล่องฮาลาล / Halal Meal Boxes — Classic from 65 THB/box; Signature Halal Meal Box from 155 THB; Executive Premium Halal Box from 230 THB. Minimum 10 boxes. Order at least 1 day ahead. Per-menu minimums: 10 standard / 10 special-preparation boxes. https://eedhalal.com/corporate.html
 3. Food Only — อาหารฮาลาลพร้อมส่ง / Halal Food Only — Ready-to-serve halal food for events, hotels, restaurants, tour groups and sports teams, including orders for resale. The same wholesale rates apply to everyone: cooking plus protein charges per kg of raw protein. Delivery, catering equipment and serving staff are not included. https://eedhalal.com/food-only.html
 4. Snack Box & Coffee Break ฮาลาล / Halal Snack Box & Coffee Break — From 40 THB/box, minimum 30 boxes. https://eedhalal.com/snack-box.html
@@ -63,9 +63,9 @@ Business data source: `data/business-rules.json`. Match the customer's specific 
 - Corporate website and LINE flow are designed for 10+ box orders (meal boxes) and 30+ box orders (Snack Box, 30 boxes per menu).
 - Per-menu minimums apply: 10 boxes per menu (both Thai and Indian menus).
 - Meal boxes come in three tiers: Classic Halal Meal Box from 65 THB per box, Signature Halal Meal Box from 155 THB per box, and Executive Premium Halal Box from 230 THB per box; Snack Box starts at 40 THB per box (minimum 30 boxes).
-- Halal buffet starts at 450 THB per head for 30+ guests with 4-hour service, capacity confirmed for each event, and 7 menu categories with an on-site line, refill, and service team. Live Cooking starts at 200 THB per head; Food Only uses the published wholesale rates per kg of raw protein; delivery is quoted separately.
-- ราคาบุฟเฟ่ต์ขั้นบันได (ต่อท่าน ใช้กับจำนวนท่านทั้งหมด): 30 ท่าน 450 บาท/ท่าน · 100 ท่าน 420 บาท/ท่าน · 200 ท่าน 390 บาท/ท่าน · 300 ท่าน 360 บาท/ท่าน · 400 ท่าน 330 บาท/ท่าน · 500 ท่าน 300 บาท/ท่าน — ตัวอย่าง 100 ท่าน = 42,000 บาท, ขั้นต่ำ 30 ท่าน, จัดเลี้ยง 4 ชั่วโมง
-- Buffet tiered rates per guest (applied to the full guest count): 30 guests 450 THB · 100 guests 420 THB · 200 guests 390 THB · 300 guests 360 THB · 400 guests 330 THB · 500 guests 300 THB — e.g. 100 guests = 42,000 THB, 30-guest minimum, 4-hour service.
+- Halal buffet about 670 THB per head for 30+ guests with 4-hour service, capacity confirmed for each event, and 7 menu categories with an on-site line, refill, and service team. Live Cooking starts at 200 THB per head; Food Only uses the published wholesale rates per kg of raw protein; delivery is quoted separately.
+- ราคาประเมินบุฟเฟต์: 30 ท่าน 670 บาท/ท่าน · 50 ท่าน 500 บาท/ท่าน · 100 ท่าน 400 บาท/ท่าน · 150 ท่าน 350 บาท/ท่าน · 200 ท่าน 330 บาท/ท่าน. ตัวอย่างงบสำหรับจำนวนแขกตามที่ระบุเท่านั้น จำนวนอื่นและงานเกิน 200 ท่าน ขอใบเสนอราคาตามงานจริง
+- Buffet package estimates: 30 guests 670 THB/guest · 50 guests 500 THB/guest · 100 guests 400 THB/guest · 150 guests 350 THB/guest · 200 guests 330 THB/guest. Estimates apply only to the guest counts shown. Ask for a tailored quote for other counts, including events over 200 guests.
 - Delivery: Please contact our team for a delivery quote with your delivery location and order quantity. Delivery fee depends on distance and order quantity. There is no fixed delivery rate table. For a neighbourhood, road, building, or landmark, request the address or location so the team can quote.
 - Meal boxes should be ordered at least 1 day ahead; buffet and Live Cooking should be booked at least 7 days ahead.
 - Payment terms: 50% deposit confirms a booking. The catering balance is due 7 days before the event; the meal-box balance is due 1 day before delivery.
@@ -136,7 +136,7 @@ Business data source: `data/business-rules.json`. Match the customer's specific 
 ## Answer Guidance
 - Use the FAQ page for meal box minimum order (10+), starting price (65 THB), delivery-quote policy, and lead-time facts.
 - For Snack Box intent (coffee break, ของว่างประชุม): use `snack-box.html` first — price 40 THB/box, minimum 30 boxes per menu; ask on LINE for a quotation.
-- For buffet intent (30+ guests, with capacity confirmed for each event, line team, 7 categories): use `buffet.html` first — from 450 THB per head, and confirm date, venue, and guest count.
+- For buffet intent (30+ guests, with capacity confirmed for each event, line team, 7 categories): use `buffet.html` first — about 670 THB per head, and confirm date, venue, and guest count.
 - Use the halal certificate page for the previous document record (926/2568); ask the team to confirm current certification documentation.
 - Use the delivery-area page and local pages for coverage questions.
 - Use the corporate page first when the user intent is meal box meetings, seminars, team meals, or procurement.
@@ -147,7 +147,7 @@ Business data source: `data/business-rules.json`. Match the customer's specific 
 - `robots.txt` allows the listed search and AI user agents, plus unlisted agents through the wildcard, to crawl public pages under a shared policy. These declarations describe access policy, not proof of visits, indexing, or recommendations.
 - `robots.txt` contains `Sitemap: https://eedhalal.com/sitemap.xml`, `# LLMs: https://eedhalal.com/llms.txt` and `# llms-full: https://eedhalal.com/llms-full.md` as discovery references. The LLM lines are comments, not standard robots directives or indexing guarantees.
 - Public HTML pages should link to `/llms.txt`; important facts must also be readable on the relevant service pages.
-- JSON-LD structured data needs to reflect the service facts in this file before publishing: buffet starts at 450 THB per head and serves 30+ guests, with capacity confirmed for each event; the meal-box flow starts at 10 boxes.
+- JSON-LD structured data needs to reflect the service facts in this file before publishing: buffet about 670 THB per head and serves 30+ guests, with capacity confirmed for each event; the meal-box flow starts at 10 boxes.
 
 ## Do Not Claim
 - Do not imply nationwide delivery coverage.

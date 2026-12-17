@@ -84,7 +84,7 @@
       "minimumOrder": 30
     },
     "buffet": {
-      "priceFrom": 450,
+      "priceFrom": 670,
       "priceTo": null,
       "minimumGuests": 30,
       "maximumGuests": null,
@@ -92,33 +92,29 @@
       "serviceCategories": 7,
       "leadTimeDays": 7,
       "serviceTeam": "จัดไลน์ เติมอาหาร และดูแลหน้างาน",
-      "pricingModel": "flat-by-guest-count",
-      "pricingNoteTh": "ราคาต่อหัวของขั้นที่ได้ใช้กับจำนวนท่านทั้งหมด ไม่ใช่คิดแบบขั้นบันได marginal",
-      "pricingNoteEn": "The per-guest rate of the applied tier covers all guests; it is not a marginal tiered calculation.",
+      "pricingModel": "example-by-exact-guest-count",
+      "pricingNoteTh": "ตัวอย่างงบสำหรับจำนวนแขกตามที่ระบุเท่านั้น จำนวนอื่นและงานเกิน 200 ท่าน ขอใบเสนอราคาตามงานจริง",
+      "pricingNoteEn": "Estimates apply only to the guest counts shown. Ask for a tailored quote for other counts, including events over 200 guests.",
       "priceTiers": [
         {
           "minGuests": 30,
-          "pricePerGuest": 450
+          "pricePerGuest": 670
+        },
+        {
+          "minGuests": 50,
+          "pricePerGuest": 500
         },
         {
           "minGuests": 100,
-          "pricePerGuest": 420
+          "pricePerGuest": 400
+        },
+        {
+          "minGuests": 150,
+          "pricePerGuest": 350
         },
         {
           "minGuests": 200,
-          "pricePerGuest": 390
-        },
-        {
-          "minGuests": 300,
-          "pricePerGuest": 360
-        },
-        {
-          "minGuests": 400,
           "pricePerGuest": 330
-        },
-        {
-          "minGuests": 500,
-          "pricePerGuest": 300
         }
       ]
     },
