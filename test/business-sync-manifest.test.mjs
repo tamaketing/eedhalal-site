@@ -31,7 +31,7 @@ const khaoMokPrices = plannerPricesWhereNameStartsWith(planner, KHAO_MOK_PREFIX)
 
 test('the khao-mok starting price resolves from the published catalogue', () => {
   const min = plannerMinPriceWhereNameStartsWith(planner, KHAO_MOK_PREFIX);
-  assert.equal(min, 85);
+  assert.equal(min, Number(planner.prices[20]));
   // It must be the cheapest, taken from real data rather than restated.
   const khaoMok = Object.entries(planner.names)
     .filter(([, name]) => name.startsWith(KHAO_MOK_PREFIX))
@@ -51,7 +51,7 @@ test('the catalogue price set for a dish family is exactly what is sold', () => 
   // The owner curates this family down to the two sizes actually on sale
   // (drumstick 85, thigh 110). Keep the assertion in step with the published
   // prices so the landing pages cannot quietly quote a figure we do not sell.
-  assert.deepEqual(khaoMokPrices, [85, 110]);
+  assert.deepEqual(khaoMokPrices, [planner.prices[20], planner.prices[16]].map(Number).sort((a,b)=>a-b));
   assert.throws(
     () => plannerPricesWhereNameStartsWith(planner, 'เมนูไม่มีจริง'),
     /no published dish name starts with/,
@@ -84,10 +84,7 @@ test('every registered tier price is the catalogue floor for that tier', async (
   // The figures are never typed: they are whatever the published sets produce.
   assert.equal(tierPriceFromPlanner(planner, 'classic'), classicFrom);
   assert.equal(tierPriceFromPlanner(planner, 'executive'), executiveFrom);
-  // Accept the published family label in either supported catalogue snapshot.
-  const premiumNames = Object.entries(planner.names).some(([, name]) => name.startsWith('กล่องพรีเมียม'))
-    ? plannerPricesWhereNameStartsWith(planner, 'กล่องพรีเมียม')
-    : plannerPricesWhereNameStartsWith(planner, 'เซ็ตพรีเมียม');
+  const premiumNames = Object.keys(planner.prices).filter(id => planner.tiers[id] === "executive" && !(planner.deleted || []).map(String).includes(id) && !(planner.quoteOnly || []).map(String).includes(id)).map(id => Number(planner.prices[id]));
   if (executiveFrom !== null) {
     assert.ok(premiumNames.includes(executiveFrom), 'the executive floor must be a set the catalogue sells');
     for (const price of premiumNames) {
@@ -117,11 +114,11 @@ test('a tier starting price is the cheapest published set of that tier', async (
 
 test('a wrong price in prose or JSON-LD is caught on either language page', async (t) => {
   const cases = [
-    ['khao-mok.html', 'เริ่ม 85 บาท', 'เริ่ม 90 บาท', 'prose drifting back to the old figure'],
-    ['khao-mok.html', '"price": "85.00"', '"price": "90.00"', 'a JSON-LD price that was never sold'],
-    ['khao-mok.html', '"highPrice": "110"', '"highPrice": "150"', 'an offer range ceiling that was never sold'],
-    ['en/khao-mok.html', 'starting at 85 THB per box', 'starting at 90 THB per box', 'English meta drifting back'],
-    ['en/khao-mok.html', '110 THB / box', '150 THB / box', 'an English card price that was never sold'],
+    ['khao-mok.html', 'เริ่ม 90 บาท', 'เริ่ม 85 บาท', 'prose drifting back to the old figure'],
+    ['khao-mok.html', '"price": "90.00"', '"price": "85.00"', 'a JSON-LD price that was never sold'],
+    ['khao-mok.html', '"highPrice": "115"', '"highPrice": "150"', 'an offer range ceiling that was never sold'],
+    ['en/khao-mok.html', 'starting at 90 THB per box', 'starting at 85 THB per box', 'English meta drifting back'],
+    ['en/khao-mok.html', '115 THB / box', '150 THB / box', 'an English card price that was never sold'],
   ];
 
   for (const [file, from, to] of cases) {
@@ -146,7 +143,7 @@ test('the khao-mok starting price is a tracked fact on every page that states it
   // the positive check only proves the right value appears somewhere.
   const rule = manifest.forbidden.find((entry) => entry.id === 'stale-khao-mok-starting-price');
   assert.ok(rule, 'a forbidden rule must block the stale figures');
-  assert.match(rule.pattern, /\(?!85\\b\)/, 'the rule must reject any figure other than the real one');
+  assert.ok(rule.pattern.includes('{{planner.minPriceWhereNameStartsWith:' + KHAO_MOK_PREFIX + '}}'), 'the rule must resolve the current catalogue minimum');
 });
 
 test('generated snapshots and the owner\'s private draft are not scanned for drift', async () => {

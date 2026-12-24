@@ -68,6 +68,7 @@ test('Food Only checks five language pages and catches a changed sum, unit, term
  for(const lang of LANGS){
   const f=(lang==='th'?'':lang+'/')+'food-only.html',html=read(f);
   assert.deepEqual(inspectFoodPricing(f,html,lang,r),[],f);
+  assert.deepEqual(inspectFoodPricing(f,html.replaceAll('\r\n','\n').replaceAll('\n','\r\n'),lang,r),[],f+' CRLF');
   assert.ok(codes(inspectFoodPricing(f,html.replace('<bdi>510</bdi>','<bdi>520</bdi>'),lang,r)).includes('FOOD_PRICE'),f);
   assert.ok(codes(inspectFoodPricing(f,html.replace('<bdi>200</bdi> <small>','<bdi>200</bdi> <small>WRONG UNIT '),lang,r)).includes('FOOD_DRIFT'),f);
   assert.ok(codes(inspectFoodPricing(f,html.replace('FOOD-ONLY-PRICING:START','REMOVED'),lang,r)).includes('FOOD_BLOCK'),f);

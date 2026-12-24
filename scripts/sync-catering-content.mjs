@@ -145,6 +145,8 @@ export async function syncCateringContent({ write = false } = {}) {
     if (/<meta\b[^>]*name=["']robots["'][^>]*content=["'][^"']*noindex/i.test(html)) continue;
     const en = file.startsWith('en/');
     const base = en ? file.slice(3) : file;
+    // The interactive builder owns its localized layout and metadata through mealbox-builder-page.mjs.
+    if (base === 'mealbox-builder.html') continue;
     if (en) html = patchEnglishCateringDiscovery(html,base,rules);
     if (base === 'corporate.html') {
       const previous = /<!-- CORPORATE-SALES:START -->[\s\S]*?<!-- CORPORATE-SALES:END -->|<!-- Page Header -->[\s\S]*?(?=<!-- Key Features -->)/;

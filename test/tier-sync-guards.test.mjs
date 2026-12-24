@@ -26,13 +26,13 @@ test('a renamed level on the FAQ is caught', async (t) => {
 });
 
 test('a wrong level price in a blog post is caught', async (t) => {
-  await mutate(t, 'blog/halal-box-50-people-price.html', 'Executive Premium Halal Box เริ่ม 230 บาท/กล่อง', 'Executive Premium Halal Box เริ่ม 190 บาท/กล่อง');
+  await mutate(t, 'blog/halal-box-50-people-price.html', 'Executive Premium Halal Box เริ่ม 225 บาท/กล่อง', 'Executive Premium Halal Box เริ่ม 190 บาท/กล่อง');
 });
 
 test('a retired 150 THB Executive claim is rejected outright', async (t) => {
-  await mutate(t, 'blog/halal-box-budget-70-baht.html', 'Executive Premium Halal Box เริ่ม 230 บาท/กล่อง', 'Executive Premium Halal Box เริ่ม 150 บาท/กล่อง');
+  await mutate(t, 'blog/halal-box-budget-70-baht.html', 'Executive Premium Halal Box เริ่ม 225 บาท/กล่อง', 'Executive Premium Halal Box เริ่ม 150 บาท/กล่อง');
 });
 
 test('claiming a Signature starting price that no set backs is rejected', async (t) => {
-  await mutate(t, 'blog/halal-box-50-people-price.html', 'Classic เริ่ม 65 บาท', 'Signature Halal Meal Box เริ่ม 90 บาท');
+  await mutate(t, 'blog/halal-box-50-people-price.html', 'Classic เริ่ม 70 บาท', 'Signature Halal Meal Box เริ่ม 90 บาท');
 });

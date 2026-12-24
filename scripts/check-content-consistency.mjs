@@ -73,7 +73,7 @@ export function inspectFoodPricing(file,html,lang,rules){
  if(!rates)return issues;
  let generated;
  try{generated=block(patchFoodOnlyPricing(html,lang,esc,rules));}catch(error){report("FOOD_SCHEMA",error.message);return issues;}
- if(b!==generated)report('FOOD_DRIFT','Published rates, terms or labels differ from the localized generator');
+ if(b.replaceAll('\r\n','\n')!==generated?.replaceAll('\r\n','\n'))report('FOOD_DRIFT','Published rates, terms or labels differ from the localized generator');
  if(!Array.isArray(rates.cooking)||!Array.isArray(rates.protein)||!Array.isArray(rates.examples))return issues;
  if(!rates.examples.every(pair=>Array.isArray(pair)&&pair.length===2&&pair.every(n=>Number.isInteger(n)&&n>=0&&n<7)))return issues;
  const expected=[...rates.cooking,...rates.protein,...rates.examples.map(pair=>rates.cooking[pair[0]]+rates.protein[pair[1]])];

@@ -4,16 +4,16 @@
     "desc": "Soft rice noodles in a balanced tamarind sauce with plump fresh shrimp and egg, plus bean sprouts, chives, peanuts and lime."
   },
   "6": {
-    "name": "Chicken with Garlic and Omelette",
-    "desc": "Crispy garlic-fried chicken served over jasmine rice with an omelette and fresh vegetables."
+    "name": "Garlic chicken rice + Omelette",
+    "desc": "Meal box includes: Garlic chicken rice, Omelette"
   },
   "8": {
     "name": "Salted Beef Fried Rice with Bird's Eye Chili",
     "desc": "Tender diced salted beef wok-fried with fragrant rice and Chinese seasoning, lifted with bird's eye chili."
   },
   "14": {
-    "name": "Teriyaki Chicken with Fruit",
-    "desc": "Large tender chicken pieces grilled until fragrant, finished with our rich teriyaki glaze and served with fresh fruit."
+    "name": "Classic Halal Meal Box + Teriyaki Chicken + Fresh fruit",
+    "desc": "Meal box includes: Teriyaki Chicken, Fresh fruit"
   },
   "16": {
     "name": "Chicken Thigh Biryani",
@@ -32,20 +32,20 @@
     "desc": "Fragrant basil-spiced fried chicken with turmeric yellow rice."
   },
   "29": {
-    "name": "Beef Basil Fried Rice with Fruit",
-    "desc": "Beef stir-fried with holy basil, garlic and chili, served with steamed rice and fresh seasonal fruit."
+    "name": "Classic Halal Meal Box + Beef Basil Fried Rice + Fresh fruit",
+    "desc": "Meal box includes: Beef Basil Fried Rice, Fresh fruit"
   },
   "114": {
-    "name": "Executive Premium Box: Beef Basil Fried Rice + Fried Egg + Clear Soup + Fruit",
+    "name": "Premium Beef Basil Fried Rice + Fried egg + Clear Soup with Tofu and Minced Chicken + Fresh fruit",
     "desc": "Our premium box set: beef basil fried rice, fried egg, clear tofu-chicken soup and fresh fruit, in special packaging. Made for VIP tables and important events."
   },
   "115": {
-    "name": "Spiced Fried Chicken + Duck Curry + Fruit",
-    "desc": "Crispy fried chicken with a deep, sweet-sour duck curry and chilled fresh fruit to finish."
+    "name": "Duck Curry Rice + Fried chicken + Fresh fruit",
+    "desc": "Meal box includes: Duck Curry Rice, Fried chicken, Fresh fruit"
   },
   "116": {
-    "name": "Spiced Fried-Rice Fish with Chicken Soup",
-    "desc": "Pan-fried rice with tender fish and fragrant basil, served with a warm chicken soup in the same box."
+    "name": "Spiced Fried Fish Rice + Chicken Soup",
+    "desc": "Meal box includes: Spiced Fried Fish Rice, Chicken Soup"
   },
   "117": {
     "name": "Crab Fried Rice",
@@ -56,28 +56,28 @@
     "desc": "Thai-style fluffy omelette over hot rice with a rich sweet-savoury teriyaki glaze - balanced, lightly sweet and aromatic."
   },
   "119": {
-    "name": "Seafood Fried Rice with Fruit",
-    "desc": "Wok-fried rice with shrimp and squid for a deep protein hit, finished with fresh fruit to cleanse the palate."
+    "name": "Classic Halal Meal Box + Seafood Fried Rice + Fresh fruit",
+    "desc": "Meal box includes: Seafood Fried Rice, Fresh fruit"
   },
   "120": {
-    "name": "Chicken Basil Rice with Fried Egg + Fruit",
-    "desc": "Hot basil chicken over fragrant rice, with a crisp-edged fried egg and fresh fruit to finish."
+    "name": "Classic Halal Meal Box + Chicken Basil Rice + Fried egg + Fresh fruit",
+    "desc": "Meal box includes: Chicken Basil Rice, Fried egg, Fresh fruit"
   },
   "121": {
-    "name": "Beef Basil Rice with Fried Egg + Fruit",
-    "desc": "Fragrant tender beef in a rich basil sauce over hot rice, with a runny fried egg and fresh fruit."
+    "name": "Classic Halal Meal Box + Beef Basil Rice + Fried egg + Fresh fruit",
+    "desc": "Meal box includes: Beef Basil Rice, Fried egg, Fresh fruit"
   },
   "122": {
-    "name": "Spiced Fried Chicken + Fish Curry + Samosa",
-    "desc": "Crispy fried chicken with fragrant hot-and-sour fish curry and a crisp samosa on the side."
+    "name": "Fish Curry Rice + Hat Yai Fried Chicken + Chicken samosa (2 pieces)",
+    "desc": "Meal box includes: Fish Curry Rice, Hat Yai Fried Chicken, Chicken samosa (2 pieces)"
   },
   "123": {
-    "name": "Shrimp Curry Stir-Fry with Omelette",
-    "desc": "Wok-fried shrimp in a rich curry-powder sauce with a soft omelette, served over hot rice."
+    "name": "Shrimp Curry Stir-Fry + Omelette",
+    "desc": "Meal box includes: Shrimp Curry Stir-Fry, Omelette"
   },
   "124": {
     "name": "Crispy Squid with Garlic + Omelette",
-    "desc": "Crunchy garlic fried squid with a fluffy omelette - deeply savoury, made for sharing."
+    "desc": "Meal box includes: Crispy Squid with Garlic, Omelette"
   },
   "125": {
     "name": "Vegetarian Mixed Vegetable Stir-Fry",
@@ -85,15 +85,15 @@
   },
   "126": {
     "name": "Green Curry Beef + Omelette",
-    "desc": "Tender beef in a fragrant green curry with coconut milk, plus a soft omelette. Served with hot rice."
+    "desc": "Meal box includes: Green Curry Beef, Omelette"
   },
   "127": {
-    "name": "Tom Yum Seafood Fried Rice + Boiled Egg",
-    "desc": "Rice fried in a tom yum seafood broth with makrut lime, lemongrass and chili, finished with a soft-boiled egg."
+    "name": "Tom Yum Seafood Fried Rice + Boiled egg",
+    "desc": "Meal box includes: Tom Yum Seafood Fried Rice, Boiled egg"
   },
   "128": {
-    "name": "Chicken Green Curry Rice with Fried Egg",
-    "desc": "Fragrant chicken green curry with rich coconut milk, over hot rice with a fried egg."
+    "name": "Chicken Green Curry Rice + Fried egg",
+    "desc": "Meal box includes: Chicken Green Curry Rice, Fried egg"
   },
   "129": {
     "name": "Crispy Fried Fish with Garlic",
@@ -120,8 +120,8 @@
     "desc": ""
   },
   "135": {
-    "name": "Teriyaki Chicken Noodles with Boiled Egg and Thai Jaew Sauce",
-    "desc": ""
+    "name": "Teriyaki Chicken Noodles + Boiled egg",
+    "desc": "Teriyaki chicken noodles served with a boiled egg and Thai jaew sauce."
   },
   "_comment": "English menu copy for en/popular-menu.html. The catalogue (data/planner-overrides.json) stores Thai names only, so the English page is generated from this file plus the catalogue: id -> { name, desc }. A live menu missing here fails the build, so the Thai and English menu pages can never list different dishes or different prices.",
   "toppings": {

@@ -77,7 +77,42 @@
       "leadTimeDays": 1,
       "halalMaterial": "วัตถุดิบฮาลาล 100%",
       "packaging": "ซีลปิดมิดชิด สะอาดปลอดภัย",
-      "fulfillment": "จัดส่งถึงหน้างานตรงเวลา"
+      "fulfillment": "จัดส่งถึงหน้างานตรงเวลา",
+      "builder": {
+        "path": "/mealbox-builder.html",
+        "minimumPerMenu": 10,
+        "boxRoles": {
+          "classic": [
+            "rice",
+            "dish",
+            "topping"
+          ],
+          "signature": [
+            "rice",
+            "dish",
+            "dish",
+            "topping"
+          ],
+          "executive": [
+            "rice",
+            "dish",
+            "dish",
+            "dish",
+            "topping"
+          ]
+        },
+        "friedRiceFreesOneDishSlot": true,
+        "fruitInClassic": false,
+        "starches": [
+          "steamed rice",
+          "brown rice",
+          "sticky rice",
+          "naan",
+          "roti"
+        ],
+        "unpricedSelection": "requestQuote",
+        "mixedMenus": true
+      }
     },
     "snackBox": {
       "priceFrom": 40,
@@ -278,7 +313,8 @@
     "line": "https://line.me/R/ti/p/%40eedhalal",
     "lineId": "@eedhalal",
     "about": "https://eedhalal.com/about.html",
-    "foodOnly": "https://eedhalal.com/food-only.html"
+    "foodOnly": "https://eedhalal.com/food-only.html",
+    "mealBoxBuilder": "https://eedhalal.com/mealbox-builder.html"
   },
   "positioning": {
     "primaryService": "halalCatering",

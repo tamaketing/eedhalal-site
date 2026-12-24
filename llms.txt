@@ -8,7 +8,7 @@ Halal catering and office meal-box delivery in Bangkok for local businesses and 
 EED HALAL — ข้าวกล่องฮาลาลส่งออฟฟิศ และจัดเลี้ยงฮาลาลในกรุงเทพฯ
 
 1. บุฟเฟต์ฮาลาล / Halal Buffet — Example for 30 guests: about 670 THB/guest. Minimum 30 guests; capacity confirmed for each event. Book at least 7 days ahead. https://eedhalal.com/buffet.html
-2. ข้าวกล่องฮาลาล / Halal Meal Boxes — Classic from 65 THB/box; Signature Halal Meal Box from 155 THB; Executive Premium Halal Box from 230 THB. Minimum 10 boxes. Order at least 1 day ahead. Per-menu minimums: 10 standard / 10 special-preparation boxes. https://eedhalal.com/corporate.html
+2. ข้าวกล่องฮาลาล / Halal Meal Boxes — Classic from 70 THB/box; Signature Halal Meal Box from 160 THB; Executive Premium Halal Box from 225 THB. Minimum 10 boxes. Order at least 1 day ahead. Per-menu minimums: 10 standard / 10 special-preparation boxes. https://eedhalal.com/corporate.html
 3. Food Only — อาหารฮาลาลพร้อมส่ง / Halal Food Only — Ready-to-serve halal food for events, hotels, restaurants, tour groups and sports teams, including orders for resale. The same wholesale rates apply to everyone: cooking plus protein charges per kg of raw protein. Delivery, catering equipment and serving staff are not included. Optional equipment rental, setup and collection are quoted separately, with no on-site serving staff or replenishment. https://eedhalal.com/food-only.html
 4. Snack Box & Coffee Break ฮาลาล / Halal Snack Box & Coffee Break — From 40 THB/box, minimum 30 boxes. https://eedhalal.com/snack-box.html
 
@@ -26,13 +26,13 @@ All rates are THB per kg of raw protein before cooking. The same wholesale price
 Previous certificate record: no. 926/2568, issued by the Office of Islamic Committee of Bangkok (สำนักงานคณะกรรมการอิสลามประจำกรุงเทพมหานคร). National standards body: The Central Islamic Committee of Thailand (คณะกรรมการกลางอิสลามแห่งประเทศไทย). Current certification has not been verified; ask for current documentation.
 
 ## Meal-box tiers
-- Classic Halal Meal Box (ข้าวกล่องฮาลาลระดับคลาสสิก): from 65 THB/box (cheapest set: ข้าวคั่วกลิ้งไก่สับ, ID 17). Best for: Company meetings, training days, seminars, and regular staff meals.
+- Classic Halal Meal Box (ข้าวกล่องฮาลาลระดับคลาสสิก): from 70 THB/box (cheapest set: ข้าวคั่วกลิ้งไก่สับ, ID 17). Best for: Company meetings, training days, seminars, and regular staff meals.
   Box: Standard rice box.
-- Signature Halal Meal Box (ข้าวกล่องฮาลาลระดับซิกเนเจอร์): from 155 THB/box (cheapest set: ข้าวผัดปลาอินทรีทอดเครื่องเทศ ซุปอิสลามไก่, ID 116). Best for: Client events, product launches, and executive dinners.
+- Signature Halal Meal Box (ข้าวกล่องฮาลาลระดับซิกเนเจอร์): from 160 THB/box (cheapest set: ข้าวผัดปลาอินทรีทอดเครื่องเทศ + ซุปอิสลามไก่, ID 116). Best for: Client events, product launches, and executive dinners.
   Box: Rice, one main, one second dish, and vegetables, in a four-compartment box.
   Second dish: Stir-fried mixed vegetables, Chicken Tom Yum, Clear Soup with Tofu and Minced Chicken, Beef Green Curry.
   Tell us the main you like and we will offer two or three second dishes that go with it; if you do not choose, we use our standard pairing. The price follows the pair you pick, so we always send the full box price first and never add an extra line afterwards.
-- Executive Premium Halal Box (ข้าวกล่องฮาลาลระดับพรีเมียม): from 230 THB/box (cheapest set: เซ็ตพรีเมียม ข้าวผัดกะเพราเนื้อ ไข่ดาว + แกงจืด + ผลไม้สด, ID 114). Best for: VIP executives, boards of directors, and high-stakes events.
+- Executive Premium Halal Box (ข้าวกล่องฮาลาลระดับพรีเมียม): from 225 THB/box (cheapest set: ข้าวผัดกะเพราเนื้อวัวพรีเมียม + ไข่ดาว + แกงจืดเต้าหู้ไก่สับ + ผลไม้, ID 114). Best for: VIP executives, boards of directors, and high-stakes events.
   Box: Premium box with premium ingredients and packaging.
 Tier starting prices are computed from the sets open for sale, never typed by hand.
 Business data source: `data/business-rules.json`. Match the customer's specific service request; this priority is for general business introductions.
@@ -171,3 +171,7 @@ Business data source: `data/business-rules.json`. Match the customer's specific 
 - Malay: https://eedhalal.com/ms/sports-team-catering.html
 - Indonesian: https://eedhalal.com/id/sports-team-catering.html
 - Arabic: https://eedhalal.com/ar/sports-team-catering.html
+
+## Build a custom meal box
+- [Build your own halal meal box](https://eedhalal.com/mealbox-builder.html): choose Classic, Signature or Executive Premium; choose rice or bread, dishes and one topping. Fried rice combines the rice and main into one part, leaving room for one extra dish. Minimum 10 boxes per menu. Add multiple sets with separate quantities and request a single quotation. Prices for the same configured set match the current menu catalogue; unpriced selections and alternative rice or bread require a quotation. Classic excludes fruit. No delivery or additional service fees are included.
+- [English](https://eedhalal.com/en/mealbox-builder.html) · [Malay](https://eedhalal.com/ms/mealbox-builder.html) · [Indonesian](https://eedhalal.com/id/mealbox-builder.html) · [Arabic](https://eedhalal.com/ar/mealbox-builder.html)

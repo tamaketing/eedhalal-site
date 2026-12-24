@@ -84,6 +84,7 @@ Allow: /
 Disallow: /budget-planner.html
 Disallow: /kitchen-order.html
 Disallow: /en.html
+Allow: /data/mealbox-builder-catalog.json
 Disallow: /data/
 # Public data used to render the menu must remain fetchable.
 Allow: /data/planner-overrides.json$

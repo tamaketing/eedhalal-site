@@ -100,7 +100,7 @@ test('the FAQ states plainly that this site has no online ordering', () => {
   // A price answer must still be offered, sourced from the business rules.
   const price = block.mainEntity.find((q) => /ราคาเท่าไหร่/.test(q.name));
   assert.ok(price, 'a price question must be answered');
-  assert.match(price.acceptedAnswer.text, /65 บาท/);
+  assert.match(price.acceptedAnswer.text, /70 บาท/);
   assert.match(price.acceptedAnswer.text, /LINE/);
 });
 

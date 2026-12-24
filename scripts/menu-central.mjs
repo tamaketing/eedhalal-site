@@ -745,6 +745,8 @@ const toppings = central.toppings || [];
   const lines = [
     `/* EED HALAL — Menu database for budget calculator — auto-export ${exportedAt.toLocaleString('th-TH')} */`,
     `var EED_DEFAULT_TOPPINGS = ${JSON.stringify(toppings)};`,
+    `var EED_HIDDEN_MENU_IDS = ${JSON.stringify(sorted.filter(menu=>menu.hidden).map(menu=>Number(menu.id)))};`,
+    `var EED_CATALOG_RELEASE = ${JSON.stringify(exportedAt.toISOString())};`,
     'var EED_MENUS = [',
   ];
   sorted.forEach((menu, index) => {

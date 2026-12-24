@@ -428,7 +428,9 @@ var TOPPINGS_ID = 'pm-toppings-list';
     if (list) STATIC_TOPPINGS = readStaticToppings(list);
     activeTier = tierFromHash();
     loadPlanner().then(function (data) {
-      var hidden = new Set(data.deleted || []);
+      // The committed fallback carries the same hidden IDs. Do not make a retired set visible if planner fetch fails or is stale.
+      if (typeof EED_CATALOG_RELEASE !== "undefined" && data.exportedAt !== EED_CATALOG_RELEASE) data = {};
+      var hidden = new Set((data.deleted || []).concat(typeof EED_HIDDEN_MENU_IDS !== "undefined" ? EED_HIDDEN_MENU_IDS : []).map(String));
       PUBLISHED_TOPPINGS = Array.isArray(data.toppings)
         ? data.toppings.map(function (t) {
           var price = Number(t && t.price);

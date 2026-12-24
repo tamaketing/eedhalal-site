@@ -138,7 +138,8 @@ function extraPage(lang,d,page){
  const w=words[lang],menu=page==='popular-menu.html',url=origin+pagePaths(page)[lang],headline=menu?w.menuTitle:w.contactTitle,description=menu?w.menuDesc:w.contactDesc;
  const graph={'@context':'https://schema.org','@graph':[{'@type':'Organization','@id':origin+'/#organization',name:rules.business.name,url:origin+'/'},{'@type':'WebPage','@id':url+'#webpage',name:headline,url,description,inLanguage:lang}]};
  if(menu)graph['@graph'].push({'@type':'ItemList','@id':url+'#menu',numberOfItems:catalogue.items.length,itemListElement:catalogue.items.map((item,i)=>({'@type':'ListItem',position:i+1,item:{'@type':'Product',name:menuName(item,lang).text,url:url+'#menu-'+item.id,...(item.image?{image:origin+'/'+item.image}:{}),...(item.price!=null?{offers:{'@type':'Offer',price:item.price,priceCurrency:'THB'}}:{})}}))});
- const main=menu?renderMenu(lang,catalogue,rules,esc):contactBody(lang,d);
+ const builderLabels={"th":"จัดกล่องเอง","en":"Build your own meal box","ms":"Bina kotak makanan sendiri","id":"Susun kotak makanan sendiri","ar":"كوّن وجبتك بنفسك"};
+ const main=menu?renderMenu(lang,catalogue,rules,esc).replace('</h1>','</h1><p style="margin:14px 0"><a class="btn btn-primary" href="/'+lang+'/mealbox-builder.html">'+esc(builderLabels[lang])+'</a></p>'):contactBody(lang,d);
  // Use the identical header, banner, typography, and footer as Food Only.
  const template=output(lang,d);
  return template.replace(/<title>[^<]*<\/title>/,'<title>'+esc(headline)+' | EED HALAL</title>')

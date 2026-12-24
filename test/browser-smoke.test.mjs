@@ -278,3 +278,28 @@ test('a level the rules do not declare still gets a section, never a hidden dish
 
   assert.match(elements.fullMenuBody.innerHTML, /เซ็ตพิเศษ/, 'an unknown level must still list its dish');
 });
+
+
+test('a hidden set stays hidden when published planner fetch is unavailable',async()=>{
+  const {context,elements}=browserContext(['pm-grid','pm-list','pm-search','pm-filter','pm-count','pm-empty','pm-photo-heading','pm-plain-heading'],{
+    EED_CATALOG_RELEASE:'release_v',EED_HIDDEN_MENU_IDS:[14],
+    EED_MENUS:[{id:17,name:'Open dish',tier:'classic',price:70,image:'img/a.jpg'},{id:14,name:'Hidden fruit set',tier:'classic',price:120,image:'img/b.jpg'}],
+    fetch:async()=>{throw Error('offline')}
+  });
+  vm.runInNewContext(popularRenderer,context);await new Promise(resolve=>setImmediate(resolve));
+  assert.match(elements['pm-grid'].innerHTML,/Open dish/);
+  assert.doesNotMatch(elements['pm-grid'].innerHTML,/Hidden fruit set/);
+});
+test('English/legacy hydration ignores old local overrides for a versioned public catalogue',()=>{
+ const stored=new Map([['eed_selling_v1','{"17":5}'],['eed_new_menus_v1','[{"id":14,"name":"Hidden fruit set","price":120}]']]);
+ const {context,elements}=browserContext(['popularMenuGrid'],{
+    EED_CATALOG_RELEASE:'release_v',EED_HIDDEN_MENU_IDS:[14],
+    EED_MENUS:[{id:17,name:'Open dish',tier:'classic',price:70,image:'img/a.jpg'},{id:14,name:'Hidden fruit set',tier:'classic',price:120,image:'img/b.jpg'}],
+    localStorage:{getItem(k){return stored.get(k)||null;}}
+ });
+ vm.runInNewContext(popularSource,context);
+ assert.equal(context.EED_MENUS.length,1);
+ assert.equal(context.EED_MENUS[0].id,17);assert.equal(context.EED_MENUS[0].price,70);
+ assert.match(elements.popularMenuGrid.innerHTML,/Open dish/);
+ assert.doesNotMatch(elements.popularMenuGrid.innerHTML,/Hidden fruit set/);
+});

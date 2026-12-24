@@ -139,12 +139,16 @@ test('clicking the same tier link clears the filter', async () => {
 
 test('every published tier is tagged in the static markup and in the runtime data', () => {
   const staticTiers = [...page.matchAll(/data-menu-id="(\d+)" data-tier="([a-z]+)"/g)];
-  assert.equal(staticTiers.length, Object.keys(overrides.prices).length, 'every published set is tagged in the static page');
+  const deleted = new Set((overrides.deleted || []).map(String));
+  const visibleIds = Object.keys(overrides.prices).filter(id=>!deleted.has(id));
+  assert.deepEqual(new Set(staticTiers.map(x=>x[1])), new Set(visibleIds), 'only the open published sets are tagged in the static page');
   for (const [, id, tier] of staticTiers) {
     assert.equal(tier, tierById[id] ?? 'classic', `menu ${id} tier must match the catalogue`);
   }
   const dataTiers = [...menuDataJs.matchAll(/id:\s*(\d+),[^\n]*?tier:\s*"([a-z]+)"/g)];
-  assert.equal(dataTiers.length, staticTiers.length, 'js/menu-data.js carries the same tiers');
+  assert.equal(dataTiers.length, Object.keys(overrides.prices).length, 'js/menu-data.js preserves catalogue IDs for history');
+  const context = {}; vm.runInNewContext(menuDataJs, context);
+  assert.deepEqual(Array.from(context.EED_HIDDEN_MENU_IDS || [], String).sort(), [...deleted].sort(), 'fallback runtime carries the same hidden IDs');
   for (const [, id, tier] of dataTiers) {
     assert.equal(tier, tierById[id] ?? 'classic', `menu ${id} tier in js/menu-data.js`);
   }

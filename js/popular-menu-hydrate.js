@@ -173,7 +173,7 @@ var DEFAULT_EMOJI = '🍽';
         if(!r.ok) throw new Error('not ok');
         return r.json();
       }).then(function(data){
-        try{ applyCatalog(data); }catch(e){}
+        try{ if(typeof EED_CATALOG_RELEASE === "undefined" || data.exportedAt === EED_CATALOG_RELEASE) applyCatalog(data); }catch(e){}
         if(cb) cb();
       }).catch(next);
     }
@@ -393,7 +393,9 @@ function init(){
     return;
   }
   applyEnglishCopy();
-  applyOverrides();
+  // Legacy internal browser overrides are not an authorized source of public prices for a versioned catalogue.
+  if (typeof EED_CATALOG_RELEASE === "undefined") applyOverrides();
+  if(typeof EED_HIDDEN_MENU_IDS !== "undefined") applyCatalog({deleted:EED_HIDDEN_MENU_IDS});
   var rendered = false;
   function doRender(){
     if(rendered) return;
@@ -406,6 +408,7 @@ function init(){
   loadServerOverrides(function(){
     // The catalogue can add or drop dishes after the first render, so the
     // English words are re-applied to whatever is left before drawing again.
+    if(typeof EED_HIDDEN_MENU_IDS !== "undefined") applyCatalog({deleted:EED_HIDDEN_MENU_IDS});
     applyEnglishCopy();
     doRender();
     renderGrid();

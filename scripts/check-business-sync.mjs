@@ -170,7 +170,7 @@ export async function checkBusinessSync(root = ROOT) {
   const forbiddenHits = [];
   const scanFiles = await listScanFiles(root);
   for (const rule of manifest.forbidden) {
-    const pattern = new RegExp(rule.pattern, 'i');
+    const pattern = new RegExp(resolveVariant(rule.pattern, rules, planner), 'i');
     for (const file of scanFiles) {
       if (isExcluded(file, rule.exclude)) continue;
       const content = await readFile(path.join(root, file), 'utf8');
