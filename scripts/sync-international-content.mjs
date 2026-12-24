@@ -1,3 +1,4 @@
+import {patchFrozenService} from './frozen-food-content.mjs';
 import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -294,8 +295,8 @@ function patchCaseTeaser(html,lang){
 let changed=0;
 function plan(p,s){let old;try{old=read(p)}catch{old=''};const norm=x=>x.replaceAll('\r\n','\n');if(norm(old)===norm(s))return;changed++;if(process.argv.includes('--write')){mkdirSync(path.dirname(path.join(root,p)),{recursive:true});writeFileSync(path.join(root,p),s,'utf8');console.log('Updated '+p)}else console.log('Drift '+p)}
 for(const [lang,d] of Object.entries(copy)){
-  plan(langs[lang].slice(1),patchFoodOnlyDiscovery(patchFoodOnlyPricing(patchFoodOnlyImage(output(lang,d),lang),lang,esc,rules),lang,esc,rules));
-  for(const page of ['popular-menu.html','contact.html'])plan(pagePaths(page)[lang].slice(1),extraPage(lang,d,page));
+  plan(langs[lang].slice(1),patchFrozenService(patchFoodOnlyDiscovery(patchFoodOnlyPricing(patchFoodOnlyImage(output(lang,d),lang),lang,esc,rules),lang,esc,rules),lang,'foodOnly'));
+  for(const page of ['popular-menu.html','contact.html'])plan(pagePaths(page)[lang].slice(1),page==='popular-menu.html'?patchFrozenService(extraPage(lang,d,page),lang,'mealBox'):extraPage(lang,d,page));
   plan(lang+'/index.html',homePage(lang,d));
 }
 for(const home of ['index.html','en/index.html'])plan(home,patchHomeAlternates(read(home).replaceAll('\r\n','\n')));

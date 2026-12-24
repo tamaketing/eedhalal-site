@@ -235,3 +235,21 @@ There is **no online ordering**: the site has no cart and no checkout. Every ord
 ## Build a custom meal box
 - [Build your own halal meal box](https://eedhalal.com/mealbox-builder.html): choose Classic, Signature or Executive Premium; choose rice or bread, dishes and one topping. Fried rice combines the rice and main into one part, leaving room for one extra dish. Minimum 10 boxes per menu. Add multiple sets with separate quantities and request a single quotation. Prices for the same configured set match the current menu catalogue; unpriced selections and alternative rice or bread require a quotation. Classic excludes fruit. No delivery or additional service fees are included.
 - [English](https://eedhalal.com/en/mealbox-builder.html) · [Malay](https://eedhalal.com/ms/mealbox-builder.html) · [Indonesian](https://eedhalal.com/id/mealbox-builder.html) · [Arabic](https://eedhalal.com/ar/mealbox-builder.html)
+
+## Frozen halal food (optional delivery)
+EED HALAL offers an enquiry option for cooked frozen meal boxes and Food Only dishes by the kilogram. Suitable menus, transport coverage, packaging, dates, handling instructions and frozen delivery price are confirmed in the quotation.
+- https://eedhalal.com/blog/frozen-halal-food-for-hotels.html
+- https://eedhalal.com/blog/frozen-halal-food-for-families.html
+- https://eedhalal.com/blog/frozen-halal-food-for-caterers.html
+- https://eedhalal.com/en/blog/frozen-halal-food-for-hotels.html
+- https://eedhalal.com/en/blog/frozen-halal-food-for-families.html
+- https://eedhalal.com/en/blog/frozen-halal-food-for-caterers.html
+- https://eedhalal.com/ms/blog/frozen-halal-food-for-hotels.html
+- https://eedhalal.com/ms/blog/frozen-halal-food-for-families.html
+- https://eedhalal.com/ms/blog/frozen-halal-food-for-caterers.html
+- https://eedhalal.com/id/blog/frozen-halal-food-for-hotels.html
+- https://eedhalal.com/id/blog/frozen-halal-food-for-families.html
+- https://eedhalal.com/id/blog/frozen-halal-food-for-caterers.html
+- https://eedhalal.com/ar/blog/frozen-halal-food-for-hotels.html
+- https://eedhalal.com/ar/blog/frozen-halal-food-for-families.html
+- https://eedhalal.com/ar/blog/frozen-halal-food-for-caterers.html
