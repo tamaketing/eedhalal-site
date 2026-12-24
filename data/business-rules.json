@@ -130,8 +130,8 @@
     },
     "foodOnly": {
       "pricingModel": "wholesaleByRawProteinKg",
-      "descriptionTh": "อาหารฮาลาลพร้อมส่งสำหรับงานเลี้ยง โรงแรม ร้านอาหาร กรุ๊ปทัวร์ และทีมกีฬา สั่งไปเสิร์ฟหรือจำหน่ายต่อได้ ราคาขายส่งเดียวกัน คิดจากค่าปรุงและค่าเนื้อสัตว์ต่อกิโลกรัมก่อนปรุง ไม่รวมค่าขนส่ง อุปกรณ์จัดเลี้ยง และพนักงานบริการ",
-      "descriptionEn": "Ready-to-serve halal food for events, hotels, restaurants, tour groups and sports teams, including orders for resale. The same wholesale rates apply to everyone: cooking plus protein charges per kg of raw protein. Delivery, catering equipment and serving staff are not included.",
+      "descriptionTh": "อาหารฮาลาลพร้อมส่งสำหรับงานเลี้ยง โรงแรม ร้านอาหาร กรุ๊ปทัวร์ และทีมกีฬา สั่งไปเสิร์ฟหรือจำหน่ายต่อได้ ราคาขายส่งเดียวกัน คิดจากค่าปรุงและค่าเนื้อสัตว์ต่อกิโลกรัมก่อนปรุง ไม่รวมค่าขนส่ง อุปกรณ์จัดเลี้ยง และพนักงานบริการ สามารถขอเช่าชุดอุปกรณ์ จัดวาง และรับคืนเป็นบริการเสริม คิดราคาแยก ไม่รวมพนักงานประจำงานและเติมอาหาร",
+      "descriptionEn": "Ready-to-serve halal food for events, hotels, restaurants, tour groups and sports teams, including orders for resale. The same wholesale rates apply to everyone: cooking plus protein charges per kg of raw protein. Delivery, catering equipment and serving staff are not included. Optional equipment rental, setup and collection are quoted separately, with no on-site serving staff or replenishment.",
       "rates": {
         "currency": "THB",
         "weightBasis": "rawProteinKg",

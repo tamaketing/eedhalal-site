@@ -11,6 +11,10 @@
   if (valid.indexOf(requested) !== -1) service.value = requested;
   var params = new URLSearchParams(window.location.search);
   var dish = params.get('dish'), menuId = params.get('menu');
+  if (requested === 'foodOnly' && form.elements.note && !form.elements.note.value && ['equipment','food'].includes(params.get('option'))) {
+    var equipment = params.get('option') === 'equipment';
+    form.elements.note.value = en ? (equipment ? 'Food Only with equipment rental, setup and collection (no on-site staff). Please quote separately.' : 'Food Only – food delivery without equipment.') : (equipment ? 'ขออาหารพร้อมเช่าอุปกรณ์ จัดวาง และรับคืน (ไม่มีพนักงานประจำงาน) กรุณาเสนอค่าอุปกรณ์และขนส่งแยก' : 'ขออาหารอย่างเดียว ไม่รับอุปกรณ์');
+  }
   if (requested === 'mealBox' && dish && form.elements.note && !form.elements.note.value) {
     form.elements.note.value = dish.trim().slice(0, 750) + (/^\d{1,10}$/.test(menuId || '') ? ' [#' + menuId + ']' : '');
   }

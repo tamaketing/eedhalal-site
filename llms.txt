@@ -9,7 +9,7 @@ EED HALAL — ข้าวกล่องฮาลาลส่งออฟฟิ
 
 1. บุฟเฟต์ฮาลาล / Halal Buffet — Example for 30 guests: about 670 THB/guest. Minimum 30 guests; capacity confirmed for each event. Book at least 7 days ahead. https://eedhalal.com/buffet.html
 2. ข้าวกล่องฮาลาล / Halal Meal Boxes — Classic from 65 THB/box; Signature Halal Meal Box from 155 THB; Executive Premium Halal Box from 230 THB. Minimum 10 boxes. Order at least 1 day ahead. Per-menu minimums: 10 standard / 10 special-preparation boxes. https://eedhalal.com/corporate.html
-3. Food Only — อาหารฮาลาลพร้อมส่ง / Halal Food Only — Ready-to-serve halal food for events, hotels, restaurants, tour groups and sports teams, including orders for resale. The same wholesale rates apply to everyone: cooking plus protein charges per kg of raw protein. Delivery, catering equipment and serving staff are not included. https://eedhalal.com/food-only.html
+3. Food Only — อาหารฮาลาลพร้อมส่ง / Halal Food Only — Ready-to-serve halal food for events, hotels, restaurants, tour groups and sports teams, including orders for resale. The same wholesale rates apply to everyone: cooking plus protein charges per kg of raw protein. Delivery, catering equipment and serving staff are not included. Optional equipment rental, setup and collection are quoted separately, with no on-site serving staff or replenishment. https://eedhalal.com/food-only.html
 4. Snack Box & Coffee Break ฮาลาล / Halal Snack Box & Coffee Break — From 40 THB/box, minimum 30 boxes. https://eedhalal.com/snack-box.html
 
 All four primary service groups are halal. Live Cooking Station is a buffet/event option: from 200 THB/guest, minimum 30 guests. https://eedhalal.com/live-cooking-station.html
@@ -19,7 +19,7 @@ All rates are THB per kg of raw protein before cooking. The same wholesale price
 - Cooking charges: Fried / grilled 200; International fried / grilled dishes 260; Curries / soups without coconut milk 290; Stir-fried dishes 350; Thai curries / soups with coconut milk 400; International curries / soups 650; Biryani 800.
 - Protein charges (added to cooking charges): Chicken 100; Beef 250; Dory fish 200; Sea bass 400; Prawns 400; Squid 350; Featherback fish balls 140.
 - Example totals: Fried chicken 300; Beef meatballs 510; Beef hamburger patties 510; Fried sea bass 600; Black pepper beef 600; Chicken green curry 500; Beef massaman curry 900.
-- Includes seasonings, vegetables and other ingredients for the selected recipe. Excludes delivery, catering equipment and service staff. Confirm quantities, availability and delivery separately.
+- Includes seasonings, vegetables and other ingredients for the selected recipe. Excludes delivery, catering equipment and service staff. Confirm quantities, availability and delivery separately. Optional equipment rental with warming trays, tableware, setup and collection is available by quotation, without on-site serving staff or food replenishment. This is not full-service buffet catering.
 - https://eedhalal.com/food-only.html
 
 ## Halal documentation

@@ -1,3 +1,81 @@
+const equipmentCopy={
+  "th": [
+    "เลือกบริการอาหารฮาลาลสำหรับงานของคุณ",
+    "อาหารอย่างเดียว (Food Only)",
+    "สั่งอาหารฮาลาลตามเมนูและจำนวนกิโลกรัม จัดส่งพร้อมรับประทาน เหมาะกับสถานที่ที่มีอุปกรณ์และผู้ดูแลอยู่แล้ว",
+    "อาหารพร้อมเช่าอุปกรณ์และจัดวาง",
+    "เพิ่มชุดถาดอุ่นอาหาร จาน ช้อนส้อม และบริการจัดวางก่อนงาน พร้อมรับอุปกรณ์คืนตามเวลาที่ตกลง เหมาะกับงานเล็ก งานแต่ง และมุมอาหารฮาลาลสำหรับแขก",
+    "บริการนี้ต่างจากบุฟเฟต์ฮาลาลอย่างไร?",
+    "Food Only ขายอาหารตามปริมาณที่ตกลงและคิดค่าอุปกรณ์กับขนส่งแยก ไม่มีพนักงานประจำงานและไม่เติมอาหาร ส่วนบุฟเฟต์เป็นบริการจัดเลี้ยงครบรูปแบบพร้อมทีมดูแลตามแพ็กเกจ",
+    "ราคาเช่าอุปกรณ์คิดอย่างไร?",
+    "แจ้งจำนวนแขก เมนู สถานที่ เวลาจัดวางและรับคืน เพื่อให้ทีมประเมินค่าอุปกรณ์และขนส่งเป็นรายงาน ราคาที่แสดงด้านล่างเป็นค่าอาหารเท่านั้น",
+    "ขอราคาอาหารอย่างเดียว",
+    "ขอราคาอาหารพร้อมอุปกรณ์",
+    "ดูบริการบุฟเฟต์ฮาลาล",
+    "เลือกสั่งอาหารอย่างเดียวหรือเพิ่มชุดอุปกรณ์จัดวางสำหรับงานเลี้ยง ไม่มีพนักงานประจำงาน"
+  ],
+  "en": [
+    "Choose a halal food service for your event",
+    "Food Only",
+    "Order ready-to-serve halal dishes by the kilogram. Ideal when your venue provides equipment and people to serve the food.",
+    "Food Only with equipment rental and setup",
+    "Add warming trays, plates, cutlery, agreed pre-event setup and equipment collection. Ideal for small gatherings, weddings and dedicated halal food corners.",
+    "How is this different from a full-service halal buffet?",
+    "Food Only supplies an agreed quantity of food, with equipment and transport quoted separately. There is no on-site service team or replenishment. Full-service buffet catering includes an event service team according to the package.",
+    "How much does equipment rental cost?",
+    "Share your guest count, menu, venue, setup and collection times so we can quote equipment and transport. Prices below are for food only.",
+    "Request food only",
+    "Request food with equipment",
+    "Explore halal buffet catering",
+    "Choose food delivery or optional equipment rental and setup for events, without on-site serving staff."
+  ],
+  "ms": [
+    "Pilih perkhidmatan makanan halal untuk majlis anda",
+    "Makanan sahaja (Food Only)",
+    "Pesan hidangan halal siap dihidangkan mengikut kilogram. Sesuai jika tempat majlis sudah menyediakan peralatan dan petugas.",
+    "Makanan dengan sewaan peralatan dan penyediaan",
+    "Tambah dulang pemanas, pinggan, kutleri, penyediaan sebelum majlis dan pengambilan peralatan pada waktu yang dipersetujui. Sesuai untuk majlis kecil, perkahwinan dan sudut makanan halal.",
+    "Apakah perbezaannya dengan bufet halal lengkap?",
+    "Food Only menyediakan makanan dalam kuantiti yang dipersetujui; peralatan dan pengangkutan disebut harga berasingan. Tiada petugas sepanjang majlis atau penambahan makanan. Bufet lengkap merangkumi pasukan perkhidmatan mengikut pakej.",
+    "Berapakah caj sewaan peralatan?",
+    "Beritahu bilangan tetamu, menu, lokasi, waktu penyediaan dan pengambilan untuk sebut harga peralatan dan pengangkutan. Harga di bawah untuk makanan sahaja.",
+    "Minta harga makanan sahaja",
+    "Minta harga makanan dengan peralatan",
+    "Lihat perkhidmatan bufet halal",
+    "Pilih penghantaran makanan atau tambah sewaan peralatan dan penyediaan majlis tanpa petugas penyajian di lokasi."
+  ],
+  "id": [
+    "Pilih layanan makanan halal untuk acara Anda",
+    "Makanan saja (Food Only)",
+    "Pesan hidangan halal siap saji per kilogram. Cocok jika lokasi sudah menyediakan peralatan dan petugas penyajian.",
+    "Makanan dengan sewa peralatan dan penataan",
+    "Tambahkan wadah penghangat, piring, alat makan, penataan sebelum acara dan pengambilan peralatan sesuai waktu yang disepakati. Cocok untuk acara kecil, pernikahan dan sudut makanan halal.",
+    "Apa bedanya dengan prasmanan halal lengkap?",
+    "Food Only menyediakan makanan sesuai jumlah yang disepakati; biaya peralatan dan transportasi ditawarkan terpisah. Tidak ada petugas selama acara atau penambahan makanan. Prasmanan lengkap mencakup tim layanan sesuai paket.",
+    "Berapa biaya sewa peralatan?",
+    "Sampaikan jumlah tamu, menu, lokasi, waktu penataan dan pengambilan untuk penawaran peralatan dan transportasi. Harga di bawah hanya untuk makanan.",
+    "Minta penawaran makanan saja",
+    "Minta penawaran makanan dengan peralatan",
+    "Lihat layanan prasmanan halal",
+    "Pilih pengantaran makanan atau sewa peralatan dan penataan acara tanpa petugas penyajian di lokasi."
+  ],
+  "ar": [
+    "اختر خدمة الطعام الحلال لمناسبتك",
+    "الطعام فقط (Food Only)",
+    "اطلب أطباقاً حلالاً جاهزة للتقديم بالكيلوغرام. مناسب للأماكن التي توفر معدات التقديم والموظفين.",
+    "الطعام مع استئجار المعدات والتجهيز",
+    "أضف صواني تسخين الطعام والأطباق وأدوات المائدة والتجهيز قبل المناسبة واستلام المعدات في الوقت المتفق عليه. مناسب للتجمعات الصغيرة وحفلات الزفاف وركن الطعام الحلال.",
+    "ما الفرق عن البوفيه الحلال متكامل الخدمة؟",
+    "نوفر كمية الطعام المتفق عليها، مع تسعير المعدات والنقل بشكل منفصل. لا يوجد فريق تقديم في الموقع أو إعادة تعبئة الطعام. أما البوفيه الكامل فيشمل فريق الخدمة وفق الباقة.",
+    "كم تكلفة استئجار المعدات؟",
+    "أخبرنا بعدد الضيوف والأطباق والمكان وموعد التجهيز واستلام المعدات لإعداد عرض سعر للمعدات والنقل. الأسعار أدناه للطعام فقط.",
+    "اطلب عرض سعر للطعام فقط",
+    "اطلب عرض سعر للطعام مع المعدات",
+    "اطّلع على خدمة البوفيه الحلال",
+    "اختر توصيل الطعام أو أضف استئجار المعدات وتجهيز المناسبة دون موظفي تقديم في الموقع."
+  ]
+};
+function renderEquipmentOptions(lang,esc){const e=equipmentCopy[lang],base=lang==='th'?'/catering-brief.html':lang==='en'?'/en/catering-brief.html':'/'+lang+'/food-only.html',anchor=['th','en'].includes(lang)?'':'#brief',href=option=>base+'?service=foodOnly&amp;option='+option+anchor,buffet=lang==='th'?'/buffet.html':'/en/buffet.html';return '<section id="food-only-options" class="section v2-section"><div class="container"><h2>'+esc(e[0])+'</h2><div class="food-price-audiences"><article class="food-price-card"><h3>'+esc(e[1])+'</h3><p>'+esc(e[2])+'</p><a class="btn btn-outline" href="'+href('food')+'">'+esc(e[9])+'</a></article><article class="food-price-card"><h3>'+esc(e[3])+'</h3><p>'+esc(e[4])+'</p><a class="btn btn-primary" href="'+href('equipment')+'">'+esc(e[10])+'</a></article></div><div class="v2-feature-grid"><article><h3>'+esc(e[5])+'</h3><p>'+esc(e[6])+'</p><a class="service-card-link" href="'+buffet+'">'+esc(e[11])+' →</a></article><article><h3>'+esc(e[7])+'</h3><p>'+esc(e[8])+'</p></article></div></div></section>';}
 const copy={
  "th": [
   "ราคาอาหารฮาลาลแบบเหมารายกิโลกรัม",
@@ -310,7 +388,7 @@ export function patchFoodOnlyPricing(html,lang,esc,rules){
  const list=items=>'<ul class="v2-bullets">'+items.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>';
  const table=(heading,names,prices)=>'<article class="food-price-card"><h3>'+esc(heading)+'</h3><table aria-label="'+esc(heading)+'"><tbody>'+names.map((name,i)=>'<tr><th scope="row">'+esc(name)+'</th><td><bdi>'+prices[i]+'</bdi> <small>'+esc(unit)+'</small></td></tr>').join('')+'</tbody></table></article>';
  const quote=lang==='th'?'/catering-brief.html?service=foodOnly':lang==='en'?'/en/catering-brief.html?service=foodOnly':'#brief';
- const block='<!-- FOOD-ONLY-PRICING:START -->\n<section id="food-only-pricing" class="section v2-section v2-sand"><div class="container"><h2>'+esc(title)+'</h2><p>'+esc(intro)+'</p><p class="food-price-formula">'+esc(formula)+'</p><div class="food-price-grid">'+table(heads[0],cook,cooking)+table(heads[1],meat,protein)+table(heads[2],dish,pairs.map(([a,b])=>cooking[a]+protein[b]))+'</div><p class="food-price-formula">'+esc(example.replace('{qty}',String(exampleQuantityKg)).replace('{price}',format(examplePrice)).replace('{total}',format(exampleQuantityKg*examplePrice)))+'</p><h3>'+esc(terms)+'</h3>'+list(notes)+'<a class="btn btn-primary" href="'+quote+'">'+esc(cta)+'</a></div></section>\n<section class="section v2-section"><div class="container food-price-audiences"><article><h2>'+esc(events)+'</h2>'+list(eventList)+'</article><article><h2>'+esc(b2b)+'</h2><p>'+esc(b2bText)+'</p><a class="btn btn-outline" href="'+quote+'">'+esc(cta)+'</a></article></div></section>\n'+renderFoodOnlyFaq(lang,esc)+'\n<!-- FOOD-ONLY-PRICING:END -->';
+ const block='<!-- FOOD-ONLY-PRICING:START -->\n'+renderEquipmentOptions(lang,esc)+'\n<section id="food-only-pricing" class="section v2-section v2-sand"><div class="container"><h2>'+esc(title)+'</h2><p>'+esc(intro)+'</p><p class="food-price-formula">'+esc(formula)+'</p><div class="food-price-grid">'+table(heads[0],cook,cooking)+table(heads[1],meat,protein)+table(heads[2],dish,pairs.map(([a,b])=>cooking[a]+protein[b]))+'</div><p class="food-price-formula">'+esc(example.replace('{qty}',String(exampleQuantityKg)).replace('{price}',format(examplePrice)).replace('{total}',format(exampleQuantityKg*examplePrice)))+'</p><h3>'+esc(terms)+'</h3>'+list(notes)+'<a class="btn btn-primary" href="'+quote+'">'+esc(cta)+'</a></div></section>\n<section class="section v2-section"><div class="container food-price-audiences"><article><h2>'+esc(events)+'</h2>'+list(eventList)+'</article><article><h2>'+esc(b2b)+'</h2><p>'+esc(b2bText)+'</p><a class="btn btn-outline" href="'+quote+'">'+esc(cta)+'</a></article></div></section>\n'+renderFoodOnlyFaq(lang,esc)+'\n<!-- FOOD-ONLY-PRICING:END -->';
  const start=html.indexOf('<!-- FOOD-ONLY-PRICING:START -->'), endMarker='<!-- FOOD-ONLY-PRICING:END -->';
  if(start>=0){const end=html.indexOf(endMarker,start);if(end<0)throw Error('Missing end');return html.slice(0,start)+block+html.slice(end+endMarker.length);}
  const hero=html.indexOf('<section class="v2-service-hero">'), end=html.indexOf('</section>',hero);
@@ -322,7 +400,7 @@ export function renderFoodOnlyKnowledge(rules){
  const r=validateFoodOnlyContract(rules);
  const c=copy.en[5],p=copy.en[6],d=copy.en[7];
  const fmt=(names,values)=>names.map((n,i)=>n+" "+values[i]).join("; ");
- return ["## Food Only wholesale rates","All rates are THB per kg of raw protein before cooking. The same wholesale prices apply to event customers, restaurants and hotels ordering for resale or service.","- Cooking charges: "+fmt(c,r.cooking)+".","- Protein charges (added to cooking charges): "+fmt(p,r.protein)+".","- Example totals: "+fmt(d,r.examples.map(([a,b])=>r.cooking[a]+r.protein[b]))+".","- Includes seasonings, vegetables and other ingredients for the selected recipe. Excludes delivery, catering equipment and service staff. Confirm quantities, availability and delivery separately.","- "+rules.urls.foodOnly].join("\n");
+ return ["## Food Only wholesale rates","All rates are THB per kg of raw protein before cooking. The same wholesale prices apply to event customers, restaurants and hotels ordering for resale or service.","- Cooking charges: "+fmt(c,r.cooking)+".","- Protein charges (added to cooking charges): "+fmt(p,r.protein)+".","- Example totals: "+fmt(d,r.examples.map(([a,b])=>r.cooking[a]+r.protein[b]))+".","- Includes seasonings, vegetables and other ingredients for the selected recipe. Excludes delivery, catering equipment and service staff. Confirm quantities, availability and delivery separately. Optional equipment rental with warming trays, tableware, setup and collection is available by quotation, without on-site serving staff or food replenishment. This is not full-service buffet catering.","- "+rules.urls.foodOnly].join("\n");
 }
 
 // Localized discovery copy, shared by the public pages and their metadata.
@@ -415,13 +493,13 @@ const discovery={
 };
 export function patchFoodOnlyDiscovery(html,lang,esc,rules){
  validateFoodOnlyContract(rules);
- const d=discovery[lang];
+ const d={...discovery[lang],desc:discovery[lang].desc+' '+equipmentCopy[lang][12]};
  const replace=(re,value)=>{if(!re.test(html))throw Error('Missing Food Only discovery element '+lang+': '+re);html=html.replace(re,value);};
  replace(/<title>[^<]*<\/title>/,()=>'<title>'+esc(d.title)+'</title>');
  for(const [key,value] of [['name="description"',d.desc],['property="og:title"',d.title],['property="og:description"',d.desc]])replace(new RegExp('(<meta '+key+' content=")[^"]*(">)'),(_,a,b)=>a+esc(value)+b);
  for(const [key,value] of [['name="twitter:title"',d.title],['name="twitter:description"',d.desc]])html=html.replace(new RegExp('(<meta '+key+' content=")[^"]*(">)'),(_,a,b)=>a+esc(value)+b);
  replace(/<section class="v2-service-hero">[\s\S]*?<\/section>/,hero=>hero.replace(/<h1>[^<]*<\/h1>/,()=>'<h1>'+esc(d.h1)+'</h1>').replace(/<p class="v2-lead">[^<]*<\/p>/,()=>'<p class="v2-lead">'+esc(d.lead)+'</p>').replace(/<p class="v2-small">[^<]*<\/p>/,()=>'<p class="v2-small">'+esc(d.note)+'</p>'));
- html=html.replace(/(<script type="application\/ld\+json">)([\s\S]*?)(<\/script>)/g,(all,open,body,close)=>{const graph=JSON.parse(body);let touched=false;for(const node of graph['@graph']||[]){if(node['@type']==='WebPage'){node.name=d.title;node.description=d.desc;touched=true;}}return touched?open+'\n'+JSON.stringify(graph,null,2)+'\n'+close:all;});
+ html=html.replace(/(<script type="application\/ld\+json">)([\s\S]*?)(<\/script>)/g,(all,open,body,close)=>{const graph=JSON.parse(body);let touched=false;for(const node of graph['@graph']||[]){if(node['@type']==='WebPage'){node.name=d.title;node.description=d.desc;touched=true;}if(node['@type']==='Service'&&!['th','en'].includes(lang)){const extra=equipmentCopy[lang][12];if(!node.description.includes(extra)){node.description+=' '+extra;touched=true;}}}return touched?open+'\n'+JSON.stringify(graph,null,2)+'\n'+close:all;});
  return html;
 }
 function renderFoodOnlyFaq(lang,esc){
