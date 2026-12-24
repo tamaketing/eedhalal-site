@@ -50,6 +50,7 @@ export const TEST_CATEGORIES = {
     'admin-menu-ui.test.mjs',
     'admin-tier-preview.test.mjs',
     'business-content-sync.test.mjs',
+    'frozen-food-content.test.mjs',
     'check-docs.test.mjs',
     'draft-send.test.mjs',
     'inbound-api.test.mjs',
