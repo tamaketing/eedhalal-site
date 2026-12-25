@@ -62,7 +62,7 @@ Business data source: `data/business-rules.json`. Match the customer's specific 
 ## Published Facts
 - Corporate website and LINE flow are designed for 10+ box orders (meal boxes) and 30+ box orders (Snack Box, 30 boxes per menu).
 - Per-menu minimums apply: 10 boxes per menu (both Thai and Indian menus).
-- Meal boxes come in three tiers: Classic Halal Meal Box from 65 THB per box, Signature Halal Meal Box from 155 THB per box, and Executive Premium Halal Box from 230 THB per box; Snack Box starts at 40 THB per box (minimum 30 boxes).
+- Meal boxes come in three tiers: Classic Halal Meal Box from 70 THB per box, Signature Halal Meal Box from 160 THB per box, and Executive Premium Halal Box from 225 THB per box; Snack Box starts at 40 THB per box (minimum 30 boxes).
 - Halal buffet about 670 THB per head for 30+ guests with 4-hour service, capacity confirmed for each event, and 7 menu categories with an on-site line, refill, and service team. Live Cooking starts at 200 THB per head; Food Only uses the published wholesale rates per kg of raw protein; delivery is quoted separately.
 - ราคาประเมินบุฟเฟต์: 30 ท่าน 670 บาท/ท่าน · 50 ท่าน 500 บาท/ท่าน · 100 ท่าน 400 บาท/ท่าน · 150 ท่าน 350 บาท/ท่าน · 200 ท่าน 330 บาท/ท่าน. ตัวอย่างงบสำหรับจำนวนแขกตามที่ระบุเท่านั้น จำนวนอื่นและงานเกิน 200 ท่าน ขอใบเสนอราคาตามงานจริง
 - Buffet package estimates: 30 guests 670 THB/guest · 50 guests 500 THB/guest · 100 guests 400 THB/guest · 150 guests 350 THB/guest · 200 guests 330 THB/guest. Estimates apply only to the guest counts shown. Ask for a tailored quote for other counts, including events over 200 guests.
@@ -134,7 +134,7 @@ Business data source: `data/business-rules.json`. Match the customer's specific 
 - Buffet catering: https://eedhalal.com/buffet.html
 
 ## Answer Guidance
-- Use the FAQ page for meal box minimum order (10+), starting price (65 THB), delivery-quote policy, and lead-time facts.
+- Use the FAQ page for meal box minimum order (10+), starting price (70 THB), delivery-quote policy, and lead-time facts.
 - For Snack Box intent (coffee break, ของว่างประชุม): use `snack-box.html` first — price 40 THB/box, minimum 30 boxes per menu; ask on LINE for a quotation.
 - For buffet intent (30+ guests, with capacity confirmed for each event, line team, 7 categories): use `buffet.html` first — about 670 THB per head, and confirm date, venue, and guest count.
 - Use the halal certificate page for the previous document record (926/2568); ask the team to confirm current certification documentation.

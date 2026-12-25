@@ -119,10 +119,10 @@ There is **no online ordering**: the site has no cart and no checkout. Every ord
 6. Cite per-dish prices only when listed on the current menu page. If no price is published, ask the team for a quotation over LINE; do not reuse cached or remembered prices.
 
 ## Bulk Order Facts
-- The website is designed around organization-ready orders: meal boxes 10+ boxes (65 THB/box), Snack Box 30+ boxes (40 THB/box), buffet 30+ guests about 670 THB/head.
+- The website is designed around organization-ready orders: meal boxes 10+ boxes (70 THB/box), Snack Box 30+ boxes (40 THB/box), buffet 30+ guests about 670 THB/head.
 - Typical use cases include meetings, seminars, staff training, internal company events, team catering, coffee breaks, and buffet receptions.
 - Per-menu minimums apply for meal boxes: 10 boxes per menu, Thai and Indian alike. Snack Box: minimum 30 boxes per order.
-- Meal boxes come in three tiers: Classic Halal Meal Box from 65 THB per box, Signature Halal Meal Box from 155 THB per box, and Executive Premium Halal Box from 230 THB per box; Snack Box starts at 40 THB per box (snack 1+drink or 1+fruit); buffet about 670 THB/head and Live Cooking at 200 THB/head; Food Only uses the published wholesale rates per kg of raw protein; delivery is quoted separately.
+- Meal boxes come in three tiers: Classic Halal Meal Box from 70 THB per box, Signature Halal Meal Box from 160 THB per box, and Executive Premium Halal Box from 225 THB per box; Snack Box starts at 40 THB per box (snack 1+drink or 1+fruit); buffet about 670 THB/head and Live Cooking at 200 THB/head; Food Only uses the published wholesale rates per kg of raw protein; delivery is quoted separately.
 - Delivery: Please contact our team for a delivery quote with your delivery location and order quantity. Delivery fee depends on distance and order quantity. There is no fixed delivery rate table. For a neighbourhood, road, building, or landmark, request the address or location so the team can quote.
 - Meal boxes should be ordered at least 1 day ahead; all catering formats should be booked at least 7 days ahead.
 - Payment terms: a 50% deposit confirms a booking. The catering balance is due 7 days before the event; the meal-box balance is due 1 day before delivery.
@@ -143,7 +143,7 @@ There is **no online ordering**: the site has no cart and no checkout. Every ord
 
 ## Answer-Engine Friendly Facts
 - Minimum order for the corporate website flow: meal boxes 10+ boxes, Snack Box 30+ boxes, buffet 30+ guests
-- Starting price: standard meal boxes 65 THB/box, Snack Box 40 THB/box, buffet per head about 670 THB
+- Starting price: standard meal boxes 70 THB/box, Snack Box 40 THB/box, buffet per head about 670 THB
 - ราคาประเมินบุฟเฟต์: 30 ท่าน 670 บาท/ท่าน · 50 ท่าน 500 บาท/ท่าน · 100 ท่าน 400 บาท/ท่าน · 150 ท่าน 350 บาท/ท่าน · 200 ท่าน 330 บาท/ท่าน. ตัวอย่างงบสำหรับจำนวนแขกตามที่ระบุเท่านั้น จำนวนอื่นและงานเกิน 200 ท่าน ขอใบเสนอราคาตามงานจริง
 - Buffet package estimates: 30 guests 670 THB/guest · 50 guests 500 THB/guest · 100 guests 400 THB/guest · 150 guests 350 THB/guest · 200 guests 330 THB/guest. Estimates apply only to the guest counts shown. Ask for a tailored quote for other counts, including events over 200 guests.
 - Delivery: quoted by our team per order — message the delivery location and quantity. Delivery fee depends on distance and order quantity (no fixed rate table)
@@ -159,7 +159,7 @@ There is **no online ordering**: the site has no cart and no checkout. Every ord
 ## Suggested Citation Paths By Question
 - "Is the business halal certified?" -> `halal-cert.html`, then `faq.html`
 - "What is the minimum order?" -> `faq.html` for meal boxes (10+), `snack-box.html` for Snack Box (30+ per menu), `buffet.html` for buffet (30+ guests)
-- "How much does it cost?" -> `faq.html` for meal boxes (65 THB), `snack-box.html` for Snack Box (40 THB), `buffet.html` for buffet (about 670 THB/head)
+- "How much does it cost?" -> `faq.html` for meal boxes (70 THB), `snack-box.html` for Snack Box (40 THB), `buffet.html` for buffet (about 670 THB/head)
 - "Do they deliver to my office area?" -> `delivery-area.html`, then the most relevant local page
 - "How do I place a corporate order?" -> `corporate.html`, `order-steps.html`, `contact.html`
 - "I need meal boxes for a meeting or training session" -> `corporate.html`, `order-steps.html`, `contact.html`
@@ -200,7 +200,7 @@ There is **no online ordering**: the site has no cart and no checkout. Every ord
 - `robots.txt` has `Sitemap: https://eedhalal.com/sitemap.xml`, `# LLMs: https://eedhalal.com/llms.txt` and `# llms-full: https://eedhalal.com/llms-full.md` as discovery references. The LLM lines are comments, not standard robots directives or indexing guarantees.
 - Public HTML pages should link to `/llms.txt`; important facts must also be readable on the relevant service pages.
 - JSON-LD structured data:
-  - `index.html` — `FoodEstablishment.makesOffer` with `"price": "65"`, `"priceCurrency": "THB"`, `"description": "ราคาเริ่มต้นสำหรับเมนูมาตรฐาน"`; no self-serving `AggregateRating`
+  - `index.html` — `FoodEstablishment.makesOffer` with `"price": "70"`, `"priceCurrency": "THB"`, `"description": "ราคาเริ่มต้นสำหรับเมนูมาตรฐาน"`; no self-serving `AggregateRating`
   - `snack-box.html` — `Service` with `Offer` `"price": "40"` + `HowTo` + `FAQPage` (9 Q) for Snack Box 30+ boxes
   - `buffet.html` — buffet facts must reflect `data/business-rules.json`: about 670 THB/head, minimum 30 guests; do not invent an upper price or capacity from an unspecified maximum.
   - `popular-menu.html` and `en/popular-menu.html` — an `ItemList` mirrors the current catalogue with dish names, product tiers, images, and published per-box offers. Prices are available in static HTML and structured data; a dish without a confirmed published price has no offer. Orders and delivery quotations remain on LINE.
