@@ -372,15 +372,17 @@
       ]
     },
     {
-      "id": "buffet-price-from",
-      "description": "ตัวอย่างประมาณการ 30 ท่านจากข้อมูลกลาง",
-      "source": "services.buffet.priceFrom",
+      "id": "buffet-by-quotation",
+      "description": "บุฟเฟต์เสนอราคาตามรายละเอียดงานจริง",
+      "source": "services.buffet.pricingModel",
       "variants": [
-        "{{services.buffet.priceFrom}} บาท/ท่าน",
-        "{{services.buffet.priceFrom}} บาท/หัว",
-        "{{services.buffet.priceFrom}} THB/guest",
-        "{{services.buffet.priceFrom}} THB per head",
-        "{{services.buffet.priceFrom}} Baht per Guest"
+        "เสนอราคาตามรายละเอียดงานจริง",
+        "Request a quote for your event",
+        "เสนอราคาตามจำนวนแขก",
+        "Request a tailored quote",
+        "quoted per event",
+        "ขอใบเสนอราคา",
+        "Request a quote"
       ],
       "files": [
         "about.html",
@@ -398,28 +400,6 @@
         "data/rich-menu.json",
         "blog/buffet-100-people-price.html",
         "en/blog/buffet-100-people-price.html"
-      ]
-    },
-    {
-      "id": "buffet-price-tiers",
-      "description": "ราคาประเมินตามจำนวนแขกตัวอย่าง",
-      "source": "services.buffet.priceTiers",
-      "variants": [
-        "{{services.buffet.priceTiers.0.minGuests}} ท่าน {{services.buffet.priceTiers.0.pricePerGuest}} บาท/ท่าน",
-        "{{services.buffet.priceTiers.0.minGuests}} guests {{services.buffet.priceTiers.0.pricePerGuest}} THB/guest",
-        "{{services.buffet.priceTiers.1.minGuests}} ท่าน {{services.buffet.priceTiers.1.pricePerGuest}} บาท/ท่าน",
-        "{{services.buffet.priceTiers.1.minGuests}} guests {{services.buffet.priceTiers.1.pricePerGuest}} THB/guest",
-        "{{services.buffet.priceTiers.2.minGuests}} ท่าน {{services.buffet.priceTiers.2.pricePerGuest}} บาท/ท่าน",
-        "{{services.buffet.priceTiers.2.minGuests}} guests {{services.buffet.priceTiers.2.pricePerGuest}} THB/guest",
-        "{{services.buffet.priceTiers.3.minGuests}} ท่าน {{services.buffet.priceTiers.3.pricePerGuest}} บาท/ท่าน",
-        "{{services.buffet.priceTiers.3.minGuests}} guests {{services.buffet.priceTiers.3.pricePerGuest}} THB/guest",
-        "{{services.buffet.priceTiers.4.minGuests}} ท่าน {{services.buffet.priceTiers.4.pricePerGuest}} บาท/ท่าน",
-        "{{services.buffet.priceTiers.4.minGuests}} guests {{services.buffet.priceTiers.4.pricePerGuest}} THB/guest"
-      ],
-      "files": [
-        "llms.txt",
-        "llms-full.md",
-        "data/rich-menu.json"
       ]
     },
     {

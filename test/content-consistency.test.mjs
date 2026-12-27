@@ -64,12 +64,12 @@ test('deposit mismatch is detected alongside valid terms',()=>{
  assert.ok(codes(inspectClaims('faq.html','Deposit 50%. Deposit 30%.',fixture())).includes('DEPOSIT'));
 });
 test('Food Only checks five language pages and catches a changed sum, unit, terms and missing block',()=>{
- const r=fixture();
+ const r=JSON.parse(read('data/business-rules.json'));
  for(const lang of LANGS){
   const f=(lang==='th'?'':lang+'/')+'food-only.html',html=read(f);
   assert.deepEqual(inspectFoodPricing(f,html,lang,r),[],f);
   assert.deepEqual(inspectFoodPricing(f,html.replaceAll('\r\n','\n').replaceAll('\n','\r\n'),lang,r),[],f+' CRLF');
-  assert.ok(codes(inspectFoodPricing(f,html.replace('<bdi>510</bdi>','<bdi>520</bdi>'),lang,r)).includes('FOOD_PRICE'),f);
+  assert.ok(codes(inspectFoodPricing(f,html.replace('<bdi>265</bdi>','<bdi>270</bdi>'),lang,r)).includes('FOOD_PRICE'),f);
   assert.ok(codes(inspectFoodPricing(f,html.replace('<bdi>200</bdi> <small>','<bdi>200</bdi> <small>WRONG UNIT '),lang,r)).includes('FOOD_DRIFT'),f);
   assert.ok(codes(inspectFoodPricing(f,html.replace('FOOD-ONLY-PRICING:START','REMOVED'),lang,r)).includes('FOOD_BLOCK'),f);
  }
@@ -124,25 +124,37 @@ test('English catering and buffet pages distinguish purchase intent and match ca
   const g=[...h.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].flatMap(m=>JSON.parse(m[1])['@graph']||[]);
   const page=g.find(n=>n['@type']==='WebPage');assert.equal(page.name,title);assert.equal(page.description,desc);
   assert.ok(!/We compare 6 services|Hub for 2 halal catering formats/.test(h));
-  if(file.includes('buffet')){assert.ok(title.includes('Halal Buffet Catering in Bangkok'));assert.ok(title.includes(b.minimumGuests+'–'+b.priceTiers.at(-1).minGuests+' Guests'));assert.ok(desc.includes((b.minimumGuests*b.priceFrom).toLocaleString('en-US')+' for '+b.minimumGuests+' guests'));assert.ok(!/href="\.\.\/(catering|halal-cert)\.html"/.test(h));}
+  if(file.includes('buffet')){assert.ok(title.includes('Halal Buffet Catering in Bangkok'));assert.ok(title.includes('Custom Event Quotations'));assert.ok(desc.includes('Minimum '+b.minimumGuests+' guests'));assert.ok(!/href="\.\.\/(catering|halal-cert)\.html"/.test(h));}
   else {assert.ok(title.includes('Halal Catering Bangkok'));assert.equal(g.find(n=>n['@type']==='CollectionPage').mainEntity.itemListElement.length,r.positioning.servicePriority.length);assert.ok(!/<h1[^>]*>[^<]*30\+ Guests/.test(h));}
  }
 });
 
-test('buffet pages show the canonical exact-count estimates and do not promise menu selection',()=>{
+test('buffet pages explain quote factors instead of unverified fixed estimates',()=>{
  const rules=JSON.parse(read('data/business-rules.json')),b=rules.services.buffet;
- assert.equal(b.pricingModel,'example-by-exact-guest-count');
- assert.equal(b.priceFrom,b.priceTiers[0].pricePerGuest);
- assert.equal(b.minimumGuests,b.priceTiers[0].minGuests);
+ assert.equal(b.pricingModel,'byQuotation');
+ assert.equal(b.priceFrom,null);
+ assert.deepEqual(b.priceTiers,[]);
  for(const file of ['buffet.html','en/buffet.html']){
-  const h=read(file),en=file.startsWith('en/'),u=en?' THB':' บาท',g=en?' guests':' ท่าน';
-  const block=/<!-- BUSINESS-RULES:BUFFET-ESTIMATES -->([\s\S]*?)<!-- \/BUSINESS-RULES:BUFFET-ESTIMATES -->/.exec(h)?.[1];
-  assert.ok(block,file);
-  assert.equal((block.match(/scope="row"/g)||[]).length,b.priceTiers.length,file);
-  for(const {minGuests:n,pricePerGuest:p} of b.priceTiers){
-   assert.ok(block.includes('<th scope="row">'+n+g+'</th><td>'+p.toLocaleString('en-US')+u+'</td><td>'+(n*p).toLocaleString('en-US')+u+'</td>'),file+' '+n);
-  }
-  assert.ok(h.includes('catering-brief.html?service=buffet'),file);
-  assert.doesNotMatch(h, /buffet-menu-[a-z]+\.jpg|choose from 9 categories|เลือกได้ 9 หมวด/i,file);
+  const h=read(file),en=file.startsWith('en/');
+  const block=h.match(/<!-- BUSINESS-RULES:BUFFET-ESTIMATES -->([\s\S]*?)<!-- \/BUSINESS-RULES:BUFFET-ESTIMATES -->/)[1];
+  assert.ok(block.includes(en?'Guest count':'จำนวนแขก'));
+  assert.ok(block.includes(en?'Equipment':'อุปกรณ์'));
+  assert.doesNotMatch(block,/\d+\s*(?:THB|บาท)/);
+  assert.ok(h.includes('catering-brief.html?service=buffet'));
+  assert.doesNotMatch(h,/buffet-menu-[a-z]+\.jpg|choose from 9 categories|เลือกได้ 9 หมวด/i);
  }
+});
+
+test('V2 registry mode displays verified rate tables and menu names without menu prices across languages',()=>{
+ const r=JSON.parse(read('data/business-rules.json')), rates=r.services.foodOnly.rates;
+ assert.equal(rates.source,'v2Registry');
+ assert.deepEqual(rates.verifiedExamplePrices,[300,515,515,null,null,null,915]);
+ for(const lang of LANGS){
+  const f=(lang==='th'?'':lang+'/')+'food-only.html';
+  const block=read(f).match(/<!-- FOOD-ONLY-PRICING:START -->([\s\S]*?)<!-- FOOD-ONLY-PRICING:END -->/)[1];
+  assert.deepEqual([...block.matchAll(/<bdi>(\d+)<\/bdi>/g)].map(m=>Number(m[1])),[200,265,290,330,400,665,100,250,200,400,320,320,140]);
+ for(const name of rates.menuNames[lang])assert.ok(block.includes(name.replaceAll('&','&amp;')),name);
+ }
+ const broken=structuredClone(r);broken.services.foodOnly.rates.verifiedExamplePrices[0]=null;
+ assert.ok(codes(inspectCanonical(broken)).includes('FOOD_CONTRACT'));
 });

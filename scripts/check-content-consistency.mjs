@@ -76,7 +76,7 @@ export function inspectFoodPricing(file,html,lang,rules){
  if(b.replaceAll('\r\n','\n')!==generated?.replaceAll('\r\n','\n'))report('FOOD_DRIFT','Published rates, terms or labels differ from the localized generator');
  if(!Array.isArray(rates.cooking)||!Array.isArray(rates.protein)||!Array.isArray(rates.examples))return issues;
  if(!rates.examples.every(pair=>Array.isArray(pair)&&pair.length===2&&pair.every(n=>Number.isInteger(n)&&n>=0&&n<7)))return issues;
- const expected=[...rates.cooking,...rates.protein,...rates.examples.map(pair=>rates.cooking[pair[0]]+rates.protein[pair[1]])];
+ const expected=[...rates.cooking,...rates.protein,...(rates.source==="v2Registry"?(rates.menuNames?[]:rates.verifiedExamplePrices):rates.examples.map(pair=>rates.cooking[pair[0]]+rates.protein[pair[1]]))].filter(n=>n!==null);
  const actual=[...b.matchAll(/<bdi>(\d+)<\/bdi>/g)].map(m=>Number(m[1]));
  if(JSON.stringify(actual)!==JSON.stringify(expected))report('FOOD_PRICE','Published rates or calculated dish totals differ from business-rules.json');
  return issues;
@@ -88,7 +88,7 @@ export function inspectCanonical(rules){
  if(!r||f.pricingModel!=='wholesaleByRawProteinKg'||r.currency!=='THB'||r.weightBasis!=='rawProteinKg'||r.sameRateAllCustomers!==true)report('FOOD_CANONICAL','Missing canonical wholesale rate model; move owner-approved rates, weight basis and customer policy to business-rules.json before release');
  if(r){
   try{validateFoodOnlyContract(rules);}catch(e){report("FOOD_CONTRACT",e.message);}
-  const valid=a=>Array.isArray(a)&&a.length===7&&a.every(n=>Number.isFinite(n)&&n>0);
+  const valid=a=>Array.isArray(a)&&a.length===7&&a.every(n=>(r.source==="v2Registry"&&n===null)||(Number.isFinite(n)&&n>0));
   if(!valid(r.cooking)||!valid(r.protein)||!Array.isArray(r.examples)||r.examples.length!==7||!r.examples.every(p=>Array.isArray(p)&&p.length===2&&p.every(n=>Number.isInteger(n)&&n>=0&&n<7)))report('FOOD_SCHEMA','Invalid rates or example formula references');
  }
  const b=rules.business;
