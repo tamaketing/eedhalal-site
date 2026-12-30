@@ -1,0 +1,161 @@
+{
+  "case": {
+    "sourcePath": "/sports-team-catering.html",
+    "cover": "/img/sports-team-delivery.webp",
+    "date": "2026-12"
+  },
+  "gallery": [
+    {
+      "category": "meal",
+      "path": "/img/corporate-meeting-opt.jpg",
+      "captionKey": "ข้าวกล่องพร้อมเสิร์ฟในห้องประชุม"
+    },
+    {
+      "category": "buffet",
+      "path": "/img/buffet-service-line.jpg",
+      "captionKey": "ไลน์บุฟเฟต์พร้อมภาชนะสำหรับเสิร์ฟ"
+    },
+    {
+      "category": "buffet",
+      "path": "/img/buffet-dessert-line-web.jpg",
+      "captionKey": "ไลน์ของหวานและเครื่องดื่มสำหรับงานจัดเลี้ยง"
+    },
+    {
+      "category": "live",
+      "path": "/img/live-cooking-station.jpg",
+      "captionKey": "วัตถุดิบและการปรุงอาหารสดหน้างาน"
+    },
+    {
+      "category": "food",
+      "path": "/img/food-only-crispy-dory.webp",
+      "captionKey": "ตัวอย่างอาหาร Food Only: ปลาดอลลี่ทอดกรอบ"
+    },
+    {
+      "category": "snack",
+      "path": "/img/snackbox/set50-2-1.jpg",
+      "captionKey": "ตัวอย่างสินค้า Snack Box จากหน้าเมนู"
+    }
+  ],
+  "locale": {
+    "th": {
+      "ผลงานของเรา": "ผลงานของเรา",
+      "เรื่องราวงานจริง และภาพตัวอย่างบริการของ EED HALAL": "เรื่องราวงานจริง และภาพตัวอย่างบริการของ EED HALAL",
+      "เรื่องราวจากงานจริง": "เรื่องราวจากงานจริง",
+      "ธันวาคม 2569 · ทีมกีฬา": "ธันวาคม 2569 · ทีมกีฬา",
+      "ดูแลอาหารฮาลาลให้ทีมฟุตบอลเยาวชนสิงคโปร์": "ดูแลอาหารฮาลาลให้ทีมฟุตบอลเยาวชนสิงคโปร์",
+      "บันทึกงานเดือนธันวาคม: วางแผนอาหารฮาลาลมื้อกลางวันและเย็นตลอด 14 วัน ตามตารางทีม และปรับรสชาติให้เผ็ดน้อยลงตามคำแนะนำของผู้รับประทาน โดยไม่เปิดเผยชื่อทีมหรือข้อมูลส่วนบุคคลของเด็ก": "บันทึกงานเดือนธันวาคม: วางแผนอาหารฮาลาลมื้อกลางวันและเย็นตลอด 14 วัน ตามตารางทีม และปรับรสชาติให้เผ็ดน้อยลงตามคำแนะนำของผู้รับประทาน โดยไม่เปิดเผยชื่อทีมหรือข้อมูลส่วนบุคคลของเด็ก",
+      "อ่านเรื่องราวงานนี้ →": "อ่านเรื่องราวงานนี้ →",
+      "ภาพตัวอย่างบริการ": "ภาพตัวอย่างบริการ",
+      "ภาพที่เผยแพร่บนเว็บไซต์ของเรา แยกตามประเภทบริการ ไม่ระบุชื่อหรือวันที่ของงานที่ยังไม่ได้ยืนยัน": "ภาพที่เผยแพร่บนเว็บไซต์ของเรา แยกตามประเภทบริการ ไม่ระบุชื่อหรือวันที่ของงานที่ยังไม่ได้ยืนยัน",
+      "ทั้งหมด": "ทั้งหมด",
+      "ข้าวกล่อง": "ข้าวกล่อง",
+      "บุฟเฟต์": "บุฟเฟต์",
+      "Live Station": "Live Station",
+      "Food Only": "Food Only",
+      "ข้าวกล่องพร้อมเสิร์ฟในห้องประชุม": "ข้าวกล่องพร้อมเสิร์ฟในห้องประชุม",
+      "ไลน์บุฟเฟต์พร้อมภาชนะสำหรับเสิร์ฟ": "ไลน์บุฟเฟต์พร้อมภาชนะสำหรับเสิร์ฟ",
+      "ไลน์ของหวานและเครื่องดื่มสำหรับงานจัดเลี้ยง": "ไลน์ของหวานและเครื่องดื่มสำหรับงานจัดเลี้ยง",
+      "วัตถุดิบและการปรุงอาหารสดหน้างาน": "วัตถุดิบและการปรุงอาหารสดหน้างาน",
+      "ตัวอย่างอาหาร Food Only: ปลาดอลลี่ทอดกรอบ": "ตัวอย่างอาหาร Food Only: ปลาดอลลี่ทอดกรอบ",
+      "ตัวอย่างสินค้า Snack Box จากหน้าเมนู": "ตัวอย่างสินค้า Snack Box จากหน้าเมนู",
+      "ภาพการจัดส่งอาหารสำหรับทีมกีฬา": "ภาพการจัดส่งอาหารสำหรับทีมกีฬา",
+      "กรองตามบริการ": "กรองตามบริการ"
+    },
+    "en": {
+      "ผลงานของเรา": "Our Portfolio",
+      "เรื่องราวงานจริง และภาพตัวอย่างบริการของ EED HALAL": "Real event stories and service photographs from EED HALAL",
+      "เรื่องราวจากงานจริง": "A real event story",
+      "ธันวาคม 2569 · ทีมกีฬา": "December 2026 · Sports team",
+      "ดูแลอาหารฮาลาลให้ทีมฟุตบอลเยาวชนสิงคโปร์": "Halal meals for a Singapore youth football group",
+      "บันทึกงานเดือนธันวาคม: วางแผนอาหารฮาลาลมื้อกลางวันและเย็นตลอด 14 วัน ตามตารางทีม และปรับรสชาติให้เผ็ดน้อยลงตามคำแนะนำของผู้รับประทาน โดยไม่เปิดเผยชื่อทีมหรือข้อมูลส่วนบุคคลของเด็ก": "December case update: halal lunches and dinners planned across 14 days around the team’s schedule, with less spicy dishes following feedback. The team name and children's personal information are kept private.",
+      "อ่านเรื่องราวงานนี้ →": "Read the event story →",
+      "ภาพตัวอย่างบริการ": "Service photo gallery",
+      "ภาพที่เผยแพร่บนเว็บไซต์ของเรา แยกตามประเภทบริการ ไม่ระบุชื่อหรือวันที่ของงานที่ยังไม่ได้ยืนยัน": "Existing website photographs, grouped by service. Unverified client names and event dates are not attributed.",
+      "ทั้งหมด": "All",
+      "ข้าวกล่อง": "Meal boxes",
+      "บุฟเฟต์": "Buffet",
+      "Live Station": "Live Station",
+      "Food Only": "Food Only",
+      "ข้าวกล่องพร้อมเสิร์ฟในห้องประชุม": "Meal boxes ready for a meeting",
+      "ไลน์บุฟเฟต์พร้อมภาชนะสำหรับเสิร์ฟ": "Buffet line with serving equipment",
+      "ไลน์ของหวานและเครื่องดื่มสำหรับงานจัดเลี้ยง": "Dessert and beverage buffet setup",
+      "วัตถุดิบและการปรุงอาหารสดหน้างาน": "Ingredients and fresh cooking on site",
+      "ตัวอย่างอาหาร Food Only: ปลาดอลลี่ทอดกรอบ": "Food Only example: crispy fried dory",
+      "ตัวอย่างสินค้า Snack Box จากหน้าเมนู": "Snack box catalogue example",
+      "ภาพการจัดส่งอาหารสำหรับทีมกีฬา": "Meal delivery photo for the sports team",
+      "กรองตามบริการ": "Filter by service"
+    },
+    "ms": {
+      "ผลงานของเรา": "Portfolio Kami",
+      "เรื่องราวงานจริง และภาพตัวอย่างบริการของ EED HALAL": "Kisah majlis sebenar dan foto perkhidmatan EED HALAL",
+      "เรื่องราวจากงานจริง": "Kisah majlis sebenar",
+      "ธันวาคม 2569 · ทีมกีฬา": "Disember 2026 · Pasukan sukan",
+      "ดูแลอาหารฮาลาลให้ทีมฟุตบอลเยาวชนสิงคโปร์": "Hidangan halal untuk rombongan bola sepak remaja Singapura",
+      "บันทึกงานเดือนธันวาคม: วางแผนอาหารฮาลาลมื้อกลางวันและเย็นตลอด 14 วัน ตามตารางทีม และปรับรสชาติให้เผ็ดน้อยลงตามคำแนะนำของผู้รับประทาน โดยไม่เปิดเผยชื่อทีมหรือข้อมูลส่วนบุคคลของเด็ก": "Catatan Disember: makan tengah hari dan malam halal dirancang sepanjang 14 hari mengikut jadual pasukan. Hidangan kurang pedas disesuaikan mengikut maklum balas. Nama pasukan dan maklumat peribadi kanak-kanak dirahsiakan.",
+      "อ่านเรื่องราวงานนี้ →": "Baca kisah majlis →",
+      "ภาพตัวอย่างบริการ": "Galeri foto perkhidmatan",
+      "ภาพที่เผยแพร่บนเว็บไซต์ของเรา แยกตามประเภทบริการ ไม่ระบุชื่อหรือวันที่ของงานที่ยังไม่ได้ยืนยัน": "Foto sedia ada di laman kami, mengikut jenis perkhidmatan. Nama pelanggan dan tarikh acara yang belum disahkan tidak dinyatakan.",
+      "ทั้งหมด": "Semua",
+      "ข้าวกล่อง": "Hidangan kotak",
+      "บุฟเฟต์": "Bufet",
+      "Live Station": "Stesen masakan langsung",
+      "Food Only": "Hidangan sahaja",
+      "ข้าวกล่องพร้อมเสิร์ฟในห้องประชุม": "Hidangan kotak sedia untuk mesyuarat",
+      "ไลน์บุฟเฟต์พร้อมภาชนะสำหรับเสิร์ฟ": "Susunan bufet bersama peralatan hidangan",
+      "ไลน์ของหวานและเครื่องดื่มสำหรับงานจัดเลี้ยง": "Susunan bufet pencuci mulut dan minuman",
+      "วัตถุดิบและการปรุงอาหารสดหน้างาน": "Bahan dan masakan segar di lokasi",
+      "ตัวอย่างอาหาร Food Only: ปลาดอลลี่ทอดกรอบ": "Contoh Food Only: ikan dori goreng rangup",
+      "ตัวอย่างสินค้า Snack Box จากหน้าเมนู": "Contoh produk Snack Box daripada menu",
+      "ภาพการจัดส่งอาหารสำหรับทีมกีฬา": "Foto penghantaran makanan pasukan sukan",
+      "กรองตามบริการ": "Tapis mengikut perkhidmatan"
+    },
+    "id": {
+      "ผลงานของเรา": "Portofolio Kami",
+      "เรื่องราวงานจริง และภาพตัวอย่างบริการของ EED HALAL": "Kisah acara nyata dan foto layanan EED HALAL",
+      "เรื่องราวจากงานจริง": "Kisah acara nyata",
+      "ธันวาคม 2569 · ทีมกีฬา": "Desember 2026 · Tim olahraga",
+      "ดูแลอาหารฮาลาลให้ทีมฟุตบอลเยาวชนสิงคโปร์": "Hidangan halal untuk rombongan sepak bola usia muda Singapura",
+      "บันทึกงานเดือนธันวาคม: วางแผนอาหารฮาลาลมื้อกลางวันและเย็นตลอด 14 วัน ตามตารางทีม และปรับรสชาติให้เผ็ดน้อยลงตามคำแนะนำของผู้รับประทาน โดยไม่เปิดเผยชื่อทีมหรือข้อมูลส่วนบุคคลของเด็ก": "Catatan Desember: makan siang dan malam halal direncanakan selama 14 hari mengikuti jadwal tim. Tingkat kepedasan disesuaikan berdasarkan masukan. Nama tim dan data pribadi anak-anak dirahasiakan.",
+      "อ่านเรื่องราวงานนี้ →": "Baca kisah acara →",
+      "ภาพตัวอย่างบริการ": "Galeri foto layanan",
+      "ภาพที่เผยแพร่บนเว็บไซต์ของเรา แยกตามประเภทบริการ ไม่ระบุชื่อหรือวันที่ของงานที่ยังไม่ได้ยืนยัน": "Foto yang sudah ada di situs kami, dikelompokkan menurut layanan. Nama pelanggan dan tanggal acara yang belum terverifikasi tidak dicantumkan.",
+      "ทั้งหมด": "Semua",
+      "ข้าวกล่อง": "Nasi kotak",
+      "บุฟเฟต์": "Prasmanan",
+      "Live Station": "Stasiun memasak langsung",
+      "Food Only": "Makanan saja",
+      "ข้าวกล่องพร้อมเสิร์ฟในห้องประชุม": "Nasi kotak siap untuk rapat",
+      "ไลน์บุฟเฟต์พร้อมภาชนะสำหรับเสิร์ฟ": "Tata prasmanan dengan peralatan saji",
+      "ไลน์ของหวานและเครื่องดื่มสำหรับงานจัดเลี้ยง": "Tata prasmanan hidangan penutup dan minuman",
+      "วัตถุดิบและการปรุงอาหารสดหน้างาน": "Bahan dan proses memasak segar di lokasi",
+      "ตัวอย่างอาหาร Food Only: ปลาดอลลี่ทอดกรอบ": "Contoh Food Only: ikan dori goreng renyah",
+      "ตัวอย่างสินค้า Snack Box จากหน้าเมนู": "Contoh produk Snack Box dari menu",
+      "ภาพการจัดส่งอาหารสำหรับทีมกีฬา": "Foto pengiriman makanan untuk tim olahraga",
+      "กรองตามบริการ": "Filter menurut layanan"
+    },
+    "ar": {
+      "ผลงานของเรา": "أعمالنا",
+      "เรื่องราวงานจริง และภาพตัวอย่างบริการของ EED HALAL": "قصص مناسبات فعلية وصور خدمات EED HALAL",
+      "เรื่องราวจากงานจริง": "قصة مناسبة فعلية",
+      "ธันวาคม 2569 · ทีมกีฬา": "ديسمبر 2026 · فريق رياضي",
+      "ดูแลอาหารฮาลาลให้ทีมฟุตบอลเยาวชนสิงคโปร์": "وجبات حلال لمجموعة كرة قدم ناشئين من سنغافورة",
+      "บันทึกงานเดือนธันวาคม: วางแผนอาหารฮาลาลมื้อกลางวันและเย็นตลอด 14 วัน ตามตารางทีม และปรับรสชาติให้เผ็ดน้อยลงตามคำแนะนำของผู้รับประทาน โดยไม่เปิดเผยชื่อทีมหรือข้อมูลส่วนบุคคลของเด็ก": "تحديث ديسمبر: خُطط لوجبات غداء وعشاء حلال على مدار 14 يوماً وفق جدول الفريق، مع تخفيف حدة التوابل بناءً على ملاحظاتهم. نحافظ على سرية اسم الفريق ومعلومات الأطفال الشخصية.",
+      "อ่านเรื่องราวงานนี้ →": "اقرأ قصة المناسبة ←",
+      "ภาพตัวอย่างบริการ": "معرض صور الخدمات",
+      "ภาพที่เผยแพร่บนเว็บไซต์ของเรา แยกตามประเภทบริการ ไม่ระบุชื่อหรือวันที่ของงานที่ยังไม่ได้ยืนยัน": "صور منشورة على موقعنا، مصنفة حسب الخدمة. لا ننسب أسماء عملاء أو تواريخ مناسبات غير مؤكدة.",
+      "ทั้งหมด": "الكل",
+      "ข้าวกล่อง": "وجبات معبأة",
+      "บุฟเฟต์": "بوفيه",
+      "Live Station": "الطهو المباشر",
+      "Food Only": "أطباق فقط",
+      "ข้าวกล่องพร้อมเสิร์ฟในห้องประชุม": "وجبات معبأة جاهزة لاجتماع",
+      "ไลน์บุฟเฟต์พร้อมภาชนะสำหรับเสิร์ฟ": "بوفيه مجهز بأدوات التقديم",
+      "ไลน์ของหวานและเครื่องดื่มสำหรับงานจัดเลี้ยง": "بوفيه الحلويات والمشروبات",
+      "วัตถุดิบและการปรุงอาหารสดหน้างาน": "مكونات وطهو طازج في موقع المناسبة",
+      "ตัวอย่างอาหาร Food Only: ปลาดอลลี่ทอดกรอบ": "مثال أطباق Food Only: سمك دوري مقلي مقرمش",
+      "ตัวอย่างสินค้า Snack Box จากหน้าเมนู": "نموذج من قائمة علب الوجبات الخفيفة",
+      "ภาพการจัดส่งอาหารสำหรับทีมกีฬา": "صورة توصيل الوجبات للفريق الرياضي",
+      "กรองตามบริการ": "تصفية حسب الخدمة"
+    }
+  }
+}

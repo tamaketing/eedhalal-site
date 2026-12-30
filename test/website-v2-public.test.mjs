@@ -84,8 +84,8 @@ for(const locale of ['ms','id','ar']){
     assert.equal(navs.length,2);
     for(const nav of navs){
       const hrefs=[...nav.matchAll(/<a class="(?:nav|mobile)-(?:link|dropdown-item)" href="([^"]+)"/g)].map(m=>m[1]);
-      assert.deepEqual(hrefs,['/'+locale+'/index.html','/en/buffet.html','/en/corporate.html','/'+locale+'/food-only.html','/en/snack-box.html','/en/about.html','/en/story.html','/en/reviews.html','/'+locale+'/popular-menu.html','/'+locale+'/contact.html']);
-      assert.equal((nav.match(/class="(?:nav|mobile)-dropdown-item"/g)||[]).length,7);
+      assert.deepEqual(hrefs,['/'+locale+'/index.html','/en/about.html','/en/story.html','/en/reviews.html','/en/buffet.html','/en/corporate.html','/'+locale+'/food-only.html','/en/snack-box.html','/'+locale+'/popular-menu.html','/'+locale+'/mealbox-builder.html','/'+locale+'/portfolio.html','/'+locale+'/blog/index.html','/'+locale+'/contact.html']);
+      assert.equal((nav.match(/class="(?:nav|mobile)-dropdown-item"/g)||[]).length,9);
       assert.ok(nav.includes('href="/'+locale+'/food-only.html" aria-current="page"'));
     }
     assert.equal((header.match(/href="#brief" class="btn btn-gold v2-quote-button"/g)||[]).length,2);
@@ -325,7 +325,8 @@ test('all five homepages link reciprocal localized homepages, and international 
    assert.match(html,new RegExp('<html lang="'+lang+'" dir="'+(lang==='ar'?'rtl':'ltr')+'"'));
    assert.deepEqual([...html.matchAll(/<article data-service="([^"]+)"/g)].map(x=>x[1]),['buffet','mealBox','foodOnly','snackBox']);
    assert.ok(html.includes('href="/'+lang+'/index.html" class="logo-link"'));
-   for(const service of ['buffet','mealBox','foodOnly','snackBox']) assert.ok(html.includes('/'+lang+'/contact.html?service='+service+'#brief'));
+   assert.equal((html.match(/<div class="eed-flow-quote"><a class="btn btn-primary" href="#brief">/g)||[]).length,1,'one quote action for the four services');
+   for(const service of ['buffet','mealBox','foodOnly','snackBox']) assert.ok(!html.includes('/'+lang+'/contact.html?service='+service+'#brief'),'no duplicate per-card quote action');
    assert.ok(html.includes('data-locale="'+lang+'"'));
    assert.ok(html.includes('href="/'+lang+'/sports-team-catering.html"'));
    assert.ok(!html.includes('<option value="foodOnly" selected>'));
@@ -373,8 +374,10 @@ test('Food Only uses the owner-provided crispy dory image in all five service pa
    const card=read(lang+page).match(/<article class="catering-fact-card" data-service="foodOnly">[\s\S]*?<\/article>/)?.[0];
    assert.ok(card?.includes('src="'+img+'"'),lang+page);
  }
- for(const lang of ['ms/','id/','ar/'])for(const page of ['index.html','popular-menu.html','contact.html']){
-   assert.ok(!read(lang+page).includes(img),lang+page+' keep unrelated image');
+ for(const lang of ['ms/','id/','ar/']){
+   const card=read(lang+'index.html').match(/<article data-service="foodOnly">[\s\S]*?<\/article>/)?.[0];
+   assert.ok(card?.includes('src="'+img+'"'),lang+' localized home Food Only card');
+   for(const page of ['popular-menu.html','contact.html'])assert.ok(!read(lang+page).includes(img),lang+page+' keep unrelated image');
  }
 });
 

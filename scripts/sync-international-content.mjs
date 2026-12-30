@@ -1,4 +1,5 @@
 import {patchFrozenService} from './frozen-food-content.mjs';
+import {editorialLocales,articleSlugs,patchThaiEnglishHome,renderInternationalHome,patchBlogIndex,editorialBody,editorialIndex} from './home-editorial-content.mjs';
 import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -66,19 +67,19 @@ const picker=(lang,label,page='food-only.html')=>'<nav class="v2-language-list" 
 const paths=Object.fromEntries(rules.positioning.servicePriority.map(id=>[id,'/en'+new URL(rules.urls[id==='mealBox'?'corporate':id]).pathname]));
 // Same header structure, classes and interaction as the Thai/English site.
 const navLabels={
-  ms:{menu:'Menu',home:'Laman utama',services:'Perkhidmatan',buffet:'Bufet halal',mealBox:'Makanan dalam kotak',foodOnly:'Food Only',snackBox:'Kotak snek',foodMenu:'Menu makanan',reviews:'Ulasan',about:'Tentang kami',aboutEed:'Tentang EED HALAL',story:'Kisah kami',contact:'Hubungi kami',open:'Buka menu',close:'Tutup menu',announce:'Pengumuman',closeBanner:'Tutup',banner:'Merancang mesyuarat, perjalanan berkumpulan atau majlis? Beritahu kami tarikh, jumlah tetamu dan lokasi.',line:'Tanya melalui LINE'},
-  id:{menu:'Menu',home:'Beranda',services:'Layanan',buffet:'Prasmanan halal',mealBox:'Nasi kotak',foodOnly:'Food Only',snackBox:'Snack box',foodMenu:'Menu nasi kotak',reviews:'Ulasan',about:'Tentang kami',aboutEed:'Tentang EED HALAL',story:'Kisah kami',contact:'Kontak',open:'Buka menu',close:'Tutup menu',announce:'Pengumuman',closeBanner:'Tutup',banner:'Merencanakan rapat, perjalanan rombongan atau acara? Beri tahu kami tanggal, jumlah tamu, dan lokasi.',line:'Tanya melalui LINE'},
-  ar:{menu:'القائمة',home:'الرئيسية',services:'الخدمات',buffet:'بوفيه حلال',mealBox:'وجبات في علب',foodOnly:'توصيل الطعام',snackBox:'وجبات خفيفة',foodMenu:'قائمة الوجبات',reviews:'آراء العملاء',about:'من نحن',aboutEed:'عن EED HALAL',story:'قصتنا',contact:'اتصل بنا',open:'فتح القائمة',close:'إغلاق القائمة',announce:'إعلان',closeBanner:'إغلاق',banner:'هل تخططون لاجتماع أو رحلة جماعية أو مناسبة؟ شاركونا التاريخ وعدد الضيوف والمكان.',line:'استفسر عبر LINE'}
+  ms:{menu:'Menu',home:'Laman utama',portfolio:'Portfolio',blog:'Blog',builder:'Bina kotak makanan sendiri',services:'Perkhidmatan',buffet:'Bufet halal',mealBox:'Makanan dalam kotak',foodOnly:'Food Only',snackBox:'Kotak snek',foodMenu:'Menu makanan',reviews:'Ulasan',about:'Tentang kami',aboutEed:'Tentang EED HALAL',story:'Kisah kami',contact:'Hubungi kami',open:'Buka menu',close:'Tutup menu',announce:'Pengumuman',closeBanner:'Tutup',banner:'Merancang mesyuarat, perjalanan berkumpulan atau majlis? Beritahu kami tarikh, jumlah tetamu dan lokasi.',line:'Tanya melalui LINE'},
+  id:{menu:'Menu',home:'Beranda',portfolio:'Portofolio',blog:'Blog',builder:'Susun nasi kotak sendiri',services:'Layanan',buffet:'Prasmanan halal',mealBox:'Nasi kotak',foodOnly:'Food Only',snackBox:'Snack box',foodMenu:'Menu nasi kotak',reviews:'Ulasan',about:'Tentang kami',aboutEed:'Tentang EED HALAL',story:'Kisah kami',contact:'Kontak',open:'Buka menu',close:'Tutup menu',announce:'Pengumuman',closeBanner:'Tutup',banner:'Merencanakan rapat, perjalanan rombongan atau acara? Beri tahu kami tanggal, jumlah tamu, dan lokasi.',line:'Tanya melalui LINE'},
+  ar:{menu:'القائمة',home:'الرئيسية',portfolio:'أعمالنا',blog:'المدونة',builder:'صمّم وجبتك بنفسك',services:'الخدمات',buffet:'بوفيه حلال',mealBox:'وجبات في علب',foodOnly:'توصيل الطعام',snackBox:'وجبات خفيفة',foodMenu:'قائمة الوجبات',reviews:'آراء العملاء',about:'من نحن',aboutEed:'عن EED HALAL',story:'قصتنا',contact:'اتصل بنا',open:'فتح القائمة',close:'إغلاق القائمة',announce:'إعلان',closeBanner:'إغلاق',banner:'هل تخططون لاجتماع أو رحلة جماعية أو مناسبة؟ شاركونا التاريخ وعدد الضيوف والمكان.',line:'استفسر عبر LINE'}
 };
 const chevron='<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>';
 const languageLinks=(lang,cls,page)=>Object.entries(pagePaths(page)).map(([code,url])=>'<a class="'+cls+'" href="'+url+'" lang="'+code+'" hreflang="'+code+'"'+(code===lang?' aria-current="page"':'')+'>'+esc(names[code])+'</a>').join('');
 function navigation(lang,d,page='food-only.html'){
-  const n=navLabels[lang],hrefs={home:'/'+lang+'/index.html',...paths,foodOnly:langs[lang],aboutEed:'/en/about.html',story:'/en/story.html',reviews:'/en/reviews.html',foodMenu:'/'+lang+'/popular-menu.html',contact:'/'+lang+'/contact.html'};
-  const link=(key,cls)=>{const local=['home','foodOnly','foodMenu','contact'].includes(key),current=hrefs[key]===pagePaths(page)[lang];return '<a class="'+cls+'" href="'+hrefs[key]+'"'+(current?' aria-current="page"':local?' hreflang="'+lang+'"':' hreflang="en"')+'>'+esc(n[key])+(local?'':' <small class="v2-int-en" lang="en" dir="ltr">EN</small>')+'</a>'};
+  const n=navLabels[lang],hrefs={home:'/'+lang+'/index.html',...paths,foodOnly:langs[lang],aboutEed:'/en/about.html',story:'/en/story.html',reviews:'/en/reviews.html',foodMenu:'/'+lang+'/popular-menu.html',builder:'/'+lang+'/mealbox-builder.html',portfolio:'/'+lang+'/portfolio.html',blog:'/'+lang+'/blog/index.html',contact:'/'+lang+'/contact.html'};
+  const link=(key,cls)=>{const local=['home','foodOnly','foodMenu','builder','portfolio','blog','contact'].includes(key),current=hrefs[key]===pagePaths(page)[lang];return '<a class="'+cls+'" href="'+hrefs[key]+'"'+(current?' aria-current="page"':local?' hreflang="'+lang+'"':' hreflang="en"')+'>'+esc(n[key])+(local?'':' <small class="v2-int-en" lang="en" dir="ltr">EN</small>')+'</a>'};
   const group=(label,keys,mode,id)=>'<div class="'+mode+'-dropdown"><button class="'+(mode==='nav'?'nav-link':'mobile-link')+' '+mode+'-dropdown-toggle" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="'+id+'"'+(mode==='mobile'&&page==='food-only.html'&&keys.includes('foodOnly')?' data-current-page="true"':'')+'>'+esc(n[label])+' '+chevron+'</button><div class="'+mode+'-dropdown-menu" id="'+id+'">'+keys.map(key=>link(key,mode+'-dropdown-item')).join('')+'</div></div>';
-  const nav=(mode)=>link('home',mode+'-link')+group('services',rules.positioning.servicePriority,mode,mode+'ServicesMenu')+group('about',['aboutEed','story','reviews'],mode,mode+'AboutMenu')+link('foodMenu',mode+'-link')+link('contact',mode+'-link');
+  const nav=(mode)=>link('home',mode+'-link')+group('about',['aboutEed','story','reviews'],mode,mode+'AboutMenu')+group('services',[...rules.positioning.servicePriority,'foodMenu','builder'],mode,mode+'ServicesMenu')+link('portfolio',mode+'-link')+link('blog',mode+'-link')+link('contact',mode+'-link');
   const logo='<a href="/'+lang+'/index.html" class="logo-link" hreflang="'+lang+'" dir="ltr"><img src="/img/logo.jpg" alt="EED HALAL" class="logo-img"><div class="logo-text"><div class="logo-title">EED HALAL</div><span class="cicot-badge">HALAL FOOD</span></div></a>';
-  const quote='<a href="'+(page===CASE_PAGE?quotePath(lang):page==='popular-menu.html'?'/'+lang+'/contact.html?service=mealBox#brief':'#brief')+'" class="btn btn-gold v2-quote-button">'+esc(d.cta)+'</a>';
+  const quote='<a href="'+(page===CASE_PAGE?quotePath(lang):page==='popular-menu.html'?'/'+lang+'/contact.html?service=mealBox#brief':page==='portfolio.html'||page.startsWith('blog/')?'/'+lang+'/contact.html#brief':'#brief')+'" class="btn btn-gold v2-quote-button">'+esc(d.cta)+'</a>';
   const langSwitch='<div class="nav-dropdown v2-int-language-dropdown"><button type="button" class="v2-language-switch nav-dropdown-toggle" aria-expanded="false" aria-haspopup="true" aria-controls="navLanguageMenu" aria-label="'+esc(d.lang)+'"><span dir="ltr">'+lang.toUpperCase()+'</span>'+chevron+'</button><div class="nav-dropdown-menu" id="navLanguageMenu">'+languageLinks(lang,'nav-dropdown-item',page)+'</div></div>';
   const toggle='<button class="mobile-toggle" id="mobileMenuBtn" type="button" aria-label="'+esc(n.open)+'" data-open-label="'+esc(n.open)+'" data-close-label="'+esc(n.close)+'" aria-controls="mobileMenu" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line id="menuOpenIcon" x1="4" y1="7" x2="20" y2="7"></line><line id="menuOpenIcon2" x1="4" y1="12" x2="20" y2="12"></line><line id="menuOpenIcon3" x1="4" y1="17" x2="20" y2="17"></line><line id="menuCloseIcon" class="hidden" x1="6" y1="6" x2="18" y2="18"></line><line id="menuCloseIcon2" class="hidden" x1="6" y1="18" x2="18" y2="6"></line></svg></button>';
   return '<header class="site-header" data-international-header><div class="header-inner">'+logo+'<nav class="nav-desktop" aria-label="'+esc(n.menu)+'">'+nav('nav')+'</nav><div class="nav-actions">'+langSwitch+quote+'</div>'+toggle+'</div><nav class="mobile-menu" id="mobileMenu" aria-label="'+esc(n.menu)+'" hidden><div class="mobile-menu-inner">'+nav('mobile')+'<div class="mobile-language" aria-label="'+esc(d.lang)+'"><span>'+esc(d.lang)+'</span>'+languageLinks(lang,'v2-int-mobile-language',page)+'</div><div class="mobile-cta">'+quote+'</div></div></nav></header>';
@@ -230,6 +231,11 @@ function homePage(lang,d){
    const english=['buffet','snackBox'].includes(id);
    return '<article data-service="'+id+'"><h3>'+esc(d.services[id])+'</h3><p>'+esc(h.details[id])+'</p><div class="v2-actions"><a class="btn btn-outline" href="'+serviceDest[id]+'" hreflang="'+(english?'en':lang)+'">'+esc(h.detailsLink)+(english?' <small class="v2-int-en" lang="en" dir="ltr">EN</small>':'')+'</a><a class="btn btn-primary" href="/'+lang+'/contact.html?service='+id+'#brief">'+esc(h.quote)+'</a></div></article>';
  }).join('');
+ const serviceImages={buffet:'/img/buffet-guests-serving.webp',mealBox:'/img/premium-set.jpg',foodOnly:'/img/food-only-crispy-dory.webp',snackBox:'/img/snackbox/set50-2-1.jpg'};
+ const visualServices='<section id="services" class="eed-flow-service-grid">'+rules.positioning.servicePriority.map(id=>{
+   const english=['buffet','snackBox'].includes(id);
+   return '<article data-service="'+id+'"><a href="'+serviceDest[id]+'" hreflang="'+(english?'en':lang)+'"><img src="'+serviceImages[id]+'" alt="'+esc(d.services[id])+'" loading="lazy" decoding="async"></a><div><h3>'+esc(d.services[id])+'</h3><p>'+esc(h.details[id])+'</p><a href="'+serviceDest[id]+'" hreflang="'+(english?'en':lang)+'">'+esc(h.detailsLink)+(english?' <small class="v2-int-en" lang="en" dir="ltr">EN</small>':'')+'</a></div></article>';
+ }).join('')+'</section><div class="eed-flow-quote"><a class="btn btn-primary" href="#brief">'+esc(d.cta)+'</a></div>';
  const main='<section class="v2-service-hero"><div class="container v2-service-hero-grid"><div><p class="section-label" dir="ltr">EED HALAL · BANGKOK</p><h1>'+esc(h.title)+'</h1><p class="v2-lead">'+esc(h.intro)+'</p><div class="v2-actions"><a class="btn btn-primary" href="#services">'+esc(navLabels[lang].services)+'</a><a class="btn btn-outline" href="#brief">'+esc(d.cta)+'</a></div></div><figure class="v2-food-photo"><img src="/img/buffet-menu-pad.jpg" alt="'+esc(d.photo)+'" width="640" height="420" fetchpriority="high"><figcaption>'+esc(d.photo)+'</figcaption></figure></div></section>'+
  '<section class="section v2-section v2-sand"><div class="container v2-int-proof"><article><h2>'+esc(h.localTitle)+'</h2><p>'+esc(h.localText)+'</p><a class="btn btn-primary" href="/'+lang+'/popular-menu.html">'+esc(h.browse)+'</a></article><article><h2>'+esc(h.travelTitle)+'</h2><p>'+esc(h.travelText)+'</p><a class="btn btn-outline" href="'+casePath(lang)+'">'+esc(h.sports)+'</a></article></div></section>'+
  '<section id="services" class="section v2-section"><div class="container"><h2>'+esc(h.services)+'</h2><div class="v2-feature-grid v2-home-service-grid">'+services+'</div></div></section>'+
@@ -246,7 +252,7 @@ function homePage(lang,d){
  .replace(/(<meta property="og:url" content=")[^"]*(")/,'$1'+url+'$2')
  .replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/,'<script type="application/ld+json">\n'+JSON.stringify(graph,null,2)+'\n</script>')
  .replace(/<header class="site-header" data-international-header>[\s\S]*?<\/header>/,navigation(lang,d,'index.html'))
- .replace(/<main id="main-content" data-urgency="active">[\s\S]*?<\/main>/,'<main id="main-content" data-urgency="active">\n'+urgencyBanner(lang)+'\n'+main+'\n</main>')
+ .replace(/<main id="main-content" data-urgency="active">[\s\S]*?<\/main>/,'<main id="main-content" data-urgency="active">\n'+urgencyBanner(lang)+'\n'+renderInternationalHome(main,lang,visualServices)+'\n</main>')
  .replace(picker(lang,d.lang),picker(lang,d.lang,'index.html'));
 }
 function patchHomeAlternates(html){
@@ -292,6 +298,33 @@ function patchCaseTeaser(html,lang){
  return html.replace(anchor,()=>block+'\n'+anchor);
 }
 
+const portfolioCopy=JSON.parse(read('data/portfolio-public-copy.json'));
+function portfolioPageInfo(lang){
+ const labels=portfolioCopy.locale[lang],p=lang==='th'?'':'/'+lang, fallback=['ms','id','ar'].includes(lang)?'/en':p;
+ const t=key=>{if(!(key in labels))throw Error('Missing portfolio copy '+lang+' '+key);return esc(labels[key])};
+ const targets={meal:p+(fallback!==p?'/popular-menu.html':'/corporate.html'),buffet:fallback+'/buffet.html',live:fallback+'/live-cooking-station.html',food:p+'/food-only.html',snack:fallback+'/snack-box.html'};
+ const names={meal:'ข้าวกล่อง',buffet:'บุฟเฟต์',live:'Live Station',food:'Food Only',snack:'Snack Box'};
+ const gallery=portfolioCopy.gallery.map(x=>'<article class="eed-flow-blog-card"><a href="'+targets[x.category]+'"><img src="'+x.path+'" alt="'+t(x.captionKey)+'" loading="lazy" decoding="async"></a><div><h3><a href="'+targets[x.category]+'">'+esc(labels[names[x.category]]||'Snack Box')+'</a></h3><p>'+t(x.captionKey)+'</p></div></article>').join('');
+ const title=labels['ผลงานของเรา'],description=labels['เรื่องราวงานจริง และภาพตัวอย่างบริการของ EED HALAL'],caseTitle=t('ดูแลอาหารฮาลาลให้ทีมฟุตบอลเยาวชนสิงคโปร์');
+ return {title,description,image:portfolioCopy.case.cover,url:p+'/portfolio.html',body:'<section class="eed-flow-blog-page"><h1>'+esc(title)+'</h1><p>'+esc(description)+'</p><h2>'+t('เรื่องราวจากงานจริง')+'</h2><article class="eed-flow-split"><a href="'+casePath(lang)+'"><img class="eed-flow-portrait" src="'+portfolioCopy.case.cover+'" alt="'+t('ภาพการจัดส่งอาหารสำหรับทีมกีฬา')+'" loading="lazy"></a><div><p class="eed-flow-label">'+t('ธันวาคม 2569 · ทีมกีฬา')+'</p><h2><a href="'+casePath(lang)+'">'+caseTitle+'</a></h2><p>'+t('บันทึกงานเดือนธันวาคม: วางแผนอาหารฮาลาลมื้อกลางวันและเย็นตลอด 14 วัน ตามตารางทีม และปรับรสชาติให้เผ็ดน้อยลงตามคำแนะนำของผู้รับประทาน โดยไม่เปิดเผยชื่อทีมหรือข้อมูลส่วนบุคคลของเด็ก')+'</p><a class="eed-flow-link" href="'+casePath(lang)+'">'+t('อ่านเรื่องราวงานนี้ →')+'</a></div></article><h2 style="margin-top:2rem">'+t('ภาพตัวอย่างบริการ')+'</h2><p>'+t('ภาพที่เผยแพร่บนเว็บไซต์ของเรา แยกตามประเภทบริการ ไม่ระบุชื่อหรือวันที่ของงานที่ยังไม่ได้ยืนยัน')+'</p><div class="eed-flow-blog-grid">'+gallery+'</div></section>'};
+}
+function editorialPage(lang,page,info){
+ const isLocal=copy[lang]!=null;
+ const canonical=origin+info.url, article=page.startsWith('blog/')&&page!=='blog/index.html';
+ const publisher={'@type':'Organization','@id':origin+'/#organization',name:rules.business.name,url:origin+'/',...(!isLocal?{description:rules.positioning[lang==='en'?'descriptionEn':'descriptionTh']}:{})};
+ const graph={'@context':'https://schema.org','@graph':[publisher,{'@type':'WebPage','@id':canonical+'#webpage',url:canonical,name:esc(info.title)+' | EED HALAL',description:esc(info.description),inLanguage:lang,...(article?{mainEntity:{'@id':canonical+'#article'}}:{})},...(article?[{'@type':'Article','@id':canonical+'#article',headline:info.title,description:info.description,url:canonical,inLanguage:lang,image:origin+info.image,author:{'@id':publisher['@id']},publisher:{'@id':publisher['@id']},mainEntityOfPage:{'@id':canonical+'#webpage'}}]:[])]};
+ const header=isLocal?navigation(lang,copy[lang],page):'<div id="nav"></div>';
+ const footer=isLocal?'<footer class="v2-int-footer"><div class="container"><p>'+esc(copy[lang].footer)+'</p>'+picker(lang,copy[lang].lang,page)+'<a href="/'+lang+'/contact.html">'+esc(navLabels[lang].contact)+'</a></div></footer>':read(langs[lang].slice(1)).match(/<!-- BUSINESS-RULES:SERVICE-LINKS -->[\s\S]*?<!-- \/BUSINESS-RULES:SERVICE-LINKS -->/)[0]+'\n<div id="footer"></div>';
+ return '<!DOCTYPE html>\n<html lang="'+lang+'"'+(lang==='ar'?' dir="rtl"':'')+'>\n<head>\n'+gtm+'\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>'+esc(info.title)+' | EED HALAL</title>\n<meta name="description" content="'+esc(info.description)+'">\n<meta name="robots" content="index,follow,max-image-preview:large">\n<link rel="canonical" href="'+canonical+'">\n'+alternates(page)+'\n<link rel="stylesheet" href="/css/style.css">\n<link rel="icon" type="image/jpeg" href="/img/logo.jpg">\n<link rel="llms.txt" href="/llms.txt">\n<meta property="og:type" content="'+(article?'article':'website')+'">\n<meta property="og:title" content="'+esc(info.title)+'">\n<meta property="og:description" content="'+esc(info.description)+'">\n<meta property="og:url" content="'+canonical+'">\n<meta property="og:image" content="'+origin+(info.image||'/img/buffet-hero-setup.jpg')+'">\n<script type="application/ld+json">\n'+JSON.stringify(graph,null,2)+'\n</script>\n</head>\n<body'+(isLocal?' class="v2-international"':'')+'>\n'+gtmBody+'\n'+header+'\n<main id="main-content">'+info.body+'</main>\n'+footer+'\n<script src="/js/business-data.js"></script>\n<script src="/js/tracking-config.js"></script>\n<script src="/js/main.js"></script>\n</body>\n</html>\n';
+}
+function patchEditorialIndexAlternates(html){const re=/<link rel="alternate" hreflang="th"[^>]*>\s*<link rel="alternate" hreflang="en"[^>]*>\s*(?:<link rel="alternate" hreflang="(?:ms|id|ar)"[^>]*>\s*)*<link rel="alternate" hreflang="x-default"[^>]*>/;if(!re.test(html))throw Error('Missing blog index alternate tags');return html.replace(re,alternates('blog/index.html'));}
+function patchEditorialSitemap(raw){
+ const urls=editorialLocales.flatMap(lang=>{const pre=lang==='th'?'':'/'+lang;return [origin+pre+'/portfolio.html',origin+pre+'/blog/index.html',...articleSlugs.map(slug=>origin+pre+'/blog/'+slug+'.html')];});
+ const missing=urls.filter(u=>!raw.includes('<loc>'+u+'</loc>'));
+ if(!missing.length)return raw;
+ return raw.replace('</urlset>',missing.map(u=>'  <url>\n    <loc>'+u+'</loc>\n    <lastmod>2026-12-30</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>0.7</priority>\n  </url>').join('\n')+'\n</urlset>');
+}
+
 let changed=0;
 function plan(p,s){let old;try{old=read(p)}catch{old=''};const norm=x=>x.replaceAll('\r\n','\n');if(norm(old)===norm(s))return;changed++;if(process.argv.includes('--write')){mkdirSync(path.dirname(path.join(root,p)),{recursive:true});writeFileSync(path.join(root,p),s,'utf8');console.log('Updated '+p)}else console.log('Drift '+p)}
 for(const [lang,d] of Object.entries(copy)){
@@ -299,8 +332,17 @@ for(const [lang,d] of Object.entries(copy)){
   for(const page of ['popular-menu.html','contact.html'])plan(pagePaths(page)[lang].slice(1),page==='popular-menu.html'?patchFrozenService(extraPage(lang,d,page),lang,'mealBox'):extraPage(lang,d,page));
   plan(lang+'/index.html',homePage(lang,d));
 }
-for(const home of ['index.html','en/index.html'])plan(home,patchHomeAlternates(read(home).replaceAll('\r\n','\n')));
+for(const lang of ['th','en']){const home=(lang==='th'?'':'en/')+'index.html';plan(home,patchThaiEnglishHome(patchHomeAlternates(read(home).replaceAll('\r\n','\n')),lang));}
 for(const lang of ['th','en'])plan(langs[lang].slice(1),patchFoodOnlyDiscovery(patchFoodOnlyPricing(patchFoodOnlyImage(patchCaseTeaser(read(langs[lang].slice(1)).replaceAll('\r\n','\n'),lang),lang),lang,esc,rules),lang,esc,rules));
 for(const lang of Object.keys(langs))plan(casePath(lang).slice(1),casePage(lang));
+for(const lang of editorialLocales){
+ const prefix=lang==='th'?'':lang+'/';
+ plan(prefix+'portfolio.html',editorialPage(lang,'portfolio.html',portfolioPageInfo(lang)));
+ for(const slug of articleSlugs)plan(prefix+'blog/'+slug+'.html',editorialPage(lang,'blog/'+slug+'.html',editorialBody(lang,slug)));
+ const index=prefix+'blog/index.html';
+ if(['th','en'].includes(lang))plan(index,patchEditorialIndexAlternates(patchBlogIndex(read(index).replaceAll('\r\n','\n'),lang)));
+ else plan(index,editorialPage(lang,'blog/index.html',editorialIndex(lang)));
+}
+plan('sitemap.xml',patchEditorialSitemap(read('sitemap.xml').replaceAll('\r\n','\n')));
 if(changed&&!process.argv.includes('--write'))process.exitCode=1;
 console.log('International pages '+(changed?'changed/drift '+changed:'verified'));

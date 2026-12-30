@@ -40,6 +40,7 @@
   var STORY_PATH = fileAware(EN_PREFIX + '/story.html');
   var CORPORATE_PATH = fileAware(EN_PREFIX + '/corporate.html');
   var MENU_PATH = fileAware(EN_PREFIX + '/popular-menu.html');
+  var BUILDER_PATH = fileAware(EN_PREFIX + '/mealbox-builder.html');
   var SNACK_BOX_PATH = fileAware(EN_PREFIX + '/snack-box.html');
   var CONTACT_PATH = fileAware(EN_PREFIX + '/contact.html');
   var CATERING_PATH = fileAware(EN_PREFIX + '/catering.html');
@@ -49,6 +50,7 @@
   var KHAO_MOK_PATH = fileAware(EN_PREFIX + '/khao-mok.html');
   var GLOSSARY_PATH = fileAware(EN_PREFIX + '/glossary.html');
   var BLOG_INDEX_PATH = fileAware(EN_PREFIX + '/blog/index.html');
+  var PORTFOLIO_PATH = fileAware(EN_PREFIX + '/portfolio.html');
   var CATERING_BRIEF_PATH = fileAware(EN_PREFIX + '/catering-brief.html');
   var ORDER_STEPS_PATH = fileAware(EN_PREFIX + '/order-steps.html');
   var DELIVERY_AREA_PATH = fileAware(EN_PREFIX + '/delivery-area.html');
@@ -721,7 +723,8 @@
     // equivalent page does not exist, use a relevant real localized page.
     var destination = '/food-only.html';
     if (page === '/corporate.html' || page === '/khao-mok.html' || page === '/popular-menu.html') destination = '/popular-menu.html';
-    if (page === '/contact.html' || page === '/sports-team-catering.html') destination = page;
+    if (page === '/contact.html' || page === '/sports-team-catering.html' || page === '/portfolio.html') destination = page;
+    if (page.startsWith('/blog/')) destination = '/blog/index.html';
     if (page === '/catering-brief.html') destination += '#brief';
     return {path:'/' + code + destination, exact:false};
   }
@@ -771,22 +774,25 @@
     <nav class="nav-desktop" aria-label="Primary">\
       <a href="' + HOME_PATH + '" class="nav-link">Home</a>\
       <div class="nav-dropdown">\
-        <button class="nav-link nav-dropdown-toggle" aria-expanded="false" aria-haspopup="true">Services <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></button>\
-        <div class="nav-dropdown-menu">\
-          <a href="' + BUFFET_PATH + '" class="nav-dropdown-item">Buffet</a>\
-          <a href="' + CORPORATE_PATH + '" class="nav-dropdown-item">Halal Meal Boxes</a>\
-          <a href="' + FOOD_ONLY_PATH + '" class="nav-dropdown-item">Food Only</a>\
-          <a href="' + SNACK_BOX_PATH + '" class="nav-dropdown-item">Snack Box</a>\
-        </div>\
-      </div>\
-      <div class="nav-dropdown">\
         <button class="nav-link nav-dropdown-toggle" aria-expanded="false" aria-haspopup="true">About <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></button>\
         <div class="nav-dropdown-menu">\
           <a href="' + ABOUT_PATH + '" class="nav-dropdown-item">About EED HALAL</a>\
           <a href="' + STORY_PATH + '" class="nav-dropdown-item">Our 40-Year Story</a>\
         </div>\
       </div>\
-            <a href="' + MENU_PATH + '" class="nav-link">Meal Box Menu</a>\
+      <div class="nav-dropdown">\
+        <button class="nav-link nav-dropdown-toggle" aria-expanded="false" aria-haspopup="true">Services <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></button>\
+        <div class="nav-dropdown-menu">\
+          <a href="' + BUFFET_PATH + '" class="nav-dropdown-item">Buffet</a>\
+          <a href="' + CORPORATE_PATH + '" class="nav-dropdown-item">Halal Meal Boxes</a>\
+          <a href="' + MENU_PATH + '" class="nav-dropdown-item">Meal Box Menu</a>\
+          <a href="' + BUILDER_PATH + '" class="nav-dropdown-item">Build your own meal box</a>\
+          <a href="' + FOOD_ONLY_PATH + '" class="nav-dropdown-item">Food Only</a>\
+          <a href="' + SNACK_BOX_PATH + '" class="nav-dropdown-item">Snack Box</a>\
+        </div>\
+      </div>\
+      <a href="' + PORTFOLIO_PATH + '" class="nav-link">Portfolio</a>\
+      <a href="' + BLOG_INDEX_PATH + '" class="nav-link">Blog</a>\
 <a href="' + CONTACT_PATH + '" class="nav-link">Contact</a>\
     </nav>\
     <div class="nav-actions">\
@@ -809,21 +815,25 @@
     <div class="mobile-menu-inner">\
       <a href="' + HOME_PATH + '" class="mobile-link">Home</a>\
       <div class="mobile-dropdown">\
-        <button class="mobile-link mobile-dropdown-toggle" type="button" aria-expanded="false" aria-controls="mobileServicesMenu">Services <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></button>\
-        <div class="mobile-dropdown-menu" id="mobileServicesMenu">\
-          <a href="' + BUFFET_PATH + '" class="mobile-dropdown-item">Buffet</a>\
-          <a href="' + CORPORATE_PATH + '" class="mobile-dropdown-item">Halal Meal Boxes</a>\
-          <a href="' + FOOD_ONLY_PATH + '" class="mobile-dropdown-item">Food Only</a>\
-          <a href="' + SNACK_BOX_PATH + '" class="mobile-dropdown-item">Snack Box</a>\
-        </div>\
-      </div>\
-      <div class="mobile-dropdown">\
         <button class="mobile-link mobile-dropdown-toggle" type="button" aria-expanded="false" aria-controls="mobileAboutMenu">About <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></button>\
         <div class="mobile-dropdown-menu" id="mobileAboutMenu">\
           <a href="' + ABOUT_PATH + '" class="mobile-dropdown-item">About EED HALAL</a>\
           <a href="' + STORY_PATH + '" class="mobile-dropdown-item">Our 40-Year Story</a>\
         </div>\
       </div>\
+      <div class="mobile-dropdown">\
+        <button class="mobile-link mobile-dropdown-toggle" type="button" aria-expanded="false" aria-controls="mobileServicesMenu">Services <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></button>\
+        <div class="mobile-dropdown-menu" id="mobileServicesMenu">\
+          <a href="' + BUFFET_PATH + '" class="mobile-dropdown-item">Buffet</a>\
+          <a href="' + CORPORATE_PATH + '" class="mobile-dropdown-item">Halal Meal Boxes</a>\
+          <a href="' + MENU_PATH + '" class="mobile-dropdown-item">Meal Box Menu</a>\
+          <a href="' + BUILDER_PATH + '" class="mobile-dropdown-item">Build your own meal box</a>\
+          <a href="' + FOOD_ONLY_PATH + '" class="mobile-dropdown-item">Food Only</a>\
+          <a href="' + SNACK_BOX_PATH + '" class="mobile-dropdown-item">Snack Box</a>\
+        </div>\
+      </div>\
+      <a href="' + PORTFOLIO_PATH + '" class="mobile-link">Portfolio</a>\
+      <a href="' + BLOG_INDEX_PATH + '" class="mobile-link">Blog</a>\
       <a href="' + CONTACT_PATH + '" class="mobile-link">Contact</a>\
       ' + mobileLanguageHTML() + '\
       <div class="mobile-cta">\
@@ -848,22 +858,25 @@
     <nav class="nav-desktop" aria-label="หลัก">\
       <a href="' + HOME_PATH + '" class="nav-link">\u0e2b\u0e19\u0e49\u0e32\u0e41\u0e23\u0e01</a>\
       <div class="nav-dropdown">\
-        <button class="nav-link nav-dropdown-toggle" aria-expanded="false" aria-haspopup="true">\u0e1a\u0e23\u0e34\u0e01\u0e32\u0e23 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></button>\
-        <div class="nav-dropdown-menu">\
-          <a href="' + BUFFET_PATH + '" class="nav-dropdown-item">\u0e1a\u0e38\u0e1f\u0e40\u0e1f\u0e48\u0e15\u0e4c</a>\
-          <a href="' + CORPORATE_PATH + '" class="nav-dropdown-item">ข้าวกล่องฮาลาล</a>\
-          <a href="' + FOOD_ONLY_PATH + '" class="nav-dropdown-item">อาหารฮาลาลพร้อมส่ง</a>\
-          <a href="' + SNACK_BOX_PATH + '" class="nav-dropdown-item">Snack Box</a>\
-        </div>\
-      </div>\
-      <div class="nav-dropdown">\
         <button class="nav-link nav-dropdown-toggle" aria-expanded="false" aria-haspopup="true">\u0e40\u0e01\u0e35\u0e48\u0e22\u0e27\u0e01\u0e31\u0e1a\u0e40\u0e23\u0e32 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></button>\
         <div class="nav-dropdown-menu">\
           <a href="' + ABOUT_PATH + '" class="nav-dropdown-item">\u0e23\u0e39\u0e49\u0e08\u0e31\u0e01 EED HALAL</a>\
           <a href="' + STORY_PATH + '" class="nav-dropdown-item">\u0e40\u0e23\u0e37\u0e48\u0e2d\u0e07\u0e23\u0e32\u0e27 40 \u0e1b\u0e35</a>\
         </div>\
       </div>\
-            <a href="' + MENU_PATH + '" class="nav-link">เมนูข้าวกล่อง</a>\
+      <div class="nav-dropdown">\
+        <button class="nav-link nav-dropdown-toggle" aria-expanded="false" aria-haspopup="true">\u0e1a\u0e23\u0e34\u0e01\u0e32\u0e23 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></button>\
+        <div class="nav-dropdown-menu">\
+          <a href="' + BUFFET_PATH + '" class="nav-dropdown-item">\u0e1a\u0e38\u0e1f\u0e40\u0e1f\u0e48\u0e15\u0e4c</a>\
+          <a href="' + CORPORATE_PATH + '" class="nav-dropdown-item">ข้าวกล่องฮาลาล</a>\
+          <a href="' + MENU_PATH + '" class="nav-dropdown-item">เมนูข้าวกล่อง</a>\
+          <a href="' + BUILDER_PATH + '" class="nav-dropdown-item">จัดกล่องเอง</a>\
+          <a href="' + FOOD_ONLY_PATH + '" class="nav-dropdown-item">อาหารฮาลาลพร้อมส่ง</a>\
+          <a href="' + SNACK_BOX_PATH + '" class="nav-dropdown-item">Snack Box</a>\
+        </div>\
+      </div>\
+      <a href="' + PORTFOLIO_PATH + '" class="nav-link">ผลงาน</a>\
+      <a href="' + BLOG_INDEX_PATH + '" class="nav-link">บทความ</a>\
 <a href="' + CONTACT_PATH + '" class="nav-link">\u0e15\u0e34\u0e14\u0e15\u0e48\u0e2d</a>\
     </nav>\
     <div class="nav-actions">\
@@ -886,21 +899,25 @@
     <div class="mobile-menu-inner">\
       <a href="' + HOME_PATH + '" class="mobile-link">\u0e2b\u0e19\u0e49\u0e32\u0e41\u0e23\u0e01</a>\
       <div class="mobile-dropdown">\
-        <button class="mobile-link mobile-dropdown-toggle" type="button" aria-expanded="false" aria-controls="mobileServicesMenu">\u0e1a\u0e23\u0e34\u0e01\u0e32\u0e23 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></button>\
-        <div class="mobile-dropdown-menu" id="mobileServicesMenu">\
-          <a href="' + BUFFET_PATH + '" class="mobile-dropdown-item">\u0e1a\u0e38\u0e1f\u0e40\u0e1f\u0e48\u0e15\u0e4c</a>\
-          <a href="' + CORPORATE_PATH + '" class="mobile-dropdown-item">ข้าวกล่องฮาลาล</a>\
-          <a href="' + FOOD_ONLY_PATH + '" class="mobile-dropdown-item">อาหารฮาลาลพร้อมส่ง</a>\
-          <a href="' + SNACK_BOX_PATH + '" class="mobile-dropdown-item">Snack Box</a>\
-        </div>\
-      </div>\
-      <div class="mobile-dropdown">\
         <button class="mobile-link mobile-dropdown-toggle" type="button" aria-expanded="false" aria-controls="mobileAboutMenu">\u0e40\u0e01\u0e35\u0e48\u0e22\u0e27\u0e01\u0e31\u0e1a\u0e40\u0e23\u0e32 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></button>\
         <div class="mobile-dropdown-menu" id="mobileAboutMenu">\
           <a href="' + ABOUT_PATH + '" class="mobile-dropdown-item">\u0e23\u0e39\u0e49\u0e08\u0e31\u0e01 EED HALAL</a>\
           <a href="' + STORY_PATH + '" class="mobile-dropdown-item">\u0e40\u0e23\u0e37\u0e48\u0e2d\u0e07\u0e23\u0e32\u0e27 40 \u0e1b\u0e35</a>\
         </div>\
       </div>\
+      <div class="mobile-dropdown">\
+        <button class="mobile-link mobile-dropdown-toggle" type="button" aria-expanded="false" aria-controls="mobileServicesMenu">\u0e1a\u0e23\u0e34\u0e01\u0e32\u0e23 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></button>\
+        <div class="mobile-dropdown-menu" id="mobileServicesMenu">\
+          <a href="' + BUFFET_PATH + '" class="mobile-dropdown-item">\u0e1a\u0e38\u0e1f\u0e40\u0e1f\u0e48\u0e15\u0e4c</a>\
+          <a href="' + CORPORATE_PATH + '" class="mobile-dropdown-item">ข้าวกล่องฮาลาล</a>\
+          <a href="' + MENU_PATH + '" class="mobile-dropdown-item">เมนูข้าวกล่อง</a>\
+          <a href="' + BUILDER_PATH + '" class="mobile-dropdown-item">จัดกล่องเอง</a>\
+          <a href="' + FOOD_ONLY_PATH + '" class="mobile-dropdown-item">อาหารฮาลาลพร้อมส่ง</a>\
+          <a href="' + SNACK_BOX_PATH + '" class="mobile-dropdown-item">Snack Box</a>\
+        </div>\
+      </div>\
+      <a href="' + PORTFOLIO_PATH + '" class="mobile-link">ผลงาน</a>\
+      <a href="' + BLOG_INDEX_PATH + '" class="mobile-link">บทความ</a>\
       <a href="' + CONTACT_PATH + '" class="mobile-link">\u0e15\u0e34\u0e14\u0e15\u0e48\u0e2d</a>\
       ' + mobileLanguageHTML() + '\
       <div class="mobile-cta">\

@@ -1,0 +1,369 @@
+{
+  "th": {
+    "4 บริการหลัก ให้เลือกตามจำนวนคน งบประมาณ และวิธีเสิร์ฟ": "4 บริการหลัก ให้เลือกตามจำนวนคน งบประมาณ และวิธีเสิร์ฟ",
+    "กว่า 40 ปีแห่งสูตรครอบครัว จากร้านอาหารในซอยมเหสักข์ สู่การจัดส่งข้าวกล่องและบริการจัดเลี้ยงฮาลาลสำหรับองค์กร": "กว่า 40 ปีแห่งสูตรครอบครัว จากร้านอาหารในซอยมเหสักข์ สู่การจัดส่งข้าวกล่องและบริการจัดเลี้ยงฮาลาลสำหรับองค์กร",
+    "ข้าวหมกไก่ที่กำลังจัดใส่กล่องของ EED HALAL": "ข้าวหมกไก่ที่กำลังจัดใส่กล่องของ EED HALAL",
+    "จัดเลี้ยงให้เหมาะกับบรรยากาศงานของคุณ": "จัดเลี้ยงให้เหมาะกับบรรยากาศงานของคุณ",
+    "จากครัวเล็ก ๆ ของพี่อี๊ด สู่ EED HALAL": "จากครัวเล็ก ๆ ของพี่อี๊ด สู่ EED HALAL",
+    "ดูบทความทั้งหมด →": "ดูบทความทั้งหมด →",
+    "ตัวอย่างงานจริงจากทีม EED HALAL ตั้งแต่ไลน์อาหารบุฟเฟต์ ไปจนถึงการปรุงสดและดูแลหน้างาน": "ตัวอย่างงานจริงจากทีม EED HALAL ตั้งแต่ไลน์อาหารบุฟเฟต์ ไปจนถึงการปรุงสดและดูแลหน้างาน",
+    "ตั้งแต่เตรียมวัตถุดิบ ปรุงอาหาร ไปจนถึงการจัดปริมาณให้เหมาะกับมื้อ เพื่อให้ผู้รับประทานได้อิ่มอร่อยอย่างสบายใจ": "ตั้งแต่เตรียมวัตถุดิบ ปรุงอาหาร ไปจนถึงการจัดปริมาณให้เหมาะกับมื้อ เพื่อให้ผู้รับประทานได้อิ่มอร่อยอย่างสบายใจ",
+    "ทีม EED HALAL เตรียมวัตถุดิบและปรุงอาหารสดหน้างาน": "ทีม EED HALAL เตรียมวัตถุดิบและปรุงอาหารสดหน้างาน",
+    "ทีมงาน EED HALAL ดูแลหน้างานจัดเลี้ยงจริง": "ทีมงาน EED HALAL ดูแลหน้างานจัดเลี้ยงจริง",
+    "บทความ": "บทความ",
+    "พี่อี๊ด เชฟและผู้ก่อตั้ง EED HALAL": "พี่อี๊ด เชฟและผู้ก่อตั้ง EED HALAL",
+    "พี่อี๊ดคือแม่ครัวผู้ก่อตั้ง ผู้ใส่ใจในการเลือกวัตถุดิบ การเตรียมอาหาร และรสชาติในแต่ละจาน": "พี่อี๊ดคือแม่ครัวผู้ก่อตั้ง ผู้ใส่ใจในการเลือกวัตถุดิบ การเตรียมอาหาร และรสชาติในแต่ละจาน",
+    "สำรวจอาหารฮาลาล ประเพณี วัฒนธรรม และชีวิตประจำวันของชุมชนมุสลิมทั่วโลก": "สำรวจอาหารฮาลาล ประเพณี วัฒนธรรม และชีวิตประจำวันของชุมชนมุสลิมทั่วโลก",
+    "อ่านบทความนี้ →": "อ่านบทความนี้ →",
+    "เชฟ EED HALAL ปรุงสดหน้างาน": "เชฟ EED HALAL ปรุงสดหน้างาน",
+    "เราให้ความสำคัญกับวัตถุดิบฮาลาล การปรุงสด และรสชาติในทุกจาน เพราะอาหารที่ดีเริ่มต้นจากความใส่ใจในรายละเอียด": "เราให้ความสำคัญกับวัตถุดิบฮาลาล การปรุงสด และรสชาติในทุกจาน เพราะอาหารที่ดีเริ่มต้นจากความใส่ใจในรายละเอียด",
+    "เรื่องราววิถีมุสลิมจากทั่วโลก": "เรื่องราววิถีมุสลิมจากทั่วโลก",
+    "เลือกอาหารและบริการได้ตามรูปแบบงาน": "เลือกอาหารและบริการได้ตามรูปแบบงาน",
+    "ไลน์อาหารบุฟเฟต์ฮาลาลสำหรับงานเลี้ยง": "ไลน์อาหารบุฟเฟต์ฮาลาลสำหรับงานเลี้ยง",
+    "What we do": "What we do",
+    "We offer you": "We offer you",
+    "Who are we": "Who are we",
+    "Celebrate in Style": "Celebrate in Style",
+    "Latest Articles / Our Blog": "Latest Articles / Our Blog",
+    "ตั้งใจทำทุกมื้อ เหมือนทำให้คนในครอบครัว": "ตั้งใจทำทุกมื้อ เหมือนทำให้คนในครอบครัว",
+    "อ่านเรื่องราวของเรา →": "อ่านเรื่องราวของเรา →",
+    "ชมบริการและภาพจัดเลี้ยง →": "ชมบริการและภาพจัดเลี้ยง →"
+  },
+  "en": {
+    "4 บริการหลัก ให้เลือกตามจำนวนคน งบประมาณ และวิธีเสิร์ฟ": "Four main services, matched to guest numbers, budget and serving style.",
+    "กว่า 40 ปีแห่งสูตรครอบครัว จากร้านอาหารในซอยมเหสักข์ สู่การจัดส่งข้าวกล่องและบริการจัดเลี้ยงฮาลาลสำหรับองค์กร": "More than 40 years of family recipes, from a restaurant on Soi Mahesak to meal-box delivery and halal catering for organisations.",
+    "ข้าวหมกไก่ที่กำลังจัดใส่กล่องของ EED HALAL": "EED HALAL chicken biryani being packed into meal boxes",
+    "จัดเลี้ยงให้เหมาะกับบรรยากาศงานของคุณ": "Catering tailored to the atmosphere of your event",
+    "จากครัวเล็ก ๆ ของพี่อี๊ด สู่ EED HALAL": "From Chef Eed’s small kitchen to EED HALAL",
+    "ดูบทความทั้งหมด →": "View all articles →",
+    "ตัวอย่างงานจริงจากทีม EED HALAL ตั้งแต่ไลน์อาหารบุฟเฟต์ ไปจนถึงการปรุงสดและดูแลหน้างาน": "Real events by EED HALAL, from buffet setups to live cooking and on-site service.",
+    "ตั้งแต่เตรียมวัตถุดิบ ปรุงอาหาร ไปจนถึงการจัดปริมาณให้เหมาะกับมื้อ เพื่อให้ผู้รับประทานได้อิ่มอร่อยอย่างสบายใจ": "From ingredient preparation and cooking to appropriate portion sizes, we want everyone to enjoy a satisfying meal with peace of mind.",
+    "ทีม EED HALAL เตรียมวัตถุดิบและปรุงอาหารสดหน้างาน": "EED HALAL team preparing ingredients and cooking fresh on site",
+    "ทีมงาน EED HALAL ดูแลหน้างานจัดเลี้ยงจริง": "EED HALAL team attending an actual catering event",
+    "บทความ": "Blog",
+    "พี่อี๊ด เชฟและผู้ก่อตั้ง EED HALAL": "Chef Eed, founding chef of EED HALAL",
+    "พี่อี๊ดคือแม่ครัวผู้ก่อตั้ง ผู้ใส่ใจในการเลือกวัตถุดิบ การเตรียมอาหาร และรสชาติในแต่ละจาน": "Chef Eed is our founding cook, attentive to the ingredients, preparation and flavour of every dish.",
+    "สำรวจอาหารฮาลาล ประเพณี วัฒนธรรม และชีวิตประจำวันของชุมชนมุสลิมทั่วโลก": "Explore halal food, traditions, culture and everyday life in Muslim communities worldwide.",
+    "อ่านบทความนี้ →": "Read article →",
+    "เชฟ EED HALAL ปรุงสดหน้างาน": "EED HALAL chef cooking fresh on site",
+    "เราให้ความสำคัญกับวัตถุดิบฮาลาล การปรุงสด และรสชาติในทุกจาน เพราะอาหารที่ดีเริ่มต้นจากความใส่ใจในรายละเอียด": "We focus on halal ingredients, freshly cooked food and the flavour of every dish, because good food begins with attention to detail.",
+    "เรื่องราววิถีมุสลิมจากทั่วโลก": "Muslim life around the world",
+    "เลือกอาหารและบริการได้ตามรูปแบบงาน": "Choose food and services to suit your event",
+    "ไลน์อาหารบุฟเฟต์ฮาลาลสำหรับงานเลี้ยง": "Halal buffet for a celebration",
+    "What we do": "What we do",
+    "We offer you": "We offer you",
+    "Who are we": "Who we are",
+    "Celebrate in Style": "Celebrate in Style",
+    "Latest Articles / Our Blog": "Latest Articles / Our Blog",
+    "ตั้งใจทำทุกมื้อ เหมือนทำให้คนในครอบครัว": "Every meal prepared with care As if cooking for our own family",
+    "อ่านเรื่องราวของเรา →": "Read our story →",
+    "ชมบริการและภาพจัดเลี้ยง →": "Explore catering services and photos →"
+  },
+  "ms": {
+    "4 บริการหลัก ให้เลือกตามจำนวนคน งบประมาณ และวิธีเสิร์ฟ": "Empat perkhidmatan utama mengikut bilangan tetamu, bajet dan cara hidangan.",
+    "กว่า 40 ปีแห่งสูตรครอบครัว จากร้านอาหารในซอยมเหสักข์ สู่การจัดส่งข้าวกล่องและบริการจัดเลี้ยงฮาลาลสำหรับองค์กร": "Lebih 40 tahun resipi keluarga, dari restoran di Soi Mahesak kepada penghantaran hidangan kotak dan katering halal untuk organisasi.",
+    "ข้าวหมกไก่ที่กำลังจัดใส่กล่องของ EED HALAL": "Nasi beriani ayam EED HALAL dimasukkan ke dalam kotak",
+    "จัดเลี้ยงให้เหมาะกับบรรยากาศงานของคุณ": "Katering mengikut suasana majlis anda",
+    "จากครัวเล็ก ๆ ของพี่อี๊ด สู่ EED HALAL": "Dari dapur kecil Cef Eed ke EED HALAL",
+    "ดูบทความทั้งหมด →": "Lihat semua artikel →",
+    "ตัวอย่างงานจริงจากทีม EED HALAL ตั้งแต่ไลน์อาหารบุฟเฟต์ ไปจนถึงการปรุงสดและดูแลหน้างาน": "Majlis sebenar EED HALAL, daripada susunan bufet hingga masakan langsung dan perkhidmatan di lokasi.",
+    "ตั้งแต่เตรียมวัตถุดิบ ปรุงอาหาร ไปจนถึงการจัดปริมาณให้เหมาะกับมื้อ เพื่อให้ผู้รับประทานได้อิ่มอร่อยอย่างสบายใจ": "Daripada penyediaan bahan dan memasak hingga saiz hidangan yang bersesuaian, kami mahu setiap tetamu menikmati makanan yang mengenyangkan dengan tenang.",
+    "ทีม EED HALAL เตรียมวัตถุดิบและปรุงอาหารสดหน้างาน": "Pasukan EED HALAL menyediakan bahan dan memasak segar di lokasi",
+    "ทีมงาน EED HALAL ดูแลหน้างานจัดเลี้ยงจริง": "Pasukan EED HALAL mengendalikan majlis katering sebenar",
+    "บทความ": "Blog",
+    "พี่อี๊ด เชฟและผู้ก่อตั้ง EED HALAL": "Cef Eed, pengasas EED HALAL",
+    "พี่อี๊ดคือแม่ครัวผู้ก่อตั้ง ผู้ใส่ใจในการเลือกวัตถุดิบ การเตรียมอาหาร และรสชาติในแต่ละจาน": "Cef Eed ialah pengasas kami yang menitikberatkan pemilihan bahan, penyediaan dan cita rasa setiap hidangan.",
+    "สำรวจอาหารฮาลาล ประเพณี วัฒนธรรม และชีวิตประจำวันของชุมชนมุสลิมทั่วโลก": "Terokai makanan halal, tradisi, budaya dan kehidupan seharian komuniti Muslim di seluruh dunia.",
+    "อ่านบทความนี้ →": "Baca artikel →",
+    "เชฟ EED HALAL ปรุงสดหน้างาน": "Cef EED HALAL memasak segar di lokasi",
+    "เราให้ความสำคัญกับวัตถุดิบฮาลาล การปรุงสด และรสชาติในทุกจาน เพราะอาหารที่ดีเริ่มต้นจากความใส่ใจในรายละเอียด": "Kami mengutamakan bahan halal, masakan segar dan cita rasa setiap hidangan kerana makanan yang baik bermula dengan perhatian terhadap perincian.",
+    "เรื่องราววิถีมุสลิมจากทั่วโลก": "Kisah kehidupan Muslim di serata dunia",
+    "เลือกอาหารและบริการได้ตามรูปแบบงาน": "Pilih makanan dan perkhidmatan mengikut majlis anda",
+    "ไลน์อาหารบุฟเฟต์ฮาลาลสำหรับงานเลี้ยง": "Bufet halal untuk majlis",
+    "What we do": "Apa yang kami lakukan",
+    "We offer you": "Apa yang kami tawarkan",
+    "Who are we": "Siapa kami",
+    "Celebrate in Style": "Raikan dengan bergaya",
+    "Latest Articles / Our Blog": "Artikel Terkini / Blog Kami",
+    "ตั้งใจทำทุกมื้อ เหมือนทำให้คนในครอบครัว": "Setiap hidangan disediakan dengan teliti Seperti memasak untuk keluarga sendiri",
+    "อ่านเรื่องราวของเรา →": "Baca kisah kami →",
+    "ชมบริการและภาพจัดเลี้ยง →": "Lihat perkhidmatan dan foto katering →"
+  },
+  "id": {
+    "4 บริการหลัก ให้เลือกตามจำนวนคน งบประมาณ และวิธีเสิร์ฟ": "Empat layanan utama sesuai jumlah tamu, anggaran, dan cara penyajian.",
+    "กว่า 40 ปีแห่งสูตรครอบครัว จากร้านอาหารในซอยมเหสักข์ สู่การจัดส่งข้าวกล่องและบริการจัดเลี้ยงฮาลาลสำหรับองค์กร": "Lebih dari 40 tahun resep keluarga, dari restoran di Soi Mahesak hingga pengiriman nasi kotak dan katering halal untuk organisasi.",
+    "ข้าวหมกไก่ที่กำลังจัดใส่กล่องของ EED HALAL": "Nasi biryani ayam EED HALAL sedang dikemas ke dalam kotak",
+    "จัดเลี้ยงให้เหมาะกับบรรยากาศงานของคุณ": "Katering yang sesuai dengan suasana acara Anda",
+    "จากครัวเล็ก ๆ ของพี่อี๊ด สู่ EED HALAL": "Dari dapur kecil Chef Eed hingga EED HALAL",
+    "ดูบทความทั้งหมด →": "Lihat semua artikel →",
+    "ตัวอย่างงานจริงจากทีม EED HALAL ตั้งแต่ไลน์อาหารบุฟเฟต์ ไปจนถึงการปรุงสดและดูแลหน้างาน": "Acara nyata EED HALAL, dari tata prasmanan hingga memasak langsung dan layanan di lokasi.",
+    "ตั้งแต่เตรียมวัตถุดิบ ปรุงอาหาร ไปจนถึงการจัดปริมาณให้เหมาะกับมื้อ เพื่อให้ผู้รับประทานได้อิ่มอร่อยอย่างสบายใจ": "Dari persiapan bahan dan memasak hingga porsi yang sesuai, kami ingin setiap tamu menikmati makanan yang mengenyangkan dengan tenang.",
+    "ทีม EED HALAL เตรียมวัตถุดิบและปรุงอาหารสดหน้างาน": "Tim EED HALAL menyiapkan bahan dan memasak segar di lokasi",
+    "ทีมงาน EED HALAL ดูแลหน้างานจัดเลี้ยงจริง": "Tim EED HALAL menangani acara katering nyata",
+    "บทความ": "Blog",
+    "พี่อี๊ด เชฟและผู้ก่อตั้ง EED HALAL": "Chef Eed, pendiri EED HALAL",
+    "พี่อี๊ดคือแม่ครัวผู้ก่อตั้ง ผู้ใส่ใจในการเลือกวัตถุดิบ การเตรียมอาหาร และรสชาติในแต่ละจาน": "Chef Eed adalah pendiri kami yang memperhatikan pemilihan bahan, persiapan, dan cita rasa setiap hidangan.",
+    "สำรวจอาหารฮาลาล ประเพณี วัฒนธรรม และชีวิตประจำวันของชุมชนมุสลิมทั่วโลก": "Jelajahi makanan halal, tradisi, budaya, dan kehidupan sehari-hari masyarakat Muslim di seluruh dunia.",
+    "อ่านบทความนี้ →": "Baca artikel →",
+    "เชฟ EED HALAL ปรุงสดหน้างาน": "Chef EED HALAL memasak segar di lokasi",
+    "เราให้ความสำคัญกับวัตถุดิบฮาลาล การปรุงสด และรสชาติในทุกจาน เพราะอาหารที่ดีเริ่มต้นจากความใส่ใจในรายละเอียด": "Kami mengutamakan bahan halal, masakan segar, dan cita rasa setiap hidangan karena makanan yang baik berawal dari perhatian pada detail.",
+    "เรื่องราววิถีมุสลิมจากทั่วโลก": "Kisah kehidupan Muslim di seluruh dunia",
+    "เลือกอาหารและบริการได้ตามรูปแบบงาน": "Pilih makanan dan layanan sesuai acara Anda",
+    "ไลน์อาหารบุฟเฟต์ฮาลาลสำหรับงานเลี้ยง": "Prasmanan halal untuk acara",
+    "What we do": "Apa yang kami lakukan",
+    "We offer you": "Apa yang kami tawarkan",
+    "Who are we": "Siapa kami",
+    "Celebrate in Style": "Rayakan dengan gaya",
+    "Latest Articles / Our Blog": "Artikel Terbaru / Blog Kami",
+    "ตั้งใจทำทุกมื้อ เหมือนทำให้คนในครอบครัว": "Setiap hidangan disiapkan dengan sepenuh hati Seperti memasak untuk keluarga sendiri",
+    "อ่านเรื่องราวของเรา →": "Baca kisah kami →",
+    "ชมบริการและภาพจัดเลี้ยง →": "Lihat layanan dan foto katering →"
+  },
+  "ar": {
+    "4 บริการหลัก ให้เลือกตามจำนวนคน งบประมาณ และวิธีเสิร์ฟ": "أربع خدمات رئيسية حسب عدد الضيوف والميزانية وطريقة التقديم.",
+    "กว่า 40 ปีแห่งสูตรครอบครัว จากร้านอาหารในซอยมเหสักข์ สู่การจัดส่งข้าวกล่องและบริการจัดเลี้ยงฮาลาลสำหรับองค์กร": "أكثر من 40 عاماً من وصفات العائلة، من مطعم في سوي ماهيساك إلى توصيل الوجبات وخدمات الضيافة الحلال للمؤسسات.",
+    "ข้าวหมกไก่ที่กำลังจัดใส่กล่องของ EED HALAL": "برياني الدجاج من EED HALAL أثناء تعبئته في علب",
+    "จัดเลี้ยงให้เหมาะกับบรรยากาศงานของคุณ": "ضيافة تناسب أجواء مناسبتكم",
+    "จากครัวเล็ก ๆ ของพี่อี๊ด สู่ EED HALAL": "من مطبخ الشيف إيد الصغير إلى EED HALAL",
+    "ดูบทความทั้งหมด →": "عرض جميع المقالات ←",
+    "ตัวอย่างงานจริงจากทีม EED HALAL ตั้งแต่ไลน์อาหารบุฟเฟต์ ไปจนถึงการปรุงสดและดูแลหน้างาน": "نماذج من مناسبات EED HALAL الفعلية، من البوفيهات إلى الطهو المباشر والخدمة في الموقع.",
+    "ตั้งแต่เตรียมวัตถุดิบ ปรุงอาหาร ไปจนถึงการจัดปริมาณให้เหมาะกับมื้อ เพื่อให้ผู้รับประทานได้อิ่มอร่อยอย่างสบายใจ": "من تحضير المكونات والطهو إلى ضبط حجم الحصص، نسعى لأن يستمتع كل ضيف بوجبة مشبعة براحة بال.",
+    "ทีม EED HALAL เตรียมวัตถุดิบและปรุงอาหารสดหน้างาน": "فريق EED HALAL يحضر المكونات ويطهو طعاماً طازجاً في الموقع",
+    "ทีมงาน EED HALAL ดูแลหน้างานจัดเลี้ยงจริง": "فريق EED HALAL يخدم مناسبة فعلية",
+    "บทความ": "المدونة",
+    "พี่อี๊ด เชฟและผู้ก่อตั้ง EED HALAL": "الشيف إيد، الطاهية المؤسسة لـ EED HALAL",
+    "พี่อี๊ดคือแม่ครัวผู้ก่อตั้ง ผู้ใส่ใจในการเลือกวัตถุดิบ การเตรียมอาหาร และรสชาติในแต่ละจาน": "الشيف إيد هي الطاهية المؤسسة، وتعتني باختيار المكونات وتحضير الطعام ونكهة كل طبق.",
+    "สำรวจอาหารฮาลาล ประเพณี วัฒนธรรม และชีวิตประจำวันของชุมชนมุสลิมทั่วโลก": "اكتشف الطعام الحلال والتقاليد والثقافة والحياة اليومية للمجتمعات المسلمة حول العالم.",
+    "อ่านบทความนี้ →": "اقرأ المقال ←",
+    "เชฟ EED HALAL ปรุงสดหน้างาน": "شيف EED HALAL يطهو طعاماً طازجاً في الموقع",
+    "เราให้ความสำคัญกับวัตถุดิบฮาลาล การปรุงสด และรสชาติในทุกจาน เพราะอาหารที่ดีเริ่มต้นจากความใส่ใจในรายละเอียด": "نهتم بالمكونات الحلال والطهو الطازج ونكهة كل طبق، فالطعام الجيد يبدأ بالعناية بالتفاصيل.",
+    "เรื่องราววิถีมุสลิมจากทั่วโลก": "قصص الحياة المسلمة حول العالم",
+    "เลือกอาหารและบริการได้ตามรูปแบบงาน": "اختر الطعام والخدمات بما يناسب مناسبتك",
+    "ไลน์อาหารบุฟเฟต์ฮาลาลสำหรับงานเลี้ยง": "بوفيه حلال لمناسبة",
+    "What we do": "ما نقوم به",
+    "We offer you": "ما نقدمه لكم",
+    "Who are we": "من نحن",
+    "Celebrate in Style": "احتفل بأناقة",
+    "Latest Articles / Our Blog": "أحدث المقالات / مدونتنا",
+    "ตั้งใจทำทุกมื้อ เหมือนทำให้คนในครอบครัว": "نعتني بكل وجبة كما لو كنا نطهو لعائلتنا",
+    "อ่านเรื่องราวของเรา →": "اقرأ قصتنا →",
+    "ชมบริการและภาพจัดเลี้ยง →": "اكتشف خدمات الضيافة وصورها →"
+  },
+  "articles": {
+    "indonesia-eid-ketupat": {
+      "cover": "/img/blog/indonesia-ketupat.jpg",
+      "originalTitle": "Ketupat Sayur Pedas.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ketupat_Sayur_Pedas.jpg",
+      "credit": "M Joko Apriyo Putro / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "references": [
+        {
+          "title": "Indonesia Travel · Ketupat and Eid",
+          "url": "https://www.indonesia.travel/gb/en/travel-ideas/gastronomy/inspirasi-8-kuliner-indonesia-dengan-bahan-dasar-beras-khas-hari-raya"
+        },
+        {
+          "title": "Indonesia Travel · Lebaran Ketupat",
+          "url": "https://www.indonesia.travel/sg/en/muslim-friendly-travel/events/lebaran-ketupat"
+        }
+      ],
+      "th": {
+        "title": "เกอตูปัต (Ketupat): ข้าวห่อใบมะพร้าวกับความหมายของวันอีด",
+        "description": "ข้าวห่อใบมะพร้าวสานที่ไม่ได้มีดีแค่รสชาติ แต่บอกเล่าเรื่องการพบญาติ การให้อภัย และประเพณีเลอบารันของอินโดนีเซีย",
+        "category": "อินโดนีเซีย · วันอีด",
+        "alt": "เกอตูปัตข้าวห่อใบมะพร้าวสานกับอาหารแกงแบบอินโดนีเซียที่นิยมในวันอีด",
+        "paragraphs": [
+          "เมื่อวันอีดิลฟิตรีมาถึง หลายบ้านในอินโดนีเซียจะมีเกอตูปัตวางอยู่บนโต๊ะอาหาร เป็นข้าวที่บรรจุในใบมะพร้าวอ่อนสานแล้วนำไปต้มจนข้าวอัดแน่น รูปร่างสวยงามของห่อใบมะพร้าวทำให้กลายเป็นภาพจำของเทศกาลเลอบารัน",
+          "เกอตูปัตมักกินพร้อมอาหารที่มีรสเข้มข้น เช่น โอปอร์อายัม (ไก่ปรุงในกะทิ) หรือเรินดัง แต่ละภูมิภาคและครอบครัวมีสำรับต่างกัน เว็บไซต์การท่องเที่ยวอินโดนีเซียอธิบายว่าห่อข้าวนี้เชื่อมโยงกับความบริสุทธิ์และการให้อภัยในวัฒนธรรมชวา",
+          "อาหารจึงเป็นมากกว่ามื้อฉลอง เพราะยังเชื่อมโยงกับการกลับบ้าน เยี่ยมเยียนญาติและเพื่อนบ้าน บางชุมชนมีประเพณีเลอบารันเกอตูปัตหลังวันอีดหนึ่งสัปดาห์ โดยเปิดบ้านให้ผู้มาเยือนร่วมรับประทาน เป็นอีกวิธีที่ประเพณีท้องถิ่นทำให้ความสัมพันธ์ในชุมชนแน่นแฟ้นขึ้น"
+        ]
+      },
+      "en": {
+        "title": "Ketupat: woven coconut leaves and the meaning of Eid",
+        "description": "Rice wrapped in woven coconut leaves tells a story beyond flavour: visiting relatives, forgiveness and Indonesia’s Lebaran traditions.",
+        "category": "Indonesia · Eid",
+        "alt": "Woven coconut-leaf ketupat with Indonesian curry, popular for Eid",
+        "paragraphs": [
+          "For Eid al-Fitr, many Indonesian homes serve ketupat: rice packed into woven young coconut leaves, then boiled until firm. Its intricate shape has become an instantly recognisable symbol of Lebaran.",
+          "Ketupat often accompanies richly flavoured dishes such as opor ayam, chicken cooked in coconut milk, or rendang. Each region and family has its own spread. Indonesia’s tourism website explains that the rice parcel is linked with purity and forgiveness in Javanese culture.",
+          "The food is more than a festive meal; it is connected to returning home and visiting relatives and neighbours. Some communities celebrate Lebaran Ketupat a week after Eid, opening their homes to guests for a shared meal. Local traditions help strengthen community bonds."
+        ]
+      },
+      "ms": {
+        "title": "Ketupat: anyaman daun kelapa dan makna Aidilfitri",
+        "description": "Nasi dalam anyaman daun kelapa bukan sekadar sedap; ia menceritakan kunjungan keluarga, kemaafan dan tradisi Lebaran Indonesia.",
+        "category": "Indonesia · Aidilfitri",
+        "alt": "Ketupat anyaman daun kelapa bersama kari Indonesia, popular ketika Aidilfitri",
+        "paragraphs": [
+          "Apabila Aidilfitri tiba, banyak rumah di Indonesia menghidangkan ketupat, iaitu beras diisi ke dalam anyaman daun kelapa muda lalu direbus hingga padat. Bentuk anyamannya yang cantik menjadi lambang Lebaran yang mudah dikenali.",
+          "Ketupat sering dimakan bersama hidangan kaya rasa seperti opor ayam, ayam dimasak dengan santan, atau rendang. Setiap wilayah dan keluarga mempunyai hidangan tersendiri. Laman pelancongan Indonesia menerangkan kaitannya dengan kesucian dan kemaafan dalam budaya Jawa.",
+          "Makanan ini bukan sekadar hidangan perayaan; ia berkait dengan pulang ke kampung serta menziarahi saudara dan jiran. Sesetengah komuniti menyambut Lebaran Ketupat seminggu selepas Aidilfitri dan membuka rumah kepada tetamu untuk makan bersama. Tradisi tempatan mengeratkan hubungan masyarakat."
+        ]
+      },
+      "id": {
+        "title": "Ketupat: anyaman daun kelapa dan makna Idulfitri",
+        "description": "Nasi dalam anyaman daun kelapa bukan sekadar lezat; ia menceritakan silaturahmi, saling memaafkan, dan tradisi Lebaran Indonesia.",
+        "category": "Indonesia · Idulfitri",
+        "alt": "Ketupat anyaman daun kelapa dengan hidangan kari Indonesia yang populer saat Idulfitri",
+        "paragraphs": [
+          "Saat Idulfitri tiba, banyak rumah di Indonesia menyajikan ketupat, yaitu beras yang dimasukkan ke dalam anyaman janur lalu direbus hingga padat. Bentuk anyamannya yang indah telah menjadi ciri khas Lebaran.",
+          "Ketupat kerap disantap bersama hidangan kaya rasa seperti opor ayam, ayam yang dimasak dengan santan, atau rendang. Setiap daerah dan keluarga memiliki sajian berbeda. Situs pariwisata Indonesia menjelaskan bahwa ketupat berkaitan dengan kesucian dan saling memaafkan dalam budaya Jawa.",
+          "Makanan ini bukan sekadar hidangan perayaan; ia berkaitan dengan mudik dan bersilaturahmi dengan kerabat serta tetangga. Sebagian komunitas merayakan Lebaran Ketupat seminggu setelah Idulfitri dengan membuka rumah bagi tamu untuk makan bersama. Tradisi lokal mempererat hubungan masyarakat."
+        ]
+      },
+      "ar": {
+        "title": "كيتوبات: الأرز في أوراق جوز الهند ومعنى العيد",
+        "description": "يحكي الأرز الملفوف بأوراق جوز الهند قصة تتجاوز المذاق: زيارة الأقارب والتسامح وتقاليد ليباران الإندونيسية.",
+        "category": "إندونيسيا · عيد الفطر",
+        "alt": "كيتوبات في أوراق جوز الهند مع طبق الكاري الإندونيسي الشائع في العيد",
+        "paragraphs": [
+          "عند حلول عيد الفطر، تقدم بيوت كثيرة في إندونيسيا الكيتوبات: أرز يوضع داخل أوراق جوز الهند الفتية المجدولة ويُسلق حتى يتماسك. وأصبح شكله الجميل رمزاً مميزاً لاحتفالات ليباران.",
+          "غالباً ما يؤكل الكيتوبات مع أطباق غنية بالنكهة مثل أوبور أيام، أي الدجاج المطهو بحليب جوز الهند، أو الريندانغ. ولكل منطقة وعائلة مائدتها الخاصة. ويوضح موقع السياحة الإندونيسي ارتباط الكيتوبات بالنقاء والتسامح في الثقافة الجاوية.",
+          "لذلك لا يقتصر الطعام على الاحتفال، بل يرتبط بالعودة إلى الديار وزيارة الأقارب والجيران. وتحتفل بعض المجتمعات بليباران كيتوبات بعد العيد بأسبوع، فتفتح البيوت للزائرين ليتناولوا الطعام معاً. هكذا تعزز التقاليد المحلية روابط المجتمع."
+        ]
+      }
+    },
+    "malaysia-ramadan-bazaar": {
+      "cover": "/img/blog/malaysia-ramadan-bazaar.jpg",
+      "originalTitle": "Murtabak Bazaar Ramadan BSP.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Murtabak_Bazaar_Ramadan_BSP.jpg",
+      "credit": "Countryball mys123 / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "references": [
+        {
+          "title": "Tourism Malaysia · Ramadan Bazaars",
+          "url": "https://www.malaysia.travel/explore/12-ramadhan-bazaars-not-to-be-missed-in-kl-selangor"
+        },
+        {
+          "title": "Tourism Selangor · Ramadan Bazaars",
+          "url": "https://selangor.travel/lets-explore-ramadan-bazaars-in-selangor/"
+        }
+      ],
+      "th": {
+        "title": "บาซาร์รอมฎอนมาเลเซีย: เรื่องราวของตลาดก่อนตะวันลับ",
+        "description": "จากแผงมูร์ตาบักสู่ตลาดอาหารยามเย็น ทำไมตลาดรอมฎอนจึงเป็นทั้งพื้นที่ของอาหารและการพบปะของชุมชน",
+        "category": "มาเลเซีย · วิถีรอมฎอน",
+        "alt": "มูร์ตาบักที่แผงตลาดรอมฎอนบันดาร์เซาจานาปุตรา รัฐเซอลาโงร์ ประเทศมาเลเซีย",
+        "paragraphs": [
+          "ช่วงเย็นก่อนถึงเวลาละศีลอด ถนนบางสายในมาเลเซียเปลี่ยนเป็นตลาดอาหารที่คึกคัก คนเดินเลือกซื้ออาหารกลับบ้าน หรือเตรียมมื้ออิฟฏอรสำหรับครอบครัวในบรรยากาศที่เต็มไปด้วยกลิ่นเครื่องเทศและอาหารปรุงสด ตลาดเหล่านี้เรียกกันว่า Bazar Ramadan",
+          "อาหารมีความหลากหลายตามพื้นที่ ตั้งแต่มูร์ตาบัก ขนมพื้นเมือง ไปจนถึงข้าวหมกและเมนูจากวัฒนธรรมอื่น การท่องเที่ยวมาเลเซียบันทึกว่าตลาดหลายแห่งในกัวลาลัมเปอร์และเซอลาโงร์มีอาหารมาเลย์ จีน อินเดีย และอาหารผสมผสานอยู่ร่วมกัน",
+          "ความน่าสนใจของตลาดรอมฎอนคือการที่มื้ออาหารเชื่อมคนหลายรุ่นและหลายวัฒนธรรม ไม่ว่าจะเป็นคนทำอาหาร คนขาย หรือผู้ที่มาเลือกซื้อ ทุกคนได้สัมผัสวิถีชีวิตและความหลากหลายของชุมชน ทั้งนี้ผู้ที่ต้องการอาหารฮาลาลควรตรวจส่วนผสมและการปรุงตามความต้องการของตนในแต่ละร้าน ไม่อาศัยชื่อเมนูหรือชื่อตลาดเพียงอย่างเดียว"
+        ]
+      },
+      "en": {
+        "title": "Malaysia’s Ramadan bazaars: the market before sunset",
+        "description": "From murtabak stalls to evening food markets, discover why Ramadan bazaars bring food and communities together.",
+        "category": "Malaysia · Ramadan life",
+        "alt": "Murtabak at Bandar Saujana Putra Ramadan bazaar, Selangor, Malaysia",
+        "paragraphs": [
+          "In the evening before breaking the fast, some Malaysian streets turn into lively food markets. People choose dishes to take home or prepare an iftar meal for their families amid the aromas of spices and fresh cooking. These markets are known as Bazar Ramadan.",
+          "Food varies by location, from murtabak and local sweets to biryani and dishes from other cultures. Tourism Malaysia notes that many Kuala Lumpur and Selangor bazaars feature Malay, Chinese, Indian and fusion cuisines side by side.",
+          "What makes the bazaars special is the way food connects generations and cultures. Cooks, vendors and shoppers share in the community’s diversity. Anyone seeking halal food should check ingredients and preparation at each stall rather than relying only on the dish or market name."
+        ]
+      },
+      "ms": {
+        "title": "Bazar Ramadan Malaysia: kisah pasar sebelum matahari terbenam",
+        "description": "Daripada gerai murtabak hingga pasar makanan petang, ketahui mengapa bazar Ramadan menyatukan makanan dan komuniti.",
+        "category": "Malaysia · Kehidupan Ramadan",
+        "alt": "Murtabak di bazar Ramadan Bandar Saujana Putra, Selangor, Malaysia",
+        "paragraphs": [
+          "Pada petang sebelum berbuka puasa, beberapa jalan di Malaysia bertukar menjadi pasar makanan yang meriah. Orang ramai memilih makanan untuk dibawa pulang atau menyediakan iftar keluarga dalam suasana beraroma rempah dan masakan segar. Pasar ini dikenali sebagai Bazar Ramadan.",
+          "Makanan berbeza mengikut kawasan, daripada murtabak dan kuih tradisional hingga nasi beriani serta hidangan budaya lain. Tourism Malaysia mencatatkan banyak bazar di Kuala Lumpur dan Selangor menawarkan masakan Melayu, Cina, India dan gabungan pelbagai cita rasa.",
+          "Keistimewaan bazar Ramadan ialah makanan menghubungkan pelbagai generasi dan budaya. Tukang masak, peniaga dan pembeli menikmati kepelbagaian komuniti. Mereka yang memerlukan makanan halal wajar menyemak bahan dan penyediaan setiap gerai, bukan hanya nama hidangan atau pasar."
+        ]
+      },
+      "id": {
+        "title": "Bazar Ramadan Malaysia: kisah pasar menjelang matahari terbenam",
+        "description": "Dari lapak martabak hingga pasar makanan sore, kenali mengapa bazar Ramadan mempertemukan makanan dan masyarakat.",
+        "category": "Malaysia · Kehidupan Ramadan",
+        "alt": "Martabak di bazar Ramadan Bandar Saujana Putra, Selangor, Malaysia",
+        "paragraphs": [
+          "Pada sore menjelang berbuka puasa, sejumlah jalan di Malaysia berubah menjadi pasar makanan yang ramai. Orang memilih hidangan untuk dibawa pulang atau menyiapkan iftar keluarga di tengah aroma rempah dan masakan segar. Pasar ini dikenal sebagai Bazar Ramadan.",
+          "Makanan beragam menurut lokasi, dari martabak dan kue tradisional hingga nasi biryani dan hidangan budaya lain. Tourism Malaysia mencatat bahwa banyak bazar di Kuala Lumpur dan Selangor menawarkan masakan Melayu, Tionghoa, India, serta hidangan perpaduan budaya.",
+          "Keistimewaan bazar Ramadan adalah makanan menghubungkan berbagai generasi dan budaya. Pemasak, pedagang, dan pembeli merasakan keragaman komunitas. Orang yang membutuhkan makanan halal sebaiknya memeriksa bahan dan pengolahan di setiap lapak, bukan sekadar nama hidangan atau pasar."
+        ]
+      },
+      "ar": {
+        "title": "أسواق رمضان في ماليزيا: حكاية السوق قبيل الغروب",
+        "description": "من أكشاك المرتبك إلى أسواق الطعام المسائية، اكتشف كيف تجمع أسواق رمضان الطعام والمجتمع.",
+        "category": "ماليزيا · الحياة في رمضان",
+        "alt": "المرتبك في سوق رمضان ببندر سوجانا بوترا، سيلانغور، ماليزيا",
+        "paragraphs": [
+          "في المساء قبيل الإفطار تتحول بعض شوارع ماليزيا إلى أسواق طعام نابضة بالحياة. يختار الناس الأطباق لأخذها إلى المنزل أو إعداد وجبة الإفطار للعائلة وسط روائح التوابل والطهو الطازج. وتُعرف هذه الأسواق باسم بازار رمضان.",
+          "تتنوع الأطعمة باختلاف المكان، من المرتبك والحلويات المحلية إلى البرياني وأطباق ثقافات أخرى. وتشير السياحة الماليزية إلى تواجد أطباق الملايو والصين والهند والمأكولات الممزوجة في أسواق كثيرة بكوالالمبور وسيلانغور.",
+          "ما يجعل الأسواق مميزة هو قدرة الطعام على وصل الأجيال والثقافات. يشترك الطهاة والبائعون والمتسوقون في تنوع المجتمع. وعلى من يبحث عن الطعام الحلال التحقق من المكونات وطريقة التحضير في كل كشك، لا الاكتفاء باسم الطبق أو السوق."
+        ]
+      }
+    },
+    "iftar-shared-traditions": {
+      "cover": "/img/blog/iran-iftar.jpg",
+      "originalTitle": "Iftar Iranian 2015.JPG",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Iftar_Iranian_2015.JPG",
+      "credit": "Taha / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "references": [
+        {
+          "title": "UNESCO · Iftar and its socio-cultural traditions",
+          "url": "https://ich.unesco.org/en/RL/iftar-eftari-iftar-iftor-and-its-socio-cultural-traditions-01984"
+        }
+      ],
+      "th": {
+        "title": "อิฟฏอร (Iftar): มื้ออาหารที่เชื่อมผู้คนเมื่อสิ้นแสงตะวัน",
+        "description": "สำรวจวิถีละศีลอดของชุมชนมุสลิมในอิหร่าน ตุรกี อาเซอร์ไบจาน และอุซเบกิสถาน ที่มีทั้งการแบ่งปันและการต้อนรับ",
+        "category": "อิหร่านและเพื่อนบ้าน · ประเพณีอิฟฏอร",
+        "alt": "ตัวอย่างโต๊ะอาหารอิฟฏอรในอิหร่าน มีขนมปัง ผักสด และอาหารสำหรับละศีลอด",
+        "paragraphs": [
+          "เมื่อพระอาทิตย์ตกดินในเดือนรอมฎอน ผู้ถือศีลอดจะรับประทานอาหารละศีลอดหรืออิฟฏอร แม้สำรับแต่ละแห่งจะมีรสชาติและวิธีเสิร์ฟต่างกัน แต่เวลาที่ได้กลับมานั่งร่วมกับครอบครัวและเพื่อนบ้านช่วยสร้างความสัมพันธ์ที่เกินกว่าการรับประทานอาหารเพียงอย่างเดียว",
+          "ในอิหร่าน ภาพสำรับอิฟฏอรตัวอย่างในบทความนี้ประกอบด้วยขนมปัง ผักสด สมุนไพร และอาหารหลากชนิดที่จัดร่วมกัน รูปแบบในครอบครัวอื่น ๆ อาจแตกต่างออกไป ไม่ได้มีสำรับตายตัวแบบเดียวทั่วประเทศ",
+          "UNESCO ขึ้นทะเบียนประเพณีอิฟฏอรที่อาเซอร์ไบจาน อิหร่าน ตุรกี และอุซเบกิสถานนำเสนอร่วมกันในปี 2023 สะท้อนถึงความสำคัญของการเตรียมอาหาร การต้อนรับ การช่วยเหลือและแบ่งปัน ตลอดจนการถ่ายทอดความหมายของรอมฎอนให้คนรุ่นต่อไป เป็นภาพของประเพณีร่วมที่ยังมีเอกลักษณ์ท้องถิ่นหลากหลาย"
+        ]
+      },
+      "en": {
+        "title": "Iftar: the meal that brings people together at sunset",
+        "description": "Explore the sharing and hospitality of Muslim iftar traditions in Iran, Türkiye, Azerbaijan and Uzbekistan.",
+        "category": "Iran and neighbouring countries · Iftar traditions",
+        "alt": "Example Iranian iftar table with bread, fresh vegetables and food for breaking the fast",
+        "paragraphs": [
+          "At sunset in Ramadan, those fasting break their fast with iftar. Although menus and serving styles vary, sitting with family and neighbours fosters bonds that go beyond eating a meal.",
+          "In Iran, the example iftar table pictured here includes bread, fresh vegetables, herbs and various shared foods. Other families may serve different spreads; there is no single fixed menu across the country.",
+          "In 2023, UNESCO inscribed the iftar traditions jointly nominated by Azerbaijan, Iran, Türkiye and Uzbekistan. The inscription reflects the importance of preparing food, welcoming guests, helping and sharing with others, and passing the meaning of Ramadan to the next generation. It is a shared tradition with diverse local identities."
+        ]
+      },
+      "ms": {
+        "title": "Iftar: hidangan yang menyatukan insan ketika matahari terbenam",
+        "description": "Terokai amalan berkongsi dan meraikan tetamu ketika berbuka puasa di Iran, Türkiye, Azerbaijan dan Uzbekistan.",
+        "category": "Iran dan negara jiran · Tradisi berbuka puasa",
+        "alt": "Contoh meja iftar Iran dengan roti, sayur segar dan makanan berbuka",
+        "paragraphs": [
+          "Apabila matahari terbenam pada bulan Ramadan, mereka yang berpuasa menikmati hidangan iftar. Walaupun menu dan cara hidangan berbeza, peluang duduk bersama keluarga dan jiran membina hubungan yang melangkaui makan bersama.",
+          "Di Iran, contoh meja iftar dalam artikel ini menampilkan roti, sayuran segar, herba dan pelbagai hidangan yang dikongsi. Keluarga lain mungkin menyediakan sajian berbeza; tiada satu menu tetap di seluruh negara.",
+          "Pada tahun 2023, UNESCO menyenaraikan tradisi iftar yang dicalonkan bersama oleh Azerbaijan, Iran, Türkiye dan Uzbekistan. Pengiktirafan ini mencerminkan kepentingan penyediaan makanan, menyambut tetamu, membantu dan berkongsi, serta mewariskan makna Ramadan kepada generasi seterusnya. Ia tradisi bersama dengan identiti tempatan yang pelbagai."
+        ]
+      },
+      "id": {
+        "title": "Iftar: hidangan yang mempertemukan orang saat matahari terbenam",
+        "description": "Jelajahi tradisi berbagi dan menyambut tamu saat berbuka puasa di Iran, Türkiye, Azerbaijan, dan Uzbekistan.",
+        "category": "Iran dan negara tetangga · Tradisi berbuka puasa",
+        "alt": "Contoh meja iftar di Iran dengan roti, sayur segar, dan hidangan berbuka",
+        "paragraphs": [
+          "Saat matahari terbenam pada bulan Ramadan, orang yang berpuasa menikmati hidangan iftar. Walau menu dan cara penyajian berbeda, kesempatan duduk bersama keluarga dan tetangga membangun hubungan yang melampaui kegiatan makan.",
+          "Di Iran, contoh meja iftar pada artikel ini menampilkan roti, sayur segar, herba, dan aneka makanan untuk disantap bersama. Keluarga lain mungkin menyajikan hidangan berbeda; tidak ada satu menu baku di seluruh negeri.",
+          "Pada 2023, UNESCO mencatat tradisi iftar yang diajukan bersama oleh Azerbaijan, Iran, Türkiye, dan Uzbekistan. Pengakuan ini mencerminkan pentingnya menyiapkan makanan, menyambut tamu, membantu dan berbagi, serta mewariskan makna Ramadan kepada generasi berikutnya. Ini tradisi bersama dengan keragaman identitas lokal."
+        ]
+      },
+      "ar": {
+        "title": "الإفطار: وجبة تجمع الناس عند غروب الشمس",
+        "description": "اكتشف تقاليد المشاركة والضيافة على موائد الإفطار في إيران وتركيا وأذربيجان وأوزبكستان.",
+        "category": "إيران والدول المجاورة · تقاليد الإفطار",
+        "alt": "نموذج لمائدة إفطار إيرانية تضم الخبز والخضار الطازجة وأطعمة الإفطار",
+        "paragraphs": [
+          "عند غروب الشمس في رمضان، يتناول الصائمون وجبة الإفطار. ورغم اختلاف القوائم وطرق التقديم، فإن فرصة الجلوس مع العائلة والجيران تعزز روابط تتجاوز تناول الوجبة نفسها.",
+          "في إيران، تتضمن مائدة الإفطار المصورة في هذا المقال الخبز والخضار الطازجة والأعشاب وأطعمة متنوعة مرتبة للمشاركة. وقد تقدم عائلات أخرى موائد مختلفة، فلا توجد قائمة موحدة للبلد كله.",
+          "في عام 2023، أدرجت اليونسكو تقاليد الإفطار التي رشحتها أذربيجان وإيران وتركيا وأوزبكستان معاً. ويعكس الإدراج أهمية إعداد الطعام وإكرام الضيوف ومساعدة الآخرين والمشاركة، ونقل معنى رمضان إلى الأجيال القادمة. إنه تقليد مشترك بهويات محلية متنوعة."
+        ]
+      }
+    }
+  }
+}
