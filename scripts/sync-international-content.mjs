@@ -1,5 +1,5 @@
 import {patchFrozenService} from './frozen-food-content.mjs';
-import {editorialLocales,articleSlugs,patchThaiEnglishHome,renderInternationalHome,patchBlogIndex,editorialBody,editorialIndex} from './home-editorial-content.mjs';
+import {editorialLocales,articleSlugs,marqueeHomeAssets,patchThaiEnglishHome,renderInternationalHome,patchBlogIndex,editorialBody,editorialIndex} from './home-editorial-content.mjs';
 import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -330,9 +330,9 @@ function plan(p,s){let old;try{old=read(p)}catch{old=''};const norm=x=>x.replace
 for(const [lang,d] of Object.entries(copy)){
   plan(langs[lang].slice(1),patchFrozenService(patchFoodOnlyDiscovery(patchFoodOnlyPricing(patchFoodOnlyImage(output(lang,d),lang),lang,esc,rules),lang,esc,rules),lang,'foodOnly'));
   for(const page of ['popular-menu.html','contact.html'])plan(pagePaths(page)[lang].slice(1),page==='popular-menu.html'?patchFrozenService(extraPage(lang,d,page),lang,'mealBox'):extraPage(lang,d,page));
-  plan(lang+'/index.html',homePage(lang,d));
+  plan(lang+'/index.html',marqueeHomeAssets(homePage(lang,d)));
 }
-for(const lang of ['th','en']){const home=(lang==='th'?'':'en/')+'index.html';plan(home,patchThaiEnglishHome(patchHomeAlternates(read(home).replaceAll('\r\n','\n')),lang));}
+for(const lang of ['th','en']){const home=(lang==='th'?'':'en/')+'index.html';plan(home,marqueeHomeAssets(patchThaiEnglishHome(patchHomeAlternates(read(home).replaceAll('\r\n','\n')),lang)));}
 for(const lang of ['th','en'])plan(langs[lang].slice(1),patchFoodOnlyDiscovery(patchFoodOnlyPricing(patchFoodOnlyImage(patchCaseTeaser(read(langs[lang].slice(1)).replaceAll('\r\n','\n'),lang),lang),lang,esc,rules),lang,esc,rules));
 for(const lang of Object.keys(langs))plan(casePath(lang).slice(1),casePage(lang));
 for(const lang of editorialLocales){

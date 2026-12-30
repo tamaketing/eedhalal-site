@@ -1,0 +1,23 @@
+/* Fresh home-only marquee stylesheet avoids stale cached site CSS. */
+.eed-reference-strip{text-align:center;padding:32px 0}
+.eed-reference-strip h2{font-size:clamp(1.2rem,3vw,1.65rem);color:#274a37;margin:0 0 6px}
+.eed-reference-control{border:0;background:transparent;color:#536b5b;font-size:1rem;width:34px;height:34px;line-height:1;border-radius:50%;cursor:pointer}
+.eed-reference-control[hidden]{display:none}
+.eed-reference-control:focus-visible{outline:2px solid #1d6b3e;outline-offset:2px}
+.eed-reference-window,.eed-reference-window:hover,.eed-reference-window:focus-within{overflow:hidden;margin:8px auto 0;max-width:100%;border-radius:18px;background:#fff}
+.eed-reference-track,.eed-reference-window:hover .eed-reference-track,.eed-reference-window:focus-within .eed-reference-track{display:flex;width:max-content;animation:eed-reference-move 65s linear infinite;animation-play-state:running}
+.eed-reference-group{display:flex;align-items:center;gap:24px;padding:12px;flex:none}
+.eed-reference-group img{width:144px;height:72px;object-fit:contain;flex:none;padding:8px;border-radius:10px;background:#fff}
+.eed-reference-group img[src*="tdh-dental"]{background:#325e55}
+.eed-reference-strip[data-motion="paused"] .eed-reference-track{animation-play-state:paused}
+.eed-reference-strip[data-motion="paused"] .eed-reference-window{overflow:auto}
+@keyframes eed-reference-move{to{transform:translateX(-50%)}}
+@media(hover:hover) and (pointer:fine){.eed-reference-window:hover .eed-reference-track{animation-play-state:paused}}
+@media(prefers-reduced-motion:reduce){
+ .eed-reference-window{overflow-x:auto}
+ .eed-reference-track,.eed-reference-window:hover .eed-reference-track,.eed-reference-window:focus-within .eed-reference-track{animation:none}
+ .eed-reference-group[aria-hidden=true]{display:none}
+ .eed-reference-strip[data-motion="playing"] .eed-reference-window{overflow:hidden}
+ .eed-reference-strip[data-motion="playing"] .eed-reference-track{animation:eed-reference-move 65s linear infinite;animation-duration:65s!important;animation-iteration-count:infinite!important;animation-play-state:running}
+ .eed-reference-strip[data-motion="playing"] .eed-reference-group[aria-hidden=true]{display:flex}
+}
