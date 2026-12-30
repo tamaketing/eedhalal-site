@@ -78,8 +78,8 @@ export function serviceFacts(rules, id, en, floors = null) {
   if (id === 'mealBox') {
     const price = floors ? tierPriceLine(rules, floors, en) : (en ? 'See the meal-box tier table for each starting price.' : 'ดูราคาเริ่มต้นของแต่ละระดับได้ที่ตารางระดับข้าวกล่อง');
     return en
-      ? `${price}. Minimum ${s.minimumOrder} boxes. Order at least ${s.leadTimeDays} day ahead. Per-menu minimums: ${s.standardMenuMinimum} standard / ${s.specialMenuMinimum} special-preparation boxes.`
-      : `${price} ขั้นต่ำ ${s.minimumOrder} กล่อง สั่งล่วงหน้าอย่างน้อย ${s.leadTimeDays} วัน ขั้นต่ำต่อเมนูทั่วไป ${s.standardMenuMinimum} กล่อง / เมนูเตรียมพิเศษ ${s.specialMenuMinimum} กล่อง`;
+      ? `${price}. Minimum ${s.minimumOrder} boxes. Order at least ${s.leadTimeDays} business days ahead. Per-menu minimums: ${s.standardMenuMinimum} standard / ${s.specialMenuMinimum} special-preparation boxes.`
+      : `${price} ขั้นต่ำ ${s.minimumOrder} กล่อง สั่งล่วงหน้าอย่างน้อย ${s.leadTimeDays} วันทำการ ขั้นต่ำต่อเมนูทั่วไป ${s.standardMenuMinimum} กล่อง / เมนูเตรียมพิเศษ ${s.specialMenuMinimum} กล่อง`;
   }
   if(s.pricingModel==='byQuotation')return en?`Request a quote based on menu, guest count and setup; minimum ${s.minimumGuests} guests. Book at least ${s.leadTimeDays} days ahead.`:`ขอใบเสนอราคาตามเมนู จำนวนแขก และการจัดวาง ขั้นต่ำ ${s.minimumGuests} คน จองล่วงหน้าอย่างน้อย ${s.leadTimeDays} วัน`;
   return en

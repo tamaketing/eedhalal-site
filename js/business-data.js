@@ -47,9 +47,9 @@ var EED = {
   deliveryAreaTh: 'ทั่วกรุงเทพฯ',
   deliveryAreaEn: 'Bangkok',
   confirmDeadlineTh: '15:00 น. ของวันทำการก่อนส่ง',
-  leadSmallTh: 'อย่างน้อย 1 วัน',      /* 10–50 กล่อง */
-  leadMediumTh: 'อย่างน้อย 1 วัน',     /* 51–100 กล่อง */
-  leadLargeTh: 'อย่างน้อย 1 วัน',        /* 101+ กล่อง */
+  leadSmallTh: 'อย่างน้อย 2 วันทำการ',      /* 10–50 กล่อง */
+  leadMediumTh: 'อย่างน้อย 2 วันทำการ',     /* 51–100 กล่อง */
+  leadLargeTh: 'อย่างน้อย 2 วันทำการ',        /* 101+ กล่อง */
   vatTh: 'ราคาสุทธิ ไม่มีภาษีมูลค่าเพิ่ม (ยังไม่ได้จดทะเบียน VAT จึงไม่สามารถออกใบกำกับภาษีได้ ออกได้เพียงใบเสร็จรับเงินทั่วไป)',
   vatEn: 'Net price, no VAT charged (we are not VAT-registered and cannot issue tax invoices; only regular receipts available)',
   docTh: 'ออกใบเสนอราคา (Quotation) และใบเสร็จรับเงินแบบธรรมดา',

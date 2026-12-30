@@ -8,7 +8,7 @@ Halal catering and office meal-box delivery in Bangkok for local businesses and 
 EED HALAL — ข้าวกล่องฮาลาลส่งออฟฟิศ และจัดเลี้ยงฮาลาลในกรุงเทพฯ
 
 1. บุฟเฟต์ฮาลาล / Halal Buffet — Request a quote for your event. Minimum 30 guests; book at least 7 days ahead. https://eedhalal.com/buffet.html
-2. ข้าวกล่องฮาลาล / Halal Meal Boxes — Classic from 70 THB/box; Signature Halal Meal Box from 160 THB; Executive Premium Halal Box from 225 THB. Minimum 10 boxes. Order at least 1 day ahead. Per-menu minimums: 10 standard / 10 special-preparation boxes. https://eedhalal.com/corporate.html
+2. ข้าวกล่องฮาลาล / Halal Meal Boxes — Classic from 70 THB/box; Signature Halal Meal Box from 160 THB; Executive Premium Halal Box from 225 THB. Minimum 10 boxes. Order at least 2 business days ahead. Per-menu minimums: 10 standard / 10 special-preparation boxes. https://eedhalal.com/corporate.html
 3. Food Only — อาหารฮาลาลพร้อมส่ง / Halal Food Only — Ready-to-serve halal food for events, hotels, restaurants, tour groups and sports teams, including orders for resale. The same wholesale rates apply to everyone: cooking plus protein charges per kg of raw protein. Delivery, catering equipment and serving staff are not included. Optional equipment rental, setup and collection are quoted separately, with no on-site serving staff or replenishment. https://eedhalal.com/food-only.html
 4. Snack Box & Coffee Break ฮาลาล / Halal Snack Box & Coffee Break — From 40 THB/box, minimum 30 boxes. https://eedhalal.com/snack-box.html
 
@@ -115,7 +115,7 @@ There is **no online ordering**: the site has no cart and no checkout. Every ord
 2. For 10+ meal box orders, 30+ Snack Box orders (30 boxes per menu), or 30+ guest catering, send a work brief through LINE to request a quotation (headcount + budget + date + venue)
 3. Confirm details such as quantity, date, location, and menu direction with the team
 4. For single-box orders, use the store's delivery-app channels instead of the website
-5. For next-day corporate orders, confirm quantity, menu, delivery time, and delivery point by 15:00 on the business day before delivery
+5. Place corporate meal-box orders at least 2 business days ahead; confirm final details by 15:00 on the business day before delivery
 6. Cite per-dish prices only when listed on the current menu page. If no price is published, ask the team for a quotation over LINE; do not reuse cached or remembered prices.
 
 ## Bulk Order Facts
@@ -124,7 +124,7 @@ There is **no online ordering**: the site has no cart and no checkout. Every ord
 - Per-menu minimums apply for meal boxes: 10 boxes per menu, Thai and Indian alike. Snack Box: minimum 30 boxes per order.
 - Meal boxes come in three tiers: Classic Halal Meal Box from 70 THB per box, Signature Halal Meal Box from 160 THB per box, and Executive Premium Halal Box from 225 THB per box; Snack Box starts at 40 THB per box (snack 1+drink or 1+fruit); buffet quoted per event and Live Cooking quoted per event; Food Only uses the published wholesale rates per kg of raw protein; delivery is quoted separately.
 - Delivery: Please contact our team for a delivery quote with your delivery location and order quantity. Delivery fee depends on distance and order quantity. There is no fixed delivery rate table. For a neighbourhood, road, building, or landmark, request the address or location so the team can quote.
-- Meal boxes should be ordered at least 1 day ahead; all catering formats should be booked at least 7 days ahead.
+- Meal boxes should be ordered at least 2 business days ahead; all catering formats should be booked at least 7 days ahead.
 - Payment terms: a 50% deposit confirms a booking. The catering balance is due 7 days before the event; the meal-box balance is due 1 day before delivery.
 - Order details should be confirmed by 15:00 on the business day before delivery.
 - Quantity changes are normally accepted until 15:00 on the business day before delivery.
@@ -147,9 +147,9 @@ There is **no online ordering**: the site has no cart and no checkout. Every ord
 - บุฟเฟต์เสนอราคาตามจำนวนแขก เมนู อุปกรณ์ ทีมบริการ และสถานที่. ตัวอย่างงบสำหรับจำนวนแขกตามที่ระบุเท่านั้น จำนวนอื่นและงานเกิน 200 ท่าน ขอใบเสนอราคาตามงานจริง
 - Buffet package estimates: Buffet pricing is quoted for each event. Estimates apply only to the guest counts shown. Ask for a tailored quote for other counts, including events over 200 guests.
 - Delivery: quoted by our team per order — message the delivery location and quantity. Delivery fee depends on distance and order quantity (no fixed rate table)
-- Standard lead time: meal boxes at least 1 day, catering at least 7 days
+- Standard lead time: meal boxes at least 2 business days, catering at least 7 days
 - Payment terms: 50% deposit to confirm; catering balance 7 days before the event; meal-box balance 1 day before delivery
-- Cutoff for next-day order confirmation and quantity changes: 15:00 on the business day before delivery
+- Cutoff for final details and quantity changes to previously booked orders: 15:00 on the business day before delivery
 - VAT status: published prices are final and no VAT is added; EED HALAL is not VAT-registered
 - Procurement documents: quotation and regular receipt are supported (no VAT tax invoice)
 - Primary corporate buyer roles: HR, procurement, office administrators, event coordinators

@@ -74,7 +74,7 @@
       "specialMenuMinimum": 10,
       "menuCountFrom": 12,
       "maximumOrder": null,
-      "leadTimeDays": 1,
+      "leadTimeDays": 2,
       "halalMaterial": "วัตถุดิบฮาลาล 100%",
       "packaging": "ซีลปิดมิดชิด สะอาดปลอดภัย",
       "fulfillment": "จัดส่งถึงหน้างานตรงเวลา",
@@ -458,7 +458,7 @@
     {
       "minQuantity": 10,
       "maxQuantity": null,
-      "minimumBusinessDays": 1,
+      "minimumBusinessDays": 2,
       "maximumBusinessDays": null
     }
   ],

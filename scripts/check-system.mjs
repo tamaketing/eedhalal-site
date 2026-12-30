@@ -177,7 +177,7 @@ function syncBusinessSource(source, rules, catalog) {
     const pattern = new RegExp(`(${field}:\\s*)'[^']*'`);
     synced = replaceValue(synced, pattern, `$1'${value}'`, field);
   }
-  const leadText = `อย่างน้อย ${rules.services.mealBox.leadTimeDays} วัน`;
+  const leadText = `อย่างน้อย ${rules.services.mealBox.leadTimeDays} วันทำการ`;
   const textValues = {
     quoteTimeTh: `ภายใน ${rules.documents.quoteWithinMinutes} นาทีหลังทัก LINE`,
     confirmDeadlineTh: `${rules.cutoff.time} น. ของ${rules.cutoff.description}`,
@@ -298,7 +298,7 @@ export function validateData(rules, catalog, legacy) {
   assert.equal(eed.shippingPendingTh, rules.delivery.pendingTh, 'delivery pending TH drift');
   assert.equal(eed.halalCertificate, rules.business.halalCertificate, 'halal certificate drift');
   assert.equal(eed.confirmDeadlineTh, `${rules.cutoff.time} น. ของ${rules.cutoff.description}`, 'cutoff drift');
-  const expectedLead = `อย่างน้อย ${rules.services.mealBox.leadTimeDays} วัน`;
+  const expectedLead = `อย่างน้อย ${rules.services.mealBox.leadTimeDays} วันทำการ`;
   assert.equal(eed.leadSmallTh, expectedLead, 'small lead time drift');
   assert.equal(eed.leadMediumTh, expectedLead, 'medium lead time drift');
   assert.equal(eed.leadLargeTh, expectedLead, 'large lead time drift');
